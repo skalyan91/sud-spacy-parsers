@@ -69,6 +69,10 @@ assets_ja/SUD_Japanese-GSD/
 assets_yue/SUD_Cantonese-HK/
 # derived init_tok2vec weights (extracted from the zh_gsdboth model; regenerate via scripts/train_yue.sh notes)
 zh_both_tok2vec.bin
+# the causal-encoder counterpart, extracted from training_zh_trad_causal/model-best via
+# scripts/extract_tok2vec.py -- a different parameter shape (Maxout nI=width*2, not width*3), so
+# it is NOT a drop-in replacement for zh_both_tok2vec.bin above, only for the causal yue config.
+zh_trad_causal_tok2vec.bin
 
 # Macron lookup table: DERIVED FROM MORPHEUS (CC BY-SA 3.0) via the Alatius macroniser.
 # Never committed and never shipped in a wheel -- build it locally with scripts/build_la_macron.sh.
