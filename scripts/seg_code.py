@@ -145,5 +145,11 @@ for _f in ("vocal_augment.py", "ar_vocalise.py", "fa_vocalise.py", "fa_align.py"
            # `import sud_joint_biaffine` / `import train_arcfactored` resolve normally through
            # `sys.path` (already includes this directory, line 15), so neither needs its own entry
            # here -- only the factory registration itself does.
-           "sud_arcfactored_parser.py"):
+           "sud_arcfactored_parser.py",
+           # registers sud.CausalMaxoutWindowEncoder.v1 -- the incremental-parser encoder (window
+           # expansion drops every forward block, so no token's vector ever reads a token to its
+           # right). SIXTH registration gap found the same way as the ta/te/zh/la ones above: an
+           # arm naming this architecture in its [components.tok2vec.model.encode] cannot even
+           # reach config-fill without it, let alone train or load.
+           "sud_causal_encoder.py"):
     _load(_f)
