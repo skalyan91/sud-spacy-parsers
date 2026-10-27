@@ -34,8 +34,8 @@ Per token, first match of:
      (verb+P, or verb + its object noun + P), or the verb key and P are associated in a corpus (G2 >= 10.83,
      count >= 5, PMI > 0); otherwise mod.
 
-Later extensions (recipient, particlefb, gapadjunct, goalprep, srcselect, comitative, purposefor) are described
-beside RULINGS below and in docs/udep-relabel.md.
+Later extensions (recipient, particlefb, gapadjunct, goalprep, srcselect, comitative, purposefor, mannermod) are
+described beside RULINGS below and in docs/udep-relabel.md.
 
 The lexicons for 3, 4 and 7 are in assets/en_vnrulings_lexicon.json, rebuilt by scripts/build_en_vnrulings_lexicon.py (provenance inside the file).
 
@@ -222,7 +222,7 @@ def circumstant(t, ocls, lex):
 
 
 RULINGS = ("occexist", "origin", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
-           "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor")
+           "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
 # is a member of a motion, caused-motion, transfer / change-of-possession or removal class (or a subclass).
 GOAL_SOURCE_P = {"to", "into", "onto", "out", "off", "from", "toward", "towards"}
@@ -283,6 +283,46 @@ def is_date(obj):
 def motion_class(cid, classes=MOTION_CLASSES):
     return any(cid == c or cid.startswith(c + "-") for c in classes)
 OPTIONAL = ("timesel", "timesel-any")            # off by default; switched on with --with
+
+#   mannermod   -- (user ruling of 2026-10-28) a directional PP is a secondary predicate, `mod`, when the verb denotes a
+#                  MANNER of motion; only motion verbs that do not specify a manner (escape-51.1, leave-51.2,
+#                  reach-51.8 ...) subcategorise it as comp:obl. Fires before the narrow directional rule, for a
+#                  directional preposition (relabel_vnobj.DIRECTIONAL) when all three sense checks pass
+#                  (`manner_check`): (1) CLASS: the verb key (lemma, or lemma_particle; no bare-verb fallback, so
+#                  `run out of` is not `run`) is a member of a manner-of-motion class (MANNER_CLASSES or a subclass);
+#                  (2) FRAME: one of those classes has a frame whose PP slot admits the preposition in a path role
+#                  (LOCROLES), and NO non-motion class of the verb has a frame giving the preposition a Result /
+#                  Product role (turn into, roll into, slide to: the change-of-state reading competes); (3) OBJECT:
+#                  the PP's object is locative or physical -- the object classifier says `place`, or the first
+#                  WordNet sense of a common-noun object is a physical entity (CONCRETE_LEX). Persons, animals,
+#                  groups, abstractions, times, numbers and non-locative pronouns fail (3).
+MANNER_CLASSES = ("run-51.3.2", "roll-51.3.1", "vehicle-51.4.1", "nonvehicle-51.4.2", "waltz-51.5")
+RESULT_ROLES = {"Result", "Product"}
+CONCRETE_LEX = {"noun.location", "noun.artifact", "noun.object", "noun.body", "noun.substance", "noun.plant"}
+
+
+def manner_check(t, ocls, frames, oc):
+    """None if a directional PP under this verb is a manner-of-motion secondary predicate, else why it is not."""
+    prep, obj = t["prep"], t["obj"]
+    vf = frames.get(t["key"]) or []
+    mcls = [(cid, frs) for cid, frs in vf if motion_class(cid, MANNER_CLASSES)]
+    if not mcls:
+        return "class"
+    if not any(prep in ps and role in LOCROLES for _, frs in mcls for fr in frs for ps, role in fr["pps"]):
+        return "frame:nopath"
+    if any(prep in ps and role in RESULT_ROLES for cid, frs in vf if not motion_class(cid) for fr in frs
+           for ps, role in fr["pps"]):
+        return "frame:result"
+    if obj is None:
+        return "object:none"
+    if ocls == "place":
+        return None
+    if obj["upos"] == "NOUN":
+        ss = oc.wn.synsets(obj["lemma"], "n")
+        if ss and ss[0].lexname() in CONCRETE_LEX:
+            return None
+        return "object:" + (ss[0].lexname() if ss else "unknown")
+    return "object:" + ocls + "/" + obj["upos"]
 
 
 class ObjectClassifier(V.ObjectClassifier):
@@ -348,6 +388,8 @@ def decide(t, ctx, members, frames, oc, lex, rulings=RULINGS):
     srcverb = "srcselect" in rulings and prep == "from" and any(motion_class(cid, SOURCE_CLASSES) for cid, _ in classes)
     if prep == "from" and ocls == "place" and not srcverb and ("origin" in rulings or (classes and nlic == 0)):
         return "circ:origin", "mod"
+    if "mannermod" in rulings and prep in V.DIRECTIONAL and manner_check(t, ocls, frames, oc) is None:
+        return "dir:manner", "mod"                 # a manner-of-motion verb's directional is a secondary predicate
     if "nodir" not in rulings and prep in V.DIRECTIONAL and ocls != "time":
         return "dir", "comp:obl"
     takeplace = "takeplace" in rulings and ctx["takeplace"]
