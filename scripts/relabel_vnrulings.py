@@ -225,7 +225,7 @@ def circumstant(t, ocls, lex):
 
 RULINGS = ("occexist", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
            "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod",
-           "nonmannerobl")
+           "nonmannerobl", "nonmannerpred")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
 # is a member of a motion, caused-motion, transfer / change-of-possession or removal class (or a subclass).
 GOAL_SOURCE_P = {"to", "into", "onto", "out", "off", "from", "toward", "towards"}
@@ -343,6 +343,52 @@ def motion_lexicon(frames, vn_dir):
             "manner_classes": list(MANNER_CLASSES), "manner_excluded_lemmas": sorted(MANNER_EXCLUDED_LEMMAS),
             "nonmanner_classes": list(NONMANNER_CLASSES), "directional_preps": sorted(V.DIRECTIONAL),
             "manner": manner, "nonmanner": nonmanner}
+
+
+#   nonmannerpred -- (user ruling of 2026-10-28) a DIRECTIONAL ADVERB under a non-manner motion verb is `comp:pred`
+#                  (`come back`, `go away`, `get out`). Targets: an ADV whose DEPREL is `mod` (never `compound@prt`,
+#                  which also changes the verb key) and whose lemma is in DIR_ADV (the particles of path and goal of
+#                  cxSUD's DIRECTIONAL_ADV, minus `home`, which is in GOAL_ADV), under a VERB. Sense checks, the
+#                  counterparts of motion_check's for a phrase with no preposition and no object (`adverb_check`):
+#                  (1) CLASS: the verb key is a member of a NONMANNER_CLASSES class and not of a manner class;
+#                  (2) FRAME: one of those classes has a frame with the verb's number of objects (frame shape as in
+#                  shape_context: `leave the money behind` has one, `leave` in leave-51.2 has none) and a path slot
+#                  (a Location / Destination / Source ... role, LOCROLES, as a PP or an adverbial NP).
+DIR_ADV = frozenset(("across", "ahead", "along", "around", "ashore", "aside", "away", "back", "down", "off", "out",
+                     "through", "up", "sideways", "forward", "forwards", "over", "past", "round", "in", "onward",
+                     "onwards", "east", "west", "north", "south"))
+
+
+def adverb_check(t, ctx, frames):
+    """None if a directional adverb under this verb is a non-manner motion verb's secondary predicate, else why not."""
+    if is_manner_verb(t["key"], t["lemma"], frames):
+        return "class:manner"
+    mcls = [frs for cid, frs in frames.get(t["key"]) or [] if motion_class(cid, NONMANNER_CLASSES)]
+    if not mcls:
+        return "class"
+    if not any(min(fr["nobj"], 2) == min(ctx["nobj"], 2) and (fr["advs"] or any(r in LOCROLES for _, r in fr["pps"]))
+               for frs in mcls for fr in frs):
+        return "frame:nopath"
+    return None
+
+
+def adverb_targets(lines):
+    """(line index, columns, verb key, verb lemma) for each `mod` ADV under a VERB whose lemma is in DIR_ADV."""
+    rows = {}
+    for i, ln in enumerate(lines):
+        if ln and not ln.startswith("#"):
+            c = ln.split("\t")
+            if len(c) == 10 and c[0].isdigit():
+                rows[c[0]] = (i, c)
+    for i, f in rows.values():
+        if f[3] != "ADV" or f[7] != "mod" or f[6] not in rows or f[2].lower() not in DIR_ADV:
+            continue
+        v = rows[f[6]][1]
+        if v[3] != "VERB":
+            continue
+        prt = next((k[2].lower() for _, k in rows.values() if k[6] == v[0] and k[7].startswith("compound@prt")), None)
+        lemma = v[2].lower()
+        yield i, f, (f"{lemma}_{prt}" if prt else lemma), lemma
 
 
 def nonmanner_check(t, ocls, frames, oc):
@@ -493,6 +539,18 @@ def relabel(text, members, frames, gold, oc, lex, stats, rulings, log=None):
                 stats[f"{f[7]} -> {lab}"] += 1
                 f[7] = lab                       # DEPREL only; MISC is never written
                 lines[i] = "\t".join(f)
+        if "nonmannerpred" in rulings:
+            lines = blk.split("\n") if lines is None else lines
+            for i, f, key, lemma in list(adverb_targets(lines)):
+                why = adverb_check(dict(key=key, lemma=lemma), shape_context(lines, f), frames)
+                src = "adv:nonmanner" if why is None else "adv:no-" + why
+                stats[src] += 1
+                if log is not None:
+                    log.append((sid, f[0], key, f[2].lower(), f[7], "comp:pred" if why is None else f[7], src, f[1]))
+                if why is None:
+                    stats[f"{f[7]} -> comp:pred"] += 1
+                    f[7] = "comp:pred"           # DEPREL only; MISC is never written
+                    lines[i] = "\t".join(f)
         out.append(blk if lines is None else "\n".join(lines))
     return "\n\n".join(out)
 
