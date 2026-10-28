@@ -16062,7 +16062,7 @@
 7	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 8	steadily	steadily	ADV	RB	_	7	mod	_	_
 9	moved	move	VERB	VBN	Tense=Past|VerbForm=Part	7	comp:aux	_	_
-10	into	into	ADP	IN	_	9	mod	_	_
+10	into	into	ADP	IN	_	9	comp:obl	_	_
 11	a	a	DET	DT	Definite=Ind|PronType=Art	12	det	_	_
 12	state	state	NOUN	NN	Number=Sing	10	comp:obj	_	_
 13	of	of	ADP	IN	_	12	udep	_	_
@@ -18317,7 +18317,7 @@
 11	Forces	force	NOUN	NNS	Number=Plur	7	comp:obj	_	_
 12	and	and	CCONJ	CC	_	13	cc	_	_
 13	helicopters	helicopter	NOUN	NNS	Number=Plur	11	conj:coord	_	_
-14	to	to	ADP	IN	_	7	mod	_	_
+14	to	to	ADP	IN	_	7	comp:obl	_	_
 15	Shindand	Shindand	PROPN	NNP	Number=Sing	14	comp:obj	_	SpaceAfter=No
 16	.	.	PUNCT	.	_	3	punct	_	_
 
@@ -56631,7 +56631,7 @@
 14	from	from	ADP	IN	_	13	mod	_	_
 15	Buenos	Buenos	PROPN	NNP	Number=Sing	14	comp:obj	_	_
 16	Aires	Aires	PROPN	NNP	Number=Sing	15	flat	_	_
-17	to	to	ADP	IN	_	13	mod	_	_
+17	to	to	ADP	IN	_	13	comp:obl	_	_
 18	Miami	Miami	PROPN	NNP	Number=Sing	17	comp:obj	_	SpaceAfter=No
 19	,	,	PUNCT	,	_	20	punct	_	_
 20	Florida	Florida	PROPN	NNP	Number=Sing	18	mod@unmarked	_	SpaceAfter=No|Superlocation=Yes
@@ -90957,7 +90957,7 @@
 28	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs|Shared=Yes	29	subj	_	_
 29	am	be	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	3	parataxis	_	_
 30	moving	move	VERB	VBG	Tense=Pres|VerbForm=Part	29	comp:aux	_	_
-31	to	to	ADP	IN	_	30	mod	_	_
+31	to	to	ADP	IN	_	30	comp:obl	_	_
 32	PA	PA	PROPN	NNP	Number=Sing	31	comp:obj	_	_
 33	on	on	ADP	IN	_	30	mod	_	_
 34	Friday	Friday	PROPN	NNP	Number=Sing	33	comp:obj	_	_
@@ -120196,7 +120196,7 @@
 8	wolves	wolf	NOUN	NNS	Number=Plur	9	subj	_	_
 9	can	can	AUX	MD	VerbForm=Fin	7	comp:obj	_	_
 10	move	move	VERB	VB	VerbForm=Inf	9	comp:aux	_	_
-11	into	into	ADP	IN	_	10	mod	_	_
+11	into	into	ADP	IN	_	10	comp:obl	_	_
 12	other	other	ADJ	JJ	Degree=Pos	13	mod	_	_
 13	states	state	NOUN	NNS	Number=Plur	11	comp:obj	_	SpaceAfter=No
 14	,	,	PUNCT	,	_	15	punct	_	_
@@ -144521,7 +144521,7 @@
 21	the	the	DET	DT	Definite=Def|PronType=Art	22	det	_	_
 22	parents	parent	NOUN	NNS	Number=Plur	18	conj:appos	_	SpaceAfter=No
 23	)	)	PUNCT	-RRB-	_	22	punct	_	_
-24	to	to	ADP	IN	Shared=No	13	mod	_	_
+24	to	to	ADP	IN	Shared=No	13	comp:obl	_	_
 25	a	a	DET	DT	Definite=Ind|PronType=Art	27	det	_	_
 26	different	different	ADJ	JJ	Degree=Pos	27	mod	_	_
 27	tank	tank	NOUN	NN	Number=Sing	24	comp:obj	_	_
@@ -144659,7 +144659,7 @@
 28	the	the	DET	DT	Definite=Def|PronType=Art	30	det	_	_
 29	baby	baby	NOUN	NN	Number=Sing	30	compound	_	_
 30	fish	fish	NOUN	NN	Number=Sing	27	comp:obj	_	_
-31	into	into	ADP	IN	_	27	mod	_	_
+31	into	into	ADP	IN	_	27	comp:obl	_	_
 32	a	a	DET	DT	Definite=Ind|PronType=Art	34	det	_	_
 33	smaller	small	ADJ	JJR	Degree=Cmp	34	mod	_	_
 34	tank	tank	NOUN	NN	Number=Sing	31	comp:obj	_	_
@@ -152230,7 +152230,7 @@
 1	We	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	3	subj	_	_
 2	just	just	ADV	RB	_	3	mod	_	_
 3	moved	move	VERB	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
-4	to	to	ADP	IN	_	3	mod	_	_
+4	to	to	ADP	IN	_	3	comp:obl	_	_
 5	a	a	DET	DT	Definite=Ind|PronType=Art	6	det	_	_
 6	town	town	NOUN	NN	Number=Sing	4	comp:obj	_	_
 7	outside	outside	ADP	IN	_	6	mod	_	_
@@ -169682,7 +169682,7 @@
 1	Looking	look	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	_
 2	to	to	PART	TO	_	1	comp:obl	_	_
 3	move	move	VERB	VB	VerbForm=Inf	2	comp:obj	_	Subject=SubjRaising
-4	to	to	ADP	IN	_	3	mod	_	_
+4	to	to	ADP	IN	_	3	comp:obl	_	_
 5	Toronto	Toronto	PROPN	NNP	Number=Sing	4	comp:obj	_	SpaceAfter=No
 6	?	?	PUNCT	.	_	1	punct	_	_
 
@@ -174684,7 +174684,7 @@
 4	family	family	NOUN	NN	Number=Sing	1	conj:coord	_	_
 5	are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 6	moving	move	VERB	VBG	Tense=Pres|VerbForm=Part	5	comp:aux	_	_
-7	into	into	ADP	IN	_	6	mod	_	_
+7	into	into	ADP	IN	_	6	comp:obl	_	_
 8	a	a	DET	DT	Definite=Ind|PronType=Art	10	det	_	_
 9	new	new	ADJ	JJ	Degree=Pos	10	mod	_	_
 10	house	house	NOUN	NN	Number=Sing	7	comp:obj	_	_
@@ -179230,7 +179230,7 @@
 11	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	12	subj	_	_
 12	should	should	AUX	MD	VerbForm=Fin	10	comp:obj	_	_
 13	move	move	VERB	VB	VerbForm=Inf	12	comp:aux	_	_
-14	to	to	ADP	IN	_	13	mod	_	_
+14	to	to	ADP	IN	_	13	comp:obl	_	_
 15	Australia	Australia	PROPN	NNP	Number=Sing	14	comp:obj	_	_
 16	or	or	CCONJ	CC	_	17	cc	_	_
 17	seek	seek	VERB	VB	VerbForm=Inf	13	conj:coord	_	_
@@ -204101,7 +204101,7 @@
 # text = I moved into the Tanglewood Apartments in late 2008 and it's been a refreshing change.
 1	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs|Shared=No	2	subj	_	_
 2	moved	move	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.motion
-3	into	into	ADP	IN	_	2	mod	_	PRel[config]=default|PRel[gov]=2:move|PRel[obj]=6:Apartment|Supersense=p.Goal
+3	into	into	ADP	IN	_	2	comp:obl	_	PRel[config]=default|PRel[gov]=2:move|PRel[obj]=6:Apartment|Supersense=p.Goal
 4	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	_
 5	Tanglewood	Tanglewood	PROPN	NNP	Number=Sing	6	compound	_	MWECat=N|MWELemma=Tanglewood Apartment|MWELen=2|MWEString=Tanglewood Apartments|Supersense=n.GROUP
 6	Apartments	Apartment	PROPN	NNPS	Number=Plur	3	comp:obj	_	_
@@ -223501,7 +223501,7 @@
 2	was	be	AUX	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
 3	then	then	ADV	RB	PronType=Dem	2	mod	_	_
 4	moved	move	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	2	comp:aux@pass	_	Supersense=v.motion
-5	to	to	ADP	IN	_	4	mod	_	PRel[config]=default|PRel[gov]=4:move|PRel[obj]=7:room|Supersense=p.Goal
+5	to	to	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:move|PRel[obj]=7:room|Supersense=p.Goal
 6	another	another	DET	DT	PronType=Ind	7	det	_	_
 7	room	room	NOUN	NN	Number=Sing	5	comp:obj	_	Supersense=n.LOCATION
 8	around	around	ADP	IN	_	7	mod	_	PRel[config]=default|PRel[gov]=7:room|PRel[obj]=10:back|Supersense[coding]=p.Direction|Supersense[scene]=p.Locus
@@ -239005,7 +239005,7 @@
 2	day	day	NOUN	NN	Number=Sing	3	udep@unmarked	_	Supersense=n.TIME|TemporalNPAdjunct=Yes
 3	got	get	AUX	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
 4	moved	move	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	3	comp:aux@pass	_	Supersense=v.motion
-5	into	into	ADP	IN	_	4	mod	_	PRel[config]=default|PRel[gov]=4:move|PRel[obj]=7:room|Supersense=p.Goal
+5	into	into	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:move|PRel[obj]=7:room|Supersense=p.Goal
 6	another	another	DET	DT	PronType=Ind	7	det	_	_
 7	room	room	NOUN	NN	Number=Sing	5	comp:obj	_	SpaceAfter=No|Supersense=n.LOCATION
 8	,	,	PUNCT	,	_	9	punct	_	_
@@ -242845,7 +242845,7 @@
 3	and	and	CCONJ	CC	_	4	cc	_	_
 4	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	2	conj:coord	_	_
 5	moved	move	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.motion
-6	to	to	ADP	IN	_	5	mod	_	PRel[config]=default|PRel[gov]=5:move|PRel[obj]=7:San|Supersense=p.Goal
+6	to	to	ADP	IN	_	5	comp:obl	_	PRel[config]=default|PRel[gov]=5:move|PRel[obj]=7:San|Supersense=p.Goal
 7	San	San	PROPN	NNP	Number=Sing	6	comp:obj	_	MWECat=N|MWELemma=San Antonio|MWELen=2|Supersense=n.LOCATION
 8	Antonio	Antonio	PROPN	NNP	Number=Sing	7	flat	_	_
 9	a	a	DET	DT	Definite=Ind|PronType=Art	10	det	_	_
@@ -265007,7 +265007,7 @@
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	Entity=(10-organization-giv:act-nsnns-cf1*-2-coref-Bernoulli_family
 8	family	family	NOUN	NN	Number=Sing	9	subj	_	Entity=10)
 9	moved	move	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=mov-ed
-10	to	to	ADP	IN	_	9	mod	_	_
+10	to	to	ADP	IN	_	9	comp:obl	_	_
 11	Basel	Basel	PROPN	NNP	Number=Sing	10	comp:obj	_	Entity=(43-place-new-snnnn-cf3-1,4-coref-Basel|SpaceAfter=No
 12	,	,	PUNCT	,	_	13	punct	_	_
 13	in	in	ADP	IN	_	11	mod	_	_
@@ -273450,7 +273450,7 @@
 13	in	in	ADP	IN	_	11	mod	_	_
 14	1972	1972	NUM	CD	NumForm=Digit|NumType=Card	13	comp:obj	_	Entity=(80-time-new-nnnnn-cf8-1-sgl)|SpaceAfter=No|XML=<date when:::"1972"></date>
 15	,	,	PUNCT	,	_	16	punct	_	_
-16	to	to	ADP	IN	_	11	mod	_	_
+16	to	to	ADP	IN	_	11	comp:obl	_	_
 17	London	London	PROPN	NNP	Number=Sing	16	comp:obj	_	Entity=(26-place-giv:inact-sssnn-cf2-1-coref-London)
 18	to	to	PART	TO	_	11	mod	_	Discourse=purpose-goal:31->30:0:syn-inf-363-_|PDTB=Implicit:Contingency.Purpose.Arg2-as-goal:in order:_:355-362:363-372
 19	study	study	VERB	VB	VerbForm=Inf	18	comp:obj	_	_
@@ -274517,7 +274517,7 @@
 23	survive	survive	VERB	VB	VerbForm=Inf	22	comp:obj	_	Entity=85)|SpaceAfter=No
 24	,	,	PUNCT	,	_	18	punct	_	_
 25	moved	move	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	11	conj:coord	_	Discourse=same-unit_m:82->80:1:_|MSeg=mov-ed
-26	to	to	ADP	IN	Shared=No	25	mod	_	_
+26	to	to	ADP	IN	Shared=No	25	comp:obl	_	_
 27	a	a	DET	DT	Definite=Ind|PronType=Art	29	det	_	Entity=(86-place-new-nnnnn-cf8-3-coref
 28	poor	poor	ADJ	JJ	Degree=Pos	29	mod	_	_
 29	neighborhood	neighborhood	NOUN	NN	Number=Sing	26	comp:obj	_	MSeg=neighbor-hood
@@ -276413,7 +276413,7 @@
 17	,	,	PUNCT	,	_	7	punct	_	_
 18	Holt	Holt	PROPN	NNP	Number=Sing	19	subj	_	Discourse=same-unit_m:121->119:0:_|Entity=(1-person-giv:act-sssss-cf1*-1-coref-Brock_Holt)
 19	moved	move	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=mov-ed
-20	to	to	ADP	IN	_	19	mod	_	_
+20	to	to	ADP	IN	_	19	comp:obl	_	_
 21	left	left	ADJ	JJ	Degree=Pos	22	mod	_	Entity=(188-place-new-nnnnn-cf5-2-sgl
 22	field	field	NOUN	NN	Number=Sing	20	comp:obj	_	Entity=188)|SpaceAfter=No
 23	.	.	PUNCT	.	_	19	punct	_	_
@@ -278158,7 +278158,7 @@
 1	She	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	3	subj	_	Discourse=joint-sequence_m:25->19:2:lex-indwd-134-_+dm-then-156-_|Entity=(1-person-giv:act-sssss-cf1*-1-ana-Jenna_Marbles)
 2	then	then	ADV	RB	PronType=Dem	3	mod	_	PDTB=Explicit:Temporal.Asynchronous.Precedence:then:156:115-135:155,157-166
 3	moved	move	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=mov-ed
-4	to	to	ADP	IN	_	3	mod	_	_
+4	to	to	ADP	IN	_	3	comp:obl	_	_
 5	Boston	Boston	PROPN	NNP	Number=Sing	4	comp:obj	_	Entity=(34-place-new-nnnnn-cf3-1,6-coref-Boston|SpaceAfter=No|XML=<ref target:::"https://en.wikipedia.org/wiki/Boston"></ref>
 6	,	,	PUNCT	,	_	9	punct	_	_
 7	where	where	ADV	WRB	PronType=Rel	9	mod	_	Discourse=elaboration-attribute:26->25:0:syn-mdf-159-_+syn-relcl-161,163-_
@@ -362914,7 +362914,7 @@
 8	parents	parent	NOUN	NNS	Number=Plur	9	subj	_	Entity=9)|MSeg=parent-s
 9	moved	move	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	2	conj:coord	_	MSeg=mov-ed
 10	her	she	PRON	PRP	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs|Shared=No	9	comp:obj	_	Entity=(1-person-giv:act-sssss-cf1-1-ana)
-11	to	to	ADP	IN	Shared=No	9	mod	_	_
+11	to	to	ADP	IN	Shared=No	9	comp:obl	_	_
 12	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	Entity=(10-place-new-nnnnn-cf4-2,3-sgl-United_Kingdom
 13	United	Unite	VERB	NNP	Tense=Past|VerbForm=Part	14	mod	_	MSeg=Unit-ed|XML=<ref>
 14	Kingdom	Kingdom	PROPN	NNP	Number=Sing	11	comp:obj	_	Entity=10)|MSeg=King-dom|XML=</ref>
@@ -435842,11 +435842,11 @@
 39	Armenians	Armenian	PROPN	NNPS	Number=Plur	37	comp:obj	_	Entity=36)|MSeg=Armeni-an-s
 40	to	to	PART	TO	Shared=No	35	comp:obl	_	_
 41	move	move	VERB	VB	VerbForm=Inf	40	comp:obj	_	Subject=SubjRaising
-42	to	to	ADP	IN	_	41	mod	_	_
+42	to	to	ADP	IN	_	41	comp:obl	_	_
 43	Persia	Persia	PROPN	NNP	Number=Sing	42	comp:obj	_	Entity=(12-place-giv:inact-nsnnn-cf5-1-coref-Iran)|SpaceAfter=No
 44	,	,	PUNCT	,	_	46	punct	_	_
 45	mostly	mostly	ADV	RB	Degree=Pos	46	mod	_	MSeg=most-ly
-46	to	to	ADP	IN	_	41	mod	_	_
+46	to	to	ADP	IN	_	41	comp:obl	_	_
 47	Isfahan	Isfahan	PROPN	NNP	Number=Sing	46	comp:obj	_	Entity=(1-place-giv:act-sssss-cf2*-1-coref-Isfahan)|SpaceAfter=No
 48	.	.	PUNCT	.	_	3	punct	_	_
 

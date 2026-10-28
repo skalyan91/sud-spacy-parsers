@@ -299,12 +299,17 @@ OPTIONAL = ("timesel", "timesel-any")            # off by default; switched on w
 MANNER_CLASSES = ("run-51.3.2", "roll-51.3.1", "vehicle-51.4.1", "nonvehicle-51.4.2", "waltz-51.5")
 RESULT_ROLES = {"Result", "Product"}
 CONCRETE_LEX = {"noun.location", "noun.artifact", "noun.object", "noun.body", "noun.substance", "noun.plant"}
+# User ruling of 2026-10-28: `move` is not a manner-of-motion verb, although VerbNet lists it in roll-51.3.1. The
+# exclusion is by lemma, so particle forms (move_in, move_out ...) are excluded too.
+MANNER_EXCLUDED_LEMMAS = {"move"}
 
 
 def manner_check(t, ocls, frames, oc):
     """None if a directional PP under this verb is a manner-of-motion secondary predicate, else why it is not."""
     prep, obj = t["prep"], t["obj"]
     vf = frames.get(t["key"]) or []
+    if t["lemma"] in MANNER_EXCLUDED_LEMMAS:
+        return "class:excluded"
     mcls = [(cid, frs) for cid, frs in vf if motion_class(cid, MANNER_CLASSES)]
     if not mcls:
         return "class"

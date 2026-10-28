@@ -8901,7 +8901,7 @@
 # text = Moving back to Calgary in about a month which is a little sooner than I thought I would be going back but when opportunity knocks you gotta go.
 1	Moving	move	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	_
 2	back	back	ADV	RB	_	1	mod	_	_
-3	to	to	ADP	IN	_	1	mod	_	_
+3	to	to	ADP	IN	_	1	comp:obl	_	_
 4	Calgary	Calgary	PROPN	NNP	Number=Sing	3	comp:obj	_	_
 5	in	in	ADP	IN	_	1	mod	_	_
 6	about	about	ADV	RB	_	8	mod	_	_
@@ -18505,7 +18505,7 @@
 14	looking	look	VERB	VBG	Tense=Pres|VerbForm=Part	2	conj:coord	_	_
 15	to	to	PART	TO	Shared=No	14	comp:obl	_	_
 16	move	move	VERB	VB	VerbForm=Inf	15	comp:obj	_	Subject=SubjRaising
-17	to	to	ADP	IN	_	16	mod	_	_
+17	to	to	ADP	IN	_	16	comp:obl	_	_
 18	Delaware	Delaware	PROPN	NNP	Number=Sing	17	comp:obj	_	_
 19	anyone	anyone	PRON	NN	Number=Sing|PronType=Ind	20	subj	_	_
 20	know	know	VERB	VB	VerbForm=Inf	2	parataxis	_	_
@@ -27010,7 +27010,7 @@
 6	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	2	conj:coord	_	_
 7	just	just	ADV	RB	Shared=No	6	mod	_	_
 8	moved	move	VERB	VBN	Shared=No|Tense=Past|VerbForm=Part	6	comp:aux	_	Supersense=v.motion
-9	into	into	ADP	IN	_	8	mod	_	PRel[config]=default|PRel[gov]=8:move|PRel[obj]=11:neighbourhood|Supersense=p.Goal
+9	into	into	ADP	IN	_	8	comp:obl	_	PRel[config]=default|PRel[gov]=8:move|PRel[obj]=11:neighbourhood|Supersense=p.Goal
 10	the	the	DET	DT	Definite=Def|PronType=Art	11	det	_	_
 11	neighbourhood	neighbourhood	NOUN	NN	Number=Sing	9	comp:obj	_	SpaceAfter=No|Supersense=n.LOCATION
 12	.	.	PUNCT	.	_	2	punct	_	_
@@ -41165,7 +41165,7 @@
 3	n't	not	PART	RB	Polarity=Neg	2	mod	_	Negation=Yes
 4	move	move	VERB	VB	VerbForm=Inf	2	comp:aux	_	_
 5	those	that	PRON	DT	Number=Plur|PronType=Dem	4	comp:obj	_	Entity=(53-object-acc:com-nnnnn-cf2-1-ana)
-6	to	to	ADP	IN	_	4	mod	_	_
+6	to	to	ADP	IN	_	4	comp:obl	_	_
 7	there	there	ADV	RB	PronType=Dem	6	comp:obj	_	SpaceAfter=No
 8	,	,	PUNCT	,	_	9	punct	_	_
 9	because	because	SCONJ	IN	_	2	mod	_	Discourse=causal-cause:109->108:0:dm-because-548-_|MSeg=be-cause|PDTB=Explicit:Contingency.Cause.Reason:because:548:540-547:549-553
@@ -45527,7 +45527,7 @@
 2	a	a	DET	DT	Definite=Ind|PronType=Art	3	det	_	Entity=(12-event-auto-nnnnn-cf1-2-coref
 3	storm	storm	NOUN	NN	Number=Sing	4	subj	_	Entity=12)
 4	moves	move	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	1	comp:obj	_	MSeg=move-s
-5	over	over	ADP	IN	_	4	mod	_	_
+5	over	over	ADP	IN	_	4	comp:obl	_	_
 6	any	any	DET	DT	PronType=Ind	9	det	_	Entity=(13-place-auto-nnnnn-cf2-4-sgl
 7	appreciably	appreciably	ADV	RB	Degree=Pos	8	mod	_	MSeg=appreciab-ly
 8	sized	sized	ADJ	JJ	Degree=Pos	9	mod	_	MSeg=siz-ed
@@ -58290,7 +58290,7 @@
 8	capital	capital	NOUN	NN	Number=Sing	5	comp:obj	_	Entity=1)
 9	from	from	ADP	IN	_	5	comp:obl	_	_
 10	Nafplio	Nafplio	PROPN	NNP	Number=Sing	9	comp:obj	_	Entity=(82-place-new-nnnnn-cf9-1-sgl-Nafplio)
-11	to	to	ADP	IN	_	5	mod	_	_
+11	to	to	ADP	IN	_	5	comp:obl	_	_
 12	Athens	Athens	PROPN	NNP	Number=Sing	11	comp:obj	_	Entity=(1-place-giv:act-sssss-cf1*-1-coref-Athens)81)|SpaceAfter=No
 13	,	,	PUNCT	,	_	1	punct	_	_
 14	architects	architect	NOUN	NNS	Number=Plur	18	subj@pass	_	Discourse=same-unit_m:56->54:1:_|Entity=(83-person-new-nnnnn-cf4-1-sgl)|MSeg=architect-s
