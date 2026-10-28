@@ -27104,7 +27104,7 @@
 2	money	money	NOUN	NN	Number=Sing	1	comp:obj	_	Supersense=n.POSSESSION
 3	and	and	CCONJ	CC	_	4	cc	_	_
 4	go	go	VERB	VB	Mood=Imp|VerbForm=Fin	1	conj:coord	_	Supersense=v.motion
-5	somewhere	somewhere	ADV	RB	PronType=Ind|Shared=No	4	mod	_	_
+5	somewhere	somewhere	ADV	RB	PronType=Ind|Shared=No	4	comp:pred	_	_
 6	else	else	ADV	RB	_	5	mod	_	SpaceAfter=No
 7	!	!	PUNCT	.	_	1	punct	_	_
 
@@ -57325,7 +57325,7 @@
 32	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs|Shared=No	33	subj	_	Entity=(78-event-new-snnnn-cf3-3-disc(4-person-giv:act-sssss-cf1*-1-ana)
 33	'm	be	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	24	conj:coord	_	_
 34	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	33	comp:aux	_	MSeg=go-ing
-35	somewhere	somewhere	ADV	RB	_	34	mod	_	_
+35	somewhere	somewhere	ADV	RB	_	34	comp:pred	_	_
 36	this	this	DET	DT	Number=Sing|PronType=Dem	37	det	_	Bridge=53<79:comparison-time|Entity=(79-time-acc:inf-snnnn-cf6-2-sgl|XML=<date from:::"2020-10-26" to:::"2020-10-27">
 37	weekend	weekend	NOUN	NN	Number=Sing	34	udep@unmarked	_	Entity=79)78)|MSeg=week-end|XML=</date>
 38	and	and	CCONJ	CC	_	40	cc	_	Discourse=evaluation-comment:109->106:1:lex-indwd-756-_;causal-result:109->108:0:0:orp-and-750-_|PDTB=Explicit:Contingency.Cause.Result:and:750:733-734,743-749:751-757

@@ -360,11 +360,10 @@ DIR_ADV = frozenset(("across", "ahead", "along", "around", "ashore", "aside", "a
 #   goaladv     -- (user ruling of 2026-10-28) `here`, `anywhere` and the spatial NP.case words (cxSUD's PLACE_ADV
 #                  additions: there, home, abroad, elsewhere, overseas, outdoors, upstairs, indoors, downstairs,
 #                  downtown) are GOALS under a non-manner motion verb (`come here`, `go home`, `get anywhere`): `comp:pred`
-#                  as nonmannerpred, with the same targets (ADV, DEPREL `mod`) and the same sense checks. Not
-#                  `somewhere` / `everywhere` / `nowhere` (not in the ruling), and not a NOUN-tagged `home` /
-#                  `downtown` (`comp:obj` in the treebank: `getting home`, `leave downtown`).
+#                  as nonmannerpred, with the same targets (ADV, DEPREL `mod`) and the same sense checks. A later
+#                  ruling of the same day adds `somewhere` and `everywhere` (not `nowhere`: not in the ruling).
 GOAL_ADV = frozenset(("here", "anywhere", "there", "home", "abroad", "elsewhere", "overseas", "outdoors", "upstairs",
-                      "indoors", "downstairs", "downtown"))
+                      "indoors", "downstairs", "downtown", "somewhere", "everywhere"))
 
 
 def adverb_check(t, ctx, frames):
