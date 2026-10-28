@@ -245348,7 +245348,7 @@
 7	around	around	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=9:corner|Supersense=p.Path
 8	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	_
 9	corner	corner	NOUN	NN	Number=Sing	7	comp:obj	_	Supersense=n.LOCATION
-10	from	from	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=12:top|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
+10	from	from	ADP	IN	_	4	mod	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=12:top|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
 11	the	the	DET	DT	Definite=Def|PronType=Art	12	det	_	_
 12	top	top	NOUN	NN	Number=Sing	10	comp:obj	_	Supersense=n.LOCATION
 13	of	of	ADP	IN	_	12	udep	_	PRel[config]=default|PRel[gov]=12:top|PRel[obj]=15:stair|Supersense=p.Whole

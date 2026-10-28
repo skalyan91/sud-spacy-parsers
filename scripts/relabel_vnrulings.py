@@ -303,12 +303,14 @@ def motion_class(cid, classes=MOTION_CLASSES):
 #                  stimulus_subject); OBSERVER POSITION -- the object is `here` / `there`, or a `where` after `from`
 #                  (a locative free relative; `where ... from` before it is an interrogative origin); DISTANCE -- a
 #                  measure noun phrase depends on `from` from its left (`10 minutes from`), or `far` / `away` stands
-#                  immediately before it (`not far from a saloon`).
+#                  immediately before it (`not far from a saloon`); AGENT POSITION -- the verb's object is a body part
+#                  (first WordNet noun sense in noun.body: `stuck her head around the corner from the top of the
+#                  stairs`), so the `from` place is where the agent is, not where anything moves from.
 PERCEPTION_CLASSES = ("see-30.1", "sight-30.2", "peer-30.3", "stimulus_subject-30.4")
 
 
 def vantage_flags(lines, f):
-    """(observer position, distance) for the `from` target row f, read from the tree."""
+    """(observer position, distance, body-part object lemmas) for the `from` target row f, read from the tree."""
     rows = {}
     for ln in lines:
         if ln and not ln.startswith("#"):
@@ -322,18 +324,22 @@ def vantage_flags(lines, f):
     prev = rows.get(str(me - 1))
     dist = any(int(c[0]) < me and c[3] in ("NOUN", "NUM") for c in kids) or (
         prev is not None and prev[3] == "ADV" and prev[2].lower() in ("far", "away"))
-    return obs, dist
+    verb = f[6]
+    body = [c[2].lower() for c in rows.values() if c[6] == verb and c[7].split("@")[0] == "comp:obj" and c[3] == "NOUN"]
+    return obs, dist, body
 
 
-def vantage_from(t, frames):
+def vantage_from(t, frames, wn=None):
     """True if this `from` PP is a vantage point or a distance reference (see `vantage` above)."""
     vf = frames.get(t["key"])
-    obs, dist = t.get("vantage", (False, False))
+    obs, dist, objs = t.get("vantage", (False, False, []))
     if not vf and t["prt"] and not obs:
         vf = frames.get(t["lemma"])
     if any(fr["fromsel"] for _, frs in vf or [] for fr in frs):
         return False
-    return obs or dist or any(motion_class(cid, PERCEPTION_CLASSES) for cid, _ in vf or [])
+    body = wn is not None and any((wn.synsets(o, "n") or [None])[0] is not None and wn.synsets(o, "n")[0].lexname()
+                                  == "noun.body" for o in objs)
+    return obs or dist or body or any(motion_class(cid, PERCEPTION_CLASSES) for cid, _ in vf or [])
 OPTIONAL = ("timesel", "timesel-any")            # off by default; switched on with --with
 
 #   mannermod   -- (user ruling of 2026-10-28) a directional PP is a secondary predicate, `mod`, when the verb denotes a
@@ -570,7 +576,7 @@ def decide(t, ctx, members, frames, oc, lex, rulings=RULINGS):
         return "dir:nonmanner", "comp:obl"         # a non-manner motion verb subcategorises its directional
     if "mannermod" in rulings and prep in V.DIRECTIONAL and manner_check(t, ocls, frames, oc) is None:
         return "dir:manner", "mod"                 # a manner-of-motion verb's directional is a secondary predicate
-    if "vantage" in rulings and prep == "from" and ocls == "place" and not srcverb and vantage_from(t, frames):
+    if "vantage" in rulings and prep == "from" and ocls == "place" and not srcverb and vantage_from(t, frames, oc.wn):
         return "circ:vantage", "mod"               # `see it from here`: the observer's position, not a Source
     if "nodir" not in rulings and prep in V.DIRECTIONAL and ocls != "time":
         return "dir", "comp:obl"
