@@ -225,7 +225,7 @@ def circumstant(t, ocls, lex):
 
 RULINGS = ("occexist", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
            "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod",
-           "nonmannerobl", "nonmannerpred", "goaladv", "homenoun")
+           "nonmannerobl", "nonmannerpred", "goaladv", "homenoun", "baresource")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
 # is a member of a motion, caused-motion, transfer / change-of-possession or removal class (or a subclass).
 GOAL_SOURCE_P = {"to", "into", "onto", "out", "off", "from", "toward", "towards"}
@@ -369,6 +369,9 @@ GOAL_ADV = frozenset(("here", "anywhere", "there", "home", "abroad", "elsewhere"
 #                  `home` itself not counted as an object in the frame shape; only a bare singular `home` (no
 #                  dependents: not `a home`, `homes`). Not under a SOURCE verb (`source_verb`:
 #                  `leave home`), where the bare NP is the verb's Source and stays `comp:obj`.
+#   baresource  -- (user ruling of 2026-10-28) a bare SOURCE is the verb's object: a goaladv word (ADV, DEPREL `mod`)
+#                  under a source verb (source_verb) that passes the same sense checks is `comp:obj`, not `comp:pred`
+#                  (`leave here`). `leave downtown`, `leave home` are already `comp:obj` in the treebank.
 GOAL_NOUN = frozenset(("home",))
 SOURCE_ADV_ROLES = {"Source", "Initial_Location"}
 
@@ -577,13 +580,19 @@ def relabel(text, members, frames, gold, oc, lex, stats, rulings, log=None):
                 kind = "goal" if f[2].lower() in GOAL_ADV else "nonmanner"
                 if why is None and f[3] == "NOUN" and source_verb(key, frames):
                     why = "source"                  # `leave home`: the Source, comp:obj
+                lab = "comp:pred"
+                if why is None and f[3] == "ADV" and kind == "goal" and source_verb(key, frames):
+                    if "baresource" in rulings:
+                        kind, lab = "source", "comp:obj"   # `leave here`: a bare Source is the object
+                    else:
+                        why = "source"
                 src = "adv:" + kind if why is None else f"adv:{kind}:no-" + why
                 stats[src] += 1
                 if log is not None:
-                    log.append((sid, f[0], key, f[2].lower(), f[7], "comp:pred" if why is None else f[7], src, f[1]))
+                    log.append((sid, f[0], key, f[2].lower(), f[7], lab if why is None else f[7], src, f[1]))
                 if why is None:
-                    stats[f"{f[7]} -> comp:pred"] += 1
-                    f[7] = "comp:pred"           # DEPREL only; MISC is never written
+                    stats[f"{f[7]} -> {lab}"] += 1
+                    f[7] = lab                   # DEPREL only; MISC is never written
                     lines[i] = "\t".join(f)
         out.append(blk if lines is None else "\n".join(lines))
     return "\n\n".join(out)
