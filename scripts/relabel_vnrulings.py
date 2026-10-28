@@ -225,7 +225,7 @@ def circumstant(t, ocls, lex):
 
 RULINGS = ("occexist", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
            "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod",
-           "nonmannerobl", "nonmannerpred", "goaladv")
+           "nonmannerobl", "nonmannerpred", "goaladv", "homenoun")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
 # is a member of a motion, caused-motion, transfer / change-of-possession or removal class (or a subclass).
 GOAL_SOURCE_P = {"to", "into", "onto", "out", "off", "from", "toward", "towards"}
@@ -364,6 +364,21 @@ DIR_ADV = frozenset(("across", "ahead", "along", "around", "ashore", "aside", "a
 #                  ruling of the same day adds `somewhere` and `everywhere` (not `nowhere`: not in the ruling).
 GOAL_ADV = frozenset(("here", "anywhere", "there", "home", "abroad", "elsewhere", "overseas", "outdoors", "upstairs",
                       "indoors", "downstairs", "downtown", "somewhere", "everywhere"))
+#   homenoun    -- (user ruling of 2026-10-28) a NOUN-tagged `home` that the treebank makes the verb's `comp:obj`
+#                  (`getting home`) is a goal under a non-manner motion verb too: `comp:pred`, same sense checks, the
+#                  `home` itself not counted as an object in the frame shape; only a bare singular `home` (no
+#                  dependents: not `a home`, `homes`). Not under a SOURCE verb (`source_verb`:
+#                  `leave home`), where the bare NP is the verb's Source and stays `comp:obj`.
+GOAL_NOUN = frozenset(("home",))
+SOURCE_ADV_ROLES = {"Source", "Initial_Location"}
+
+
+def source_verb(key, frames):
+    """True if the verb's non-manner motion classes take a bare NP only as a Source (leave, depart, escape, flee, exit,
+    vacate, abandon, desert, disembark, split: VerbNet frames `NP V NP` with the NP a Source / Initial_Location)."""
+    roles = {r for cid, frs in frames.get(key) or [] if motion_class(cid, NONMANNER_CLASSES) for fr in frs
+             for r in fr["advs"]}
+    return bool(roles) and roles <= SOURCE_ADV_ROLES
 
 
 def adverb_check(t, ctx, frames):
@@ -379,8 +394,9 @@ def adverb_check(t, ctx, frames):
     return None
 
 
-def adverb_targets(lines, lemmas):
-    """(line index, columns, verb key, verb lemma) for each `mod` ADV under a VERB whose lemma is in `lemmas`."""
+def adverb_targets(lines, lemmas, nouns=frozenset()):
+    """(line index, columns, verb key, verb lemma) for each `mod` ADV under a VERB whose lemma is in `lemmas`, and
+    each `comp:obj` NOUN under a VERB whose lemma is in `nouns`."""
     rows = {}
     for i, ln in enumerate(lines):
         if ln and not ln.startswith("#"):
@@ -388,7 +404,10 @@ def adverb_targets(lines, lemmas):
             if len(c) == 10 and c[0].isdigit():
                 rows[c[0]] = (i, c)
     for i, f in rows.values():
-        if f[3] != "ADV" or f[7] != "mod" or f[6] not in rows or f[2].lower() not in lemmas:
+        adv = f[3] == "ADV" and f[7] == "mod" and f[2].lower() in lemmas
+        noun = f[3] == "NOUN" and f[7] == "comp:obj" and f[2].lower() in nouns and f[1].lower() == f[2].lower() \
+            and not any(k[6] == f[0] for _, k in rows.values())       # bare NP.case `home`, not `a home`, `homes`
+        if not (adv or noun) or f[6] not in rows:
             continue
         v = rows[f[6]][1]
         if v[3] != "VERB":
@@ -547,11 +566,17 @@ def relabel(text, members, frames, gold, oc, lex, stats, rulings, log=None):
                 f[7] = lab                       # DEPREL only; MISC is never written
                 lines[i] = "\t".join(f)
         advs = (DIR_ADV if "nonmannerpred" in rulings else frozenset()) | (GOAL_ADV if "goaladv" in rulings else frozenset())
-        if advs:
+        nouns = GOAL_NOUN if "homenoun" in rulings else frozenset()
+        if advs or nouns:
             lines = blk.split("\n") if lines is None else lines
-            for i, f, key, lemma in list(adverb_targets(lines, advs)):
-                why = adverb_check(dict(key=key, lemma=lemma), shape_context(lines, f), frames)
+            for i, f, key, lemma in list(adverb_targets(lines, advs, nouns)):
+                ctx = shape_context(lines, f)
+                if f[7] == "comp:obj":
+                    ctx = dict(ctx, nobj=ctx["nobj"] - 1)      # the goal NP itself is not an object
+                why = adverb_check(dict(key=key, lemma=lemma), ctx, frames)
                 kind = "goal" if f[2].lower() in GOAL_ADV else "nonmanner"
+                if why is None and f[3] == "NOUN" and source_verb(key, frames):
+                    why = "source"                  # `leave home`: the Source, comp:obj
                 src = "adv:" + kind if why is None else f"adv:{kind}:no-" + why
                 stats[src] += 1
                 if log is not None:

@@ -217717,7 +217717,7 @@
 9	money	money	NOUN	NN	Number=Sing	7	comp:pred	_	Supersense=n.POSSESSION
 10	and	and	CCONJ	CC	_	11	cc	_	_
 11	getting	get	VERB	VBG	Tense=Pres|VerbForm=Part	2	conj:coord	_	Supersense=v.motion
-12	home	home	NOUN	NN	Number=Sing|Shared=No	11	comp:obj	_	Supersense=n.LOCATION
+12	home	home	NOUN	NN	Number=Sing|Shared=No	11	comp:pred	_	Supersense=n.LOCATION
 13	on	on	ADP	IN	Shared=No	11	mod	_	MWECat=PP|MWELemma=on time|MWELen=2|PRel[config]=default|PRel[gov]=11:get|PRel[obj]=14:time|Supersense[coding]=p.Locus|Supersense[scene]=p.Manner
 14	time	time	NOUN	NN	Number=Sing	13	comp:obj	_	SpaceAfter=No
 15	,	,	PUNCT	,	_	17	punct	_	_
