@@ -18,6 +18,8 @@ A verb is CORRECTED when all of these hold:
     not in the text. A form whose agreement is fixed by its shape (`is`, `has`, `does`, `deals` and any other -s form
     are 3rd singular; `am` is 1st singular) is never changed, so non-standard agreement (`I is`, `I mostly deals`,
     `They was`) is reported and kept.
+A subject `you` whose only dependents are a plural-addressee completion (plural_addressee: `you guys`, `you all`,
+`you two`, `you people`) counts as 2nd person PLURAL: the verb gets Person=2, and Number=Plur when it has a Number.
 Then Person (and Number, when the pronoun has one -- `you` has none, so its verb's Number is left) is set to the
 pronoun's.
 
@@ -38,6 +40,13 @@ def feats(s):
 
 def unfeats(d):
     return "|".join(f"{k}={d[k]}" for k in sorted(d, key=str.lower)) if d else "_"
+
+
+def plural_addressee(k):
+    """A completion that makes `you` a plural addressee: an unmarked nominal or quantifier in apposition to it
+    (`you guys`, `you people`, `you lot`: NOUN mod@unmarked; `you two`: NUM mod@unmarked; `you all`, `you both`:
+    DET det or mod@unmarked). A coordinated, relative or prepositional dependent is not one."""
+    return (k[7] == "mod@unmarked" and k[3] in ("NOUN", "NUM", "DET")) or (k[7] == "det" and k[3] == "DET")
 
 
 def form_ok(form, tense, person, number):
@@ -80,13 +89,17 @@ def fix_block(blk, stats, log, sid):
         s = prons[0]
         fs = feats(s[5])
         sp, sn = fs["Person"], fs.get("Number")
+        deps = [k for k in kids[s[0]] if k[7] != "punct"]
+        addressee = sp == "2" and deps and all(plural_addressee(k) for k in deps)
+        if addressee:                               # `you guys`, `you all`, `you two`: 2nd person plural
+            sn = "Plur"
         vp, vn = fv.get("Person"), fv.get("Number")
         mismatch = (vp is not None and vp != sp) or (vn is not None and sn is not None and vn != sn)
         if not mismatch:
             if vp is None and form_ok(v[1], fv.get("Tense"), sp, sn):
                 stats["no-person (not added)"] += 1
             continue
-        key = f"{v[1].lower()} / {s[1].lower()}"
+        key = f"{v[1].lower()} / {s[1].lower()}" + "".join(f" {k[1].lower()}" for k in deps if addressee)
         why = None
         if len(subs) > 1:
             why = "two subjects (not the verb's own)"
@@ -96,7 +109,7 @@ def fix_block(blk, stats, log, sid):
             why = "reflexive pronoun subject"
         elif any(k[7].startswith("conj") for k in kids[s[0]]):
             why = "coordinated subject"
-        elif any(k[7] != "punct" for k in kids[s[0]]):
+        elif deps and not addressee:
             why = "pronoun heads a larger subject (`you guys`)"
         elif "Typo=Yes" in v[5] or "Typo=Yes" in s[5]:
             why = "Typo=Yes"
