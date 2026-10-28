@@ -225,7 +225,7 @@ def circumstant(t, ocls, lex):
 
 RULINGS = ("occexist", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
            "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod",
-           "nonmannerobl", "nonmannerpred")
+           "nonmannerobl", "nonmannerpred", "goaladv")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
 # is a member of a motion, caused-motion, transfer / change-of-possession or removal class (or a subclass).
 GOAL_SOURCE_P = {"to", "into", "onto", "out", "off", "from", "toward", "towards"}
@@ -357,6 +357,14 @@ def motion_lexicon(frames, vn_dir):
 DIR_ADV = frozenset(("across", "ahead", "along", "around", "ashore", "aside", "away", "back", "down", "off", "out",
                      "through", "up", "sideways", "forward", "forwards", "over", "past", "round", "in", "onward",
                      "onwards", "east", "west", "north", "south"))
+#   goaladv     -- (user ruling of 2026-10-28) `here`, `anywhere` and the spatial NP.case words (cxSUD's PLACE_ADV
+#                  additions: there, home, abroad, elsewhere, overseas, outdoors, upstairs, indoors, downstairs,
+#                  downtown) are GOALS under a non-manner motion verb (`come here`, `go home`, `get anywhere`): `comp:pred`
+#                  as nonmannerpred, with the same targets (ADV, DEPREL `mod`) and the same sense checks. Not
+#                  `somewhere` / `everywhere` / `nowhere` (not in the ruling), and not a NOUN-tagged `home` /
+#                  `downtown` (`comp:obj` in the treebank: `getting home`, `leave downtown`).
+GOAL_ADV = frozenset(("here", "anywhere", "there", "home", "abroad", "elsewhere", "overseas", "outdoors", "upstairs",
+                      "indoors", "downstairs", "downtown"))
 
 
 def adverb_check(t, ctx, frames):
@@ -372,8 +380,8 @@ def adverb_check(t, ctx, frames):
     return None
 
 
-def adverb_targets(lines):
-    """(line index, columns, verb key, verb lemma) for each `mod` ADV under a VERB whose lemma is in DIR_ADV."""
+def adverb_targets(lines, lemmas):
+    """(line index, columns, verb key, verb lemma) for each `mod` ADV under a VERB whose lemma is in `lemmas`."""
     rows = {}
     for i, ln in enumerate(lines):
         if ln and not ln.startswith("#"):
@@ -381,7 +389,7 @@ def adverb_targets(lines):
             if len(c) == 10 and c[0].isdigit():
                 rows[c[0]] = (i, c)
     for i, f in rows.values():
-        if f[3] != "ADV" or f[7] != "mod" or f[6] not in rows or f[2].lower() not in DIR_ADV:
+        if f[3] != "ADV" or f[7] != "mod" or f[6] not in rows or f[2].lower() not in lemmas:
             continue
         v = rows[f[6]][1]
         if v[3] != "VERB":
@@ -539,11 +547,13 @@ def relabel(text, members, frames, gold, oc, lex, stats, rulings, log=None):
                 stats[f"{f[7]} -> {lab}"] += 1
                 f[7] = lab                       # DEPREL only; MISC is never written
                 lines[i] = "\t".join(f)
-        if "nonmannerpred" in rulings:
+        advs = (DIR_ADV if "nonmannerpred" in rulings else frozenset()) | (GOAL_ADV if "goaladv" in rulings else frozenset())
+        if advs:
             lines = blk.split("\n") if lines is None else lines
-            for i, f, key, lemma in list(adverb_targets(lines)):
+            for i, f, key, lemma in list(adverb_targets(lines, advs)):
                 why = adverb_check(dict(key=key, lemma=lemma), shape_context(lines, f), frames)
-                src = "adv:nonmanner" if why is None else "adv:no-" + why
+                kind = "goal" if f[2].lower() in GOAL_ADV else "nonmanner"
+                src = "adv:" + kind if why is None else f"adv:{kind}:no-" + why
                 stats[src] += 1
                 if log is not None:
                     log.append((sid, f[0], key, f[2].lower(), f[7], "comp:pred" if why is None else f[7], src, f[1]))
