@@ -311,10 +311,11 @@ MANNER_EXCLUDED_LEMMAS = {"move"}
 #                  PP: comp:obl. Same three sense checks as mannermod (`motion_check` with NONMANNER_CLASSES), and a
 #                  verb that is also in a manner class is left to mannermod. (`come from Seattle` is comp:obl;
 #                  the origin rule it used to override is reverted.)
-#                  LABEL REVISED (user ruling of 2026-10-28, later the same day): "Any complement that conveys the same
-#                  predicate as the verb should be `comp:pred`, regardless of its syntactic form." The PP is
-#                  `comp:pred`, like the directional adverbs (nonmannerpred) and goals (goaladv), whatever its current
-#                  label (gold comp:obl included). Bare NP sources (baresource, `leave home`) stay `comp:obj`.
+#                  (A same-day ruling briefly made these `comp:pred`; it was replaced by the user's final ruling:
+#                  "subcategorised directionals should be `comp:obl` throughout" -- SUD's comp_obl example is `coming
+#                  into the area`, and comp:pred is for predicative arguments of a copula or verb. So the PP, the
+#                  directional adverb (nonmannerpred) and the goal word (goaladv, homenoun) are all `comp:obl`, whatever
+#                  their current label. Bare NP sources (baresource, `leave home`) stay `comp:obj`.)
 NONMANNER_CLASSES = ("escape-51.1", "leave-51.2", "reach-51.8")
 
 
@@ -349,8 +350,9 @@ def motion_lexicon(frames, vn_dir):
             "manner": manner, "nonmanner": nonmanner}
 
 
-#   nonmannerpred -- (user ruling of 2026-10-28) a DIRECTIONAL ADVERB under a non-manner motion verb is `comp:pred`
-#                  (`come back`, `go away`, `get out`). Targets: an ADV whose DEPREL is `mod` (never `compound@prt`,
+#   nonmannerpred -- (user rulings of 2026-10-28) a DIRECTIONAL ADVERB under a non-manner motion verb is subcategorised:
+#                  `comp:obl` like the PP (`come back`, `go away`, `get out`; first ruled `comp:pred`, then `comp:obl`
+#                  throughout). Targets: an ADV whose DEPREL is `mod` or `comp:pred` (never `compound@prt`,
 #                  which also changes the verb key) and whose lemma is in DIR_ADV (the particles of path and goal of
 #                  cxSUD's DIRECTIONAL_ADV, minus `home`, which is in GOAL_ADV), under a VERB. Sense checks, the
 #                  counterparts of motion_check's for a phrase with no preposition and no object (`adverb_check`):
@@ -363,18 +365,18 @@ DIR_ADV = frozenset(("across", "ahead", "along", "around", "ashore", "aside", "a
                      "onwards", "east", "west", "north", "south"))
 #   goaladv     -- (user ruling of 2026-10-28) `here`, `anywhere` and the spatial NP.case words (cxSUD's PLACE_ADV
 #                  additions: there, home, abroad, elsewhere, overseas, outdoors, upstairs, indoors, downstairs,
-#                  downtown) are GOALS under a non-manner motion verb (`come here`, `go home`, `get anywhere`): `comp:pred`
+#                  downtown) are GOALS under a non-manner motion verb (`come here`, `go home`, `get anywhere`): `comp:obl`
 #                  as nonmannerpred, with the same targets (ADV, DEPREL `mod`) and the same sense checks. A later
 #                  ruling of the same day adds `somewhere` and `everywhere` (not `nowhere`: not in the ruling).
 GOAL_ADV = frozenset(("here", "anywhere", "there", "home", "abroad", "elsewhere", "overseas", "outdoors", "upstairs",
                       "indoors", "downstairs", "downtown", "somewhere", "everywhere"))
 #   homenoun    -- (user ruling of 2026-10-28) a NOUN-tagged `home` that the treebank makes the verb's `comp:obj`
-#                  (`getting home`) is a goal under a non-manner motion verb too: `comp:pred`, same sense checks, the
+#                  (`getting home`) is a goal under a non-manner motion verb too: `comp:obl`, same sense checks, the
 #                  `home` itself not counted as an object in the frame shape; only a bare singular `home` (no
 #                  dependents: not `a home`, `homes`). Not under a SOURCE verb (`source_verb`:
 #                  `leave home`), where the bare NP is the verb's Source and stays `comp:obj`.
 #   baresource  -- (user ruling of 2026-10-28) a bare SOURCE is the verb's object: a goaladv word (ADV, DEPREL `mod`)
-#                  under a source verb (source_verb) that passes the same sense checks is `comp:obj`, not `comp:pred`
+#                  under a source verb (source_verb) that passes the same sense checks is `comp:obj`, not `comp:obl`
 #                  (`leave here`). `leave downtown`, `leave home` are already `comp:obj` in the treebank.
 GOAL_NOUN = frozenset(("home",))
 SOURCE_ADV_ROLES = {"Source", "Initial_Location"}
@@ -402,7 +404,7 @@ def adverb_check(t, ctx, frames):
 
 
 def adverb_targets(lines, lemmas, nouns=frozenset()):
-    """(line index, columns, verb key, verb lemma) for each `mod` ADV under a VERB whose lemma is in `lemmas`, and
+    """(line index, columns, verb key, verb lemma) for each `mod` / `comp:pred` ADV under a VERB whose lemma is in `lemmas`, and
     each `comp:obj` NOUN under a VERB whose lemma is in `nouns`."""
     rows = {}
     for i, ln in enumerate(lines):
@@ -411,8 +413,8 @@ def adverb_targets(lines, lemmas, nouns=frozenset()):
             if len(c) == 10 and c[0].isdigit():
                 rows[c[0]] = (i, c)
     for i, f in rows.values():
-        adv = f[3] == "ADV" and f[7] == "mod" and f[2].lower() in lemmas
-        noun = f[3] == "NOUN" and f[7] == "comp:obj" and f[2].lower() in nouns and f[1].lower() == f[2].lower() \
+        adv = f[3] == "ADV" and f[7] in ("mod", "comp:pred") and f[2].lower() in lemmas
+        noun = f[3] == "NOUN" and f[7] in ("comp:obj", "comp:pred") and f[2].lower() in nouns and f[1].lower() == f[2].lower() \
             and not any(k[6] == f[0] for _, k in rows.values())       # bare NP.case `home`, not `a home`, `homes`
         if not (adv or noun) or f[6] not in rows:
             continue
@@ -517,7 +519,7 @@ def decide(t, ctx, members, frames, oc, lex, rulings=RULINGS):
     nlic = sum(1 for _, lic in classes if prep in lic)
     srcverb = "srcselect" in rulings and prep == "from" and any(motion_class(cid, SOURCE_CLASSES) for cid, _ in classes)
     if "nonmannerobl" in rulings and prep in V.DIRECTIONAL and nonmanner_check(t, ocls, frames, oc) is None:
-        return "dir:nonmanner", "comp:pred"        # a non-manner motion verb's directional conveys its predicate
+        return "dir:nonmanner", "comp:obl"         # a non-manner motion verb subcategorises its directional
     if "mannermod" in rulings and prep in V.DIRECTIONAL and manner_check(t, ocls, frames, oc) is None:
         return "dir:manner", "mod"                 # a manner-of-motion verb's directional is a secondary predicate
     if "nodir" not in rulings and prep in V.DIRECTIONAL and ocls != "time":
@@ -584,7 +586,7 @@ def relabel(text, members, frames, gold, oc, lex, stats, rulings, log=None):
                 kind = "goal" if f[2].lower() in GOAL_ADV else "nonmanner"
                 if why is None and f[3] == "NOUN" and source_verb(key, frames):
                     why = "source"                  # `leave home`: the Source, comp:obj
-                lab = "comp:pred"
+                lab = "comp:obl"
                 if why is None and f[3] == "ADV" and kind == "goal" and source_verb(key, frames):
                     if "baresource" in rulings:
                         kind, lab = "source", "comp:obj"   # `leave here`: a bare Source is the object
