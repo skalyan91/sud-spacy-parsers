@@ -3476,7 +3476,7 @@
 17	a	a	DET	DT	Definite=Ind|PronType=Art	18	det	_	_
 18	horseman	horseman	NOUN	NN	Number=Sing	16	comp:obj	_	_
 19	charging	charge	VERB	VBG	VerbForm=Ger	18	mod	_	_
-20	up	up	ADP	IN	_	19	comp:obl	_	_
+20	up	up	ADP	IN	_	19	mod	_	_
 21	a	a	DET	DT	Definite=Ind|PronType=Art	23	det	_	_
 22	steep	steep	ADJ	JJ	Degree=Pos	23	mod	_	_
 23	cliff	cliff	NOUN	NN	Number=Sing	20	comp:obj	_	SpaceAfter=No
@@ -22538,7 +22538,7 @@
 3	from	from	ADP	IN	_	2	comp:pred	_	_
 4	mexico	Mexico	PROPN	NNP	Number=Sing	3	comp:obj	_	_
 5	traveling	travel	VERB	VBG	Tense=Pres|VerbForm=Part	3	conj:coord	_	_
-6	to	to	ADP	IN	Shared=No	5	comp:obl	_	_
+6	to	to	ADP	IN	Shared=No	5	mod	_	_
 7	san	San	PROPN	NNP	Number=Sing	9	compound	_	_
 8	francisco	Francisco	PROPN	NNP	Number=Sing	7	flat	_	_
 9	california	California	PROPN	NNP	Number=Sing	6	comp:obj	_	_
@@ -24045,7 +24045,7 @@
 # sent_id = answers-20111107155302AAXXuM1_ans-0006
 # text = Hop onto a Hop On/Hop Off bus.
 1	Hop	hop	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	_
-2	onto	onto	ADP	IN	_	1	comp:obl	_	_
+2	onto	onto	ADP	IN	_	1	mod	_	_
 3	a	a	DET	DT	Definite=Ind|PronType=Art	9	det	_	_
 4	Hop	hop	VERB	VB	VerbForm=Inf	9	compound	_	_
 5	On	on	ADV	RB	_	4	mod	_	SpaceAfter=No
@@ -24376,7 +24376,7 @@
 9	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	10	mod@poss	_	_
 10	hamster	hamster	NOUN	NN	Number=Sing	11	subj	_	_
 11	escaped	escape	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-12	from	from	ADP	IN	_	11	mod	_	_
+12	from	from	ADP	IN	_	11	comp:obl	_	_
 13	his	his	PRON	PRP$	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	14	mod@poss	_	_
 14	cage	cage	NOUN	NN	Number=Sing	12	comp:obj	_	SpaceAfter=No
 15	.	.	PUNCT	.	_	11	punct	_	_
@@ -30868,7 +30868,7 @@
 3	having	have	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	MWECat=AUX|MWELemma=have to|MWELen=2|MWEString=having to
 4	to	to	PART	TO	_	3	comp:obl	_	_
 5	drive	drive	VERB	VB	VerbForm=Inf	4	comp:obj	_	Subject=SubjRaising|Supersense=v.motion
-6	to	to	ADP	IN	_	5	comp:obl	_	PRel[config]=default|PRel[gov]=5:drive|PRel[obj]=7:San|Supersense=p.Goal
+6	to	to	ADP	IN	_	5	mod	_	PRel[config]=default|PRel[gov]=5:drive|PRel[obj]=7:San|Supersense=p.Goal
 7	San	San	PROPN	NNP	Number=Sing	6	comp:obj	_	MWECat=N|MWELemma=San Francisco|MWELen=2|Supersense=n.LOCATION
 8	Francisco	Francisco	PROPN	NNP	Number=Sing	7	flat	_	_
 9	for	for	ADP	IN	_	5	mod	_	PRel[config]=default|PRel[gov]=5:drive|PRel[obj]=13:pedi|Supersense=p.Purpose
@@ -31113,7 +31113,7 @@
 3	joy	joy	NOUN	NN	Number=Sing	0	root	_	Supersense=n.COGNITION
 4	to	to	PART	TO	_	3	subj	_	_
 5	stroll	stroll	VERB	VB	VerbForm=Inf	4	comp:obj	_	Supersense=v.motion
-6	off	off	ADP	IN	_	5	comp:obl	_	PRel[config]=default|PRel[gov]=5:stroll|PRel[obj]=9:Road|Supersense=p.Source
+6	off	off	ADP	IN	_	5	mod	_	PRel[config]=default|PRel[gov]=5:stroll|PRel[obj]=9:Road|Supersense=p.Source
 7	historic	historic	ADJ	JJ	Degree=Pos	9	mod	_	_
 8	Canyon	Canyon	PROPN	NNP	Number=Sing	9	compound	_	MWECat=N|MWELemma=Canyon Road|MWELen=2|Supersense=n.LOCATION
 9	Road	Road	PROPN	NNP	Number=Sing	6	comp:obj	_	_
@@ -48447,7 +48447,7 @@
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	Entity=(1-person-giv:act-snnsn-cf1-2-coref
 18	parents	parent	NOUN	NNS	Number=Plur	19	subj	_	Entity=1)|MSeg=parent-s
 19	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	16	comp:obj	_	_
-20	from	from	ADP	IN	_	19	mod	_	_
+20	from	from	ADP	IN	_	19	comp:obl	_	_
 21	India	India	PROPN	NNP	Number=Sing	20	comp:obj	_	Entity=(63-place-giv:inact-snnnn-cf3-8-pred-India|MSeg=Ind-ia|SpaceAfter=No
 22	,	,	PUNCT	,	_	25	punct	_	_
 23	where	where	ADV	WRB	PronType=Int	25	mod	_	Discourse=elaboration-attribute:67->66:0:_
@@ -55085,7 +55085,7 @@
 31	dawn	dawn	NOUN	NN	Number=Sing	30	comp:obj	_	Bridge=28<31:comparison-time|Entity=(31-time-acc:inf-nnnnn-cf4-1-sgl)30)
 32	and	and	CCONJ	CC	_	33	cc	_	Discourse=joint-sequence_m:26->22:2:dm-and-219-_|PDTB=Explicit:Expansion.Conjunction:and:219:209-218:220-224;Implicit:Temporal.Asynchronous.Precedence:then:_:209-218:219-224
 33	drove	drive	VERB	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	24	conj:coord@emb	_	_
-34	to	to	ADP	IN	Shared=No	33	comp:obl	_	_
+34	to	to	ADP	IN	Shared=No	33	mod	_	_
 35	Crater	Crater	PROPN	NNP	Number=Sing	36	compound	_	Entity=(32-place-new-sssns-cf7-1,2-coref-Crater_Lake_National_Park
 36	Lake	Lake	PROPN	NNP	Number=Sing	34	comp:obj	_	Entity=32)23)|SpaceAfter=No
 37	.	.	PUNCT	.	_	11	punct	_	_
@@ -56038,7 +56038,7 @@
 2	get	get	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	to	to	PART	TO	_	2	comp:obl	_	_
 4	walk	walk	VERB	VB	VerbForm=Inf	3	comp:obj	_	Subject=SubjRaising
-5	through	through	ADP	IN	_	4	comp:obl	_	_
+5	through	through	ADP	IN	_	4	mod	_	_
 6	all	all	DET	PDT	PronType=Ind	8	det@predet	_	Entity=(92-place-giv:act-snsnn-cf1*-3-coref
 7	these	this	DET	DT	Number=Plur|PronType=Dem	8	det	_	_
 8	gardens	garden	NOUN	NNS	Number=Plur	5	comp:obj	_	Entity=92)|MSeg=garden-s
@@ -59458,7 +59458,7 @@
 21	the	the	DET	DT	Definite=Def|PronType=Art	22	det	_	Entity=(19-object-giv:act-snnnn-cf1-2-coref
 22	ships	ship	NOUN	NNS	Number=Plur	23	subj	_	Entity=19)|MSeg=ship-s
 23	retreated	retreat	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	20	comp:obj	_	MSeg=retreat-ed
-24	from	from	ADP	IN	_	23	mod	_	_
+24	from	from	ADP	IN	_	23	comp:obl	_	_
 25	Manila	Manila	PROPN	NNP	Number=Sing	26	compound	_	Entity=(72-place-auto-nnnnn-cf2-1,2-sgl-Manila_Bay(73-place-new-nnnnn-cf8-1-sgl-Manila)
 26	Bay	Bay	PROPN	NNP	Number=Sing	24	comp:obj	_	Entity=72)|SpaceAfter=No
 27	.	.	PUNCT	.	_	12	punct	_	_
