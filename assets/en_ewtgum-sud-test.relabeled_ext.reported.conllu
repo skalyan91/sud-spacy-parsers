@@ -31097,7 +31097,7 @@
 # sent_id = reviews-048644-0002
 # newpar id = reviews-048644-p0002
 # text = From the outside Ichiban looks like it will be terrible.
-1	From	from	ADP	IN	_	5	mod	_	PRel[config]=default|PRel[gov]=5:look|PRel[obj]=3:outside|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
+1	From	from	ADP	IN	_	5	comp:obl	_	PRel[config]=default|PRel[gov]=5:look|PRel[obj]=3:outside|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
 2	the	the	DET	DT	Definite=Def|PronType=Art	3	det	_	_
 3	outside	outside	NOUN	NN	Number=Sing	1	comp:obj	_	Supersense=n.LOCATION
 4	Ichiban	Ichiban	PROPN	NNP	Number=Sing	5	subj	_	Supersense=n.GROUP
@@ -46746,7 +46746,7 @@
 9	Columbia	Columbia	PROPN	NNP	Number=Sing	10	subj	_	Entity=18)|MSeg=Columb-ia|XML=<hi rend:::"italic"></hi></ref>
 10	lifted	lift	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=lift-ed
 11	off	off	ADP	RP	_	10	compound@prt	_	_
-12	from	from	ADP	IN	_	10	mod	_	_
+12	from	from	ADP	IN	_	10	comp:obl	_	_
 13	the	the	DET	DT	Definite=Def|PronType=Art	16	det	_	Entity=(19-place-giv:act-snssn-cf2-2,3,4-coref-Kennedy_Space_Center
 14	Kennedy	Kennedy	PROPN	NNP	Number=Sing	16	compound	_	_
 15	Space	Space	PROPN	NNP	Number=Sing	16	compound	_	_
@@ -57098,7 +57098,7 @@
 23	standing	stand	VERB	VBG	Tense=Pres|VerbForm=Part	20	conj:coord	_	MSeg=stand-ing
 24	not	not	PART	RB	Polarity=Neg	25	mod	_	Negation=Yes
 25	far	far	ADV	RB	Degree=Pos|Shared=No	23	mod	_	_
-26	from	from	ADP	IN	Shared=No	23	mod	_	_
+26	from	from	ADP	IN	Shared=No	23	comp:obl	_	_
 27	a	a	DET	DT	Definite=Ind|PronType=Art	28	det	_	Entity=(75-place-new-nnnnn-cf5-2-sgl
 28	saloon	saloon	NOUN	NN	Number=Sing	26	comp:obj	_	_
 29	from	from	ADP	IN	_	28	mod	_	_
@@ -57196,7 +57196,7 @@
 7	performing	performing	NOUN	NN	Number=Sing	8	compound	_	Entity=(89-abstract-new-nnnnn-cf2-2-sgl|MSeg=perform-ing
 8	arts	art	NOUN	NNS	Number=Plur	6	comp:obj	_	MSeg=art-s
 9	ranging	range	VERB	VBG	VerbForm=Ger	8	mod	_	Discourse=elaboration-attribute:40->39:0:syn-mdf-502-_+syn-nmn-503-_|MSeg=rang-ing
-10	from	from	ADP	IN	_	9	mod	_	_
+10	from	from	ADP	IN	_	9	comp:obl	_	_
 11	nightclubs	nightclub	NOUN	NNS	Number=Plur	10	comp:obj	_	Entity=(90-place-new-snnnn-cf3-1-sgl)|MSeg=nightclub-s
 12	to	to	ADP	IN	_	9	comp:obl	_	_
 13	music	music	NOUN	NN	Number=Sing|Shared=No	14	compound	_	Entity=(91-place-new-nnnnn-cf4-2-sgl
@@ -57333,7 +57333,7 @@
 7	north	north	ADV	RB	Degree=Pos	9	compound	_	SpaceAfter=No|XML=<w>
 8	-	-	PUNCT	HYPH	_	7	punct	_	SpaceAfter=No
 9	northwest	northwest	ADV	RB	Degree=Pos	6	mod	_	XML=</w>
-10	from	from	ADP	IN	_	6	mod	_	_
+10	from	from	ADP	IN	_	6	comp:obl	_	_
 11	Downtown	Downtown	PROPN	NNP	Number=Sing	10	comp:obj	_	Entity=(3-place-giv:act-ssnss-cf1*-1-coref)|MSeg=Down-town|SpaceAfter=No
 12	,	,	PUNCT	,	_	13	punct	_	_
 13	centered	center	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	4	mod	_	Discourse=elaboration-attribute:48->46:1:syn-nmn-617-_|MSeg=center-ed
@@ -57497,7 +57497,7 @@
 13	a	a	DET	DT	Definite=Ind|PronType=Art	14	det	_	Entity=(129-place-giv:act-nnnns-cf3-2-appos-Piedmont_Avenue_%28Oakland%2C_California%29
 14	street	street	NOUN	NN	Number=Sing	11	conj:appos	_	_
 15	extending	extend	VERB	VBG	VerbForm=Ger	14	mod	_	Discourse=elaboration-attribute:57->56:0:syn-mdf-745-_+syn-nmn-746-_|MSeg=extend-ing
-16	from	from	ADP	IN	_	15	mod	_	_
+16	from	from	ADP	IN	_	15	comp:obl	_	_
 17	Broadway	Broadway	PROPN	NNP	Number=Sing	16	comp:obj	_	Entity=(53-place-giv:inact-nnnnn-cf5-1-coref-Broadway_%28San_Francisco%29)|MSeg=Broad-way
 18	near	near	ADP	IN	_	17	mod	_	_
 19	34th	34th	ADJ	JJ	Degree=Pos|NumForm=Combi|NumType=Ord	18	comp:obj	_	Entity=(130-place-new-nnnnn-cf13-1-sgl)

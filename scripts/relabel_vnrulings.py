@@ -7,8 +7,10 @@ are consulted only for a nominal object (NOUN / PROPN / NUM), and a WordNet firs
 only if at least half of the noun senses of the lemma are noun.time (grave, history, cycle are not times).
 Per token, first match of:
 
-  1. ORIGIN `from` -> mod. `from` with a place-class object, whatever VerbNet says about the verb and
-     whether or not the verb is in VerbNet (ruling 2: origin `from` is a modifier, all of it).
+  1. (retired) ORIGIN `from` -> mod. Ruling 2 of 2026-10-26 (origin `from` with a place-class object is a
+     modifier, all of it) was REVERTED by the user on 2026-10-28 as mistaken, together with the narrower
+     fallback that made it `mod` when no VerbNet class of the verb licenses `from`: origin `from` now goes
+     through the ordinary rules below (`come from India`, `escape from his cage`: comp:obl).
   2. NARROW DIRECTIONAL -> comp:obl (`narrowdir`; the old blanket directional rule is gone, `nodir`): a
      goal / source preposition (GOAL_SOURCE_P) or path preposition (PATH_P) under a verb that is a member of
      a motion, caused-motion, transfer / change-of-possession or removal class (MOTION_CLASSES). Comes before
@@ -221,7 +223,7 @@ def circumstant(t, ocls, lex):
     return None
 
 
-RULINGS = ("occexist", "origin", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
+RULINGS = ("occexist", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
            "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod",
            "nonmannerobl")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
@@ -251,9 +253,10 @@ MOTION_CLASSES = ("put-9.1", "put_spatial-9.2", "funnel-9.3", "put_direction-9.4
 #                  onto) is a selected Goal / Destination / Recipient / Result unless a circumstant rule fires
 #                  first (time, fronted, fixed PP ...). VerbNet's own frames omit it for many verbs (expand to,
 #                  reduce to, spread to, agree to, promote to), so no class membership is required.
-#   srcselect   -- origin `from` (ruling 2) is a modifier only under motion, appearance and existence verbs; under a
-#                  verb of a source-taking class (removal, deprivation, separation, obtaining: SOURCE_CLASSES) the
-#                  `from` PP is the verb's Source and is comp:obl (separate from, obtain from, withdraw from).
+#   srcselect   -- under a verb of a source-taking class (removal, deprivation, separation, obtaining: SOURCE_CLASSES)
+#                  the `from` PP is the verb's Source and takes the narrow directional rule, comp:obl (separate from,
+#                  obtain from, withdraw from). (It was written as an exception to ruling 2, origin `from` -> mod,
+#                  which is reverted.)
 SOURCE_CLASSES = ("remove-10.1", "banish-10.2", "clear-10.3", "steal-10.5", "cheat-10.6.1", "deprive-10.6.2",
                   "free-10.6.3", "rob-10.6.4", "separate-23.1", "disassemble-23.3", "get-13.5.1", "obtain-13.5.2",
                   "exchange-13.6.1", "substitute-13.6.2")
@@ -306,8 +309,8 @@ MANNER_EXCLUDED_LEMMAS = {"move"}
 #   nonmannerobl -- (user ruling of 2026-10-28, the converse of mannermod) a motion verb that does NOT specify a manner
 #                  (escape-51.1: come, go, arrive, enter ...; leave-51.2; reach-51.8) subcategorises its directional
 #                  PP: comp:obl. Same three sense checks as mannermod (`motion_check` with NONMANNER_CLASSES), and a
-#                  verb that is also in a manner class is left to mannermod. Comes BEFORE the origin rule, so it
-#                  overrides ruling 2 (origin `from` -> mod) for these verbs: `come from Seattle` is comp:obl.
+#                  verb that is also in a manner class is left to mannermod. (`come from Seattle` is comp:obl;
+#                  the origin rule it used to override is reverted.)
 NONMANNER_CLASSES = ("escape-51.1", "leave-51.2", "reach-51.8")
 
 
@@ -436,8 +439,6 @@ def decide(t, ctx, members, frames, oc, lex, rulings=RULINGS):
     srcverb = "srcselect" in rulings and prep == "from" and any(motion_class(cid, SOURCE_CLASSES) for cid, _ in classes)
     if "nonmannerobl" in rulings and prep in V.DIRECTIONAL and nonmanner_check(t, ocls, frames, oc) is None:
         return "dir:nonmanner", "comp:obl"         # a non-manner motion verb subcategorises its directional
-    if prep == "from" and ocls == "place" and not srcverb and ("origin" in rulings or (classes and nlic == 0)):
-        return "circ:origin", "mod"
     if "mannermod" in rulings and prep in V.DIRECTIONAL and manner_check(t, ocls, frames, oc) is None:
         return "dir:manner", "mod"                 # a manner-of-motion verb's directional is a secondary predicate
     if "nodir" not in rulings and prep in V.DIRECTIONAL and ocls != "time":

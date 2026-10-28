@@ -680,7 +680,7 @@
 45	their	their	PRON	PRP$	Case=Gen|Number=Plur|Person=3|Poss=Yes|PronType=Prs	46	subj@pass	_	_
 46	being	be	AUX	VBG	Tense=Pres|VerbForm=Part	44	comp:obj	_	_
 47	excluded	exclude	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	46	comp:aux@pass	_	_
-48	from	from	ADP	IN	_	47	mod	_	_
+48	from	from	ADP	IN	_	47	comp:obl	_	_
 49	civil	civil	ADJ	JJ	Degree=Pos	50	mod	_	_
 50	office	office	NOUN	NN	Number=Sing	48	comp:obj	_	SpaceAfter=No
 51	.	.	PUNCT	.	_	1	punct	_	_
@@ -5612,7 +5612,7 @@
 9	operations	operation	NOUN	NNS	Number=Plur	8	comp:obj	_	_
 10	against	against	ADP	IN	_	9	comp:obl	_	_
 11	Israel	Israel	PROPN	NNP	Number=Sing	10	comp:obj	_	_
-12	from	from	ADP	IN	_	8	mod	_	_
+12	from	from	ADP	IN	_	8	comp:obl	_	_
 13	Iraq	Iraq	PROPN	NNP	Number=Sing	12	comp:obj	_	SpaceAfter=No
 14	.	.	PUNCT	.	_	2	punct	_	_
 
@@ -12642,7 +12642,7 @@
 22	his	his	PRON	PRP$	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	24	mod@poss	_	_
 23	bloody	bloody	ADJ	JJ	Degree=Pos	24	mod	_	_
 24	trail	trail	NOUN	NN	Number=Sing	21	comp:obj	_	_
-25	from	from	ADP	IN	_	21	mod	_	_
+25	from	from	ADP	IN	_	21	comp:obl	_	_
 26	the	the	DET	DT	Definite=Def|PronType=Art	27	det	_	_
 27	Philippines	Philippines	PROPN	NNPS	Number=Ptan	25	comp:obj	_	SpaceAfter=No
 28	,	,	PUNCT	,	_	29	punct	_	_
@@ -16205,7 +16205,7 @@
 12	by	by	ADP	IN	_	11	comp:obl@agent	_	_
 13	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	_
 14	LTTE	LTTE	PROPN	NNP	Number=Sing	12	comp:obj	_	_
-15	from	from	ADP	IN	_	11	mod	_	_
+15	from	from	ADP	IN	_	11	comp:obl	_	_
 16	Laos	Laos	PROPN	NNP	Number=Sing	15	comp:obj	_	SpaceAfter=No
 17	,	,	PUNCT	,	_	18	punct	_	_
 18	Cambodia	Cambodia	PROPN	NNP	Number=Sing	16	conj:coord	_	_
@@ -31806,7 +31806,7 @@
 6	who	who	PRON	WP	PronType=Rel	8	subj	_	_
 7	deliberately	deliberately	ADV	RB	_	8	mod	_	_
 8	moves	move	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	5	mod@relcl	_	Cxn=rc-wh-nsubj
-9	from	from	ADP	IN	_	8	mod	_	_
+9	from	from	ADP	IN	_	8	comp:obl	_	_
 10	one	one	NUM	CD	NumForm=Word|NumType=Card	11	mod	_	_
 11	location	location	NOUN	NN	Number=Sing	9	comp:obj	_	_
 12	to	to	ADP	IN	_	8	comp:obl	_	_
@@ -32084,7 +32084,7 @@
 29	address	address	VERB	VB	VerbForm=Inf	27	comp:aux	_	_
 30	killers	killer	NOUN	NNS	Number=Plur	31	subj	_	_
 31	shooting	shoot	VERB	VBG	VerbForm=Ger	29	comp:obj	_	_
-32	from	from	ADP	IN	_	31	mod	_	_
+32	from	from	ADP	IN	_	31	comp:obl	_	_
 33	hospitals	hospital	NOUN	NNS	Number=Plur	32	comp:obj	_	SpaceAfter=No
 34	,	,	PUNCT	,	_	35	punct	_	_
 35	mosques	mosque	NOUN	NNS	Number=Plur	33	conj:coord	_	_
@@ -37844,7 +37844,7 @@
 29	in	in	ADP	IN	_	24	mod	_	_
 30	March	March	PROPN	NNP	Number=Sing	29	comp:obj	_	_
 31	1998	1998	NUM	CD	NumForm=Digit|NumType=Card	30	mod@unmarked	_	_
-32	from	from	ADP	IN	_	24	mod	_	_
+32	from	from	ADP	IN	_	24	comp:obl	_	_
 33	Sudan	Sudan	PROPN	NNP	Number=Sing	32	comp:obj	_	SpaceAfter=No
 34	.	.	PUNCT	.	_	15	punct	_	_
 
@@ -56628,7 +56628,7 @@
 11	will	will	AUX	MD	VerbForm=Fin	2	conj:coord	_	_
 12	be	be	AUX	VB	Shared=No|VerbForm=Inf	11	comp:aux	_	_
 13	moving	move	VERB	VBG	Tense=Pres|VerbForm=Part	12	comp:aux	_	_
-14	from	from	ADP	IN	_	13	mod	_	_
+14	from	from	ADP	IN	_	13	comp:obl	_	_
 15	Buenos	Buenos	PROPN	NNP	Number=Sing	14	comp:obj	_	_
 16	Aires	Aires	PROPN	NNP	Number=Sing	15	flat	_	_
 17	to	to	ADP	IN	_	13	comp:obl	_	_
@@ -112141,7 +112141,7 @@
 14	try	try	VERB	VB	Mood=Imp|VerbForm=Fin	8	conj:coord	_	_
 15	to	to	PART	TO	Shared=No	14	comp:obl	_	_
 16	translate	translate	VERB	VB	VerbForm=Inf	15	comp:obj	_	Subject=SubjRaising
-17	from	from	ADP	IN	_	16	mod	_	_
+17	from	from	ADP	IN	_	16	comp:obl	_	_
 18	Sanskrit	Sanskrit	PROPN	NNP	Number=Sing	17	comp:obj	_	_
 19	(	(	PUNCT	-LRB-	_	22	punct	_	SpaceAfter=No
 20	BABA	baba	NOUN	NN	Number=Sing	22	compound	_	_
@@ -116077,7 +116077,7 @@
 23	assemble	assemble	VERB	VB	VerbForm=Inf	22	comp:aux	_	Cxn=rc-that-obl:unmarked
 24	and	and	CCONJ	CC	_	25	cc	_	_
 25	launch	launch	VERB	VB	VerbForm=Inf	23	conj:coord	_	_
-26	from	from	ADP	IN	Shared=No	25	mod	_	_
+26	from	from	ADP	IN	Shared=No	25	comp:obl	_	_
 27-28	Earth's	_	_	_	_	_	_	_	_
 27	Earth	Earth	PROPN	NNP	Number=Sing	28	comp:obj	_	_
 28	's	's	PART	POS	_	29	udep@poss	_	_
@@ -159835,7 +159835,7 @@
 6	are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	4	mod@relcl	_	_
 7	served	serve	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	6	comp:aux@pass	_	Cxn=rc-that-nsubj:pass
 8	regularly	regularly	ADV	RB	_	7	mod	_	_
-9	from	from	ADP	IN	_	7	mod	_	_
+9	from	from	ADP	IN	_	7	comp:obl	_	_
 10	the	the	DET	DT	Definite=Def|PronType=Art	12	det	_	_
 11	larger	large	ADJ	JJR	Degree=Cmp	12	mod	_	_
 12	cities	city	NOUN	NNS	Number=Plur	9	comp:obj	_	_
@@ -169719,7 +169719,7 @@
 1	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	2	subj	_	_
 2	m	be	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|Typo=Yes|VerbForm=Fin	0	root	_	CorrectForm='m
 3	moving	move	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:aux	_	_
-4	from	from	ADP	IN	_	3	mod	_	_
+4	from	from	ADP	IN	_	3	comp:obl	_	_
 5	South	South	PROPN	NNP	Number=Sing	6	compound	_	_
 6	Carolina	Carolina	PROPN	NNP	Number=Sing	4	comp:obj	_	_
 7	so	so	ADV	RB	_	9	mod	_	_
@@ -202115,7 +202115,7 @@
 2	live	live	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	Supersense=v.social
 3	10	10	NUM	CD	NumForm=Digit|NumType=Card	4	mod	_	_
 4	minutes	minute	NOUN	NNS	Number=Plur	5	mod@unmarked	_	Supersense=n.TIME
-5	from	from	ADP	IN	_	2	mod	_	PRel[config]=default|PRel[gov]=2:live|PRel[obj]=7:City|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
+5	from	from	ADP	IN	_	2	comp:obl	_	PRel[config]=default|PRel[gov]=2:live|PRel[obj]=7:City|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
 6	Cycle	Cycle	PROPN	NNP	Number=Sing	7	compound	_	MWECat=N|MWELemma=Cycle City|MWELen=2|Supersense=n.GROUP
 7	City	City	PROPN	NNP	Number=Sing	5	comp:obj	_	SpaceAfter=No
 8	,	,	PUNCT	,	Shared=Yes	11	punct	_	_
@@ -222413,7 +222413,7 @@
 4	Centre	Centre	PROPN	NNP	Number=Sing	5	subj	_	_
 5	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 6	moved	move	VERB	VBN	Tense=Past|VerbForm=Part	5	comp:aux	_	Supersense=v.motion
-7	from	from	ADP	IN	_	6	mod	_	PRel[config]=default|PRel[gov]=6:move|PRel[obj]=11:site|Supersense=p.Source
+7	from	from	ADP	IN	_	6	comp:obl	_	PRel[config]=default|PRel[gov]=6:move|PRel[obj]=11:site|Supersense=p.Source
 8	its	its	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	11	mod@poss	_	PRel[config]=possessive|PRel[gov]=11:site|Supersense=p.Gestalt
 9	Holderness	Holderness	PROPN	NNP	Number=Sing	10	compound	_	MWECat=N|MWELemma=Holderness Road|MWELen=2|Supersense=n.LOCATION
 10	Road	Road	PROPN	NNP	Number=Sing	11	compound	_	_
@@ -233061,7 +233061,7 @@
 2	was	be	AUX	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
 3	moving	move	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:aux	_	Supersense=v.motion
 4	out	out	ADP	RP	_	3	compound@prt	_	PRel[config]=default|PRel[gov]=3:move|Supersense=p.Direction
-5	from	from	ADP	IN	_	3	mod	_	PRel[config]=default|PRel[gov]=3:move|PRel[obj]=8:apartment|Supersense=p.Source
+5	from	from	ADP	IN	_	3	comp:obl	_	PRel[config]=default|PRel[gov]=3:move|PRel[obj]=8:apartment|Supersense=p.Source
 6	2	2	NUM	CD	NumForm=Digit|NumType=Card	7	mod	_	_
 7	bdr	bedroom	NOUN	NN	Abbr=Yes|Number=Sing	8	compound	_	Supersense=n.ARTIFACT
 8	apartment	apartment	NOUN	NN	Number=Sing	5	comp:obj	_	Supersense=n.ARTIFACT
@@ -245348,7 +245348,7 @@
 7	around	around	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=9:corner|Supersense=p.Path
 8	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	_
 9	corner	corner	NOUN	NN	Number=Sing	7	comp:obj	_	Supersense=n.LOCATION
-10	from	from	ADP	IN	_	4	mod	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=12:top|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
+10	from	from	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=12:top|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
 11	the	the	DET	DT	Definite=Def|PronType=Art	12	det	_	_
 12	top	top	NOUN	NN	Number=Sing	10	comp:obj	_	Supersense=n.LOCATION
 13	of	of	ADP	IN	_	12	udep	_	PRel[config]=default|PRel[gov]=12:top|PRel[obj]=15:stair|Supersense=p.Whole
@@ -252697,7 +252697,7 @@
 29	to	to	PART	TO	_	28	udep	_	Discourse=purpose-attribute:29->28:0:syn-mdf-188-_+syn-inf-189-_
 30	distinguish	distinguish	VERB	VB	VerbForm=Inf	29	comp:obj	_	_
 31	reliable	reliable	ADJ	JJ	Degree=Pos	30	comp:obj	_	Entity=(35-abstract-new-nnnss-cf6-1-sgl)|MSeg=reli-able
-32	from	from	ADP	IN	_	30	mod	_	_
+32	from	from	ADP	IN	_	30	comp:obl	_	_
 33	unreliable	unreliable	ADJ	JJ	Degree=Pos	34	mod	_	Entity=(36-abstract-new-nnnsn-cf9-2-sgl|MSeg=un-reli-able|Negation=Yes
 34	sources	source	NOUN	NNS	Number=Plur	32	comp:obj	_	Entity=36)34)|MSeg=source-s|SpaceAfter=No
 35	.	.	PUNCT	.	_	17	punct	_	_
@@ -259263,7 +259263,7 @@
 6	an	a	DET	DT	Definite=Ind|PronType=Art	8	det	_	Entity=(100-place-new-nnnnn-cf4-3-sgl
 7	erroneous	erroneous	ADJ	JJ	Degree=Pos	8	mod	_	MSeg=err-oneous
 8	location	location	NOUN	NN	Number=Sing	5	comp:obj	_	Entity=100)99)|MSeg=locat-ion
-9	from	from	ADP	IN	_	2	mod	_	_
+9	from	from	ADP	IN	_	2	comp:obl	_	_
 10	its	its	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	12	mod@poss	_	Entity=(101-place-new-nnnnn-cf5-3-sgl(102-object-new-nnnnn-cf1-1-cata)|MSeg=it-s
 11	central	central	ADJ	JJ	Degree=Pos	12	mod	_	MSeg=centr-al
 12	location	location	NOUN	NN	Number=Sing	9	comp:obj	_	Entity=101)|MSeg=locat-ion|SpaceAfter=No
@@ -265167,7 +265167,7 @@
 36	,	,	PUNCT	,	_	21	punct	_	_
 37	banned	ban	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	Discourse=same-unit_m:33->31:0:_|MSeg=bann-ed
 38	Daniel	Daniel	PROPN	NNP	Number=Sing	37	comp:obj	_	Entity=(1-person-giv:act-sssss-cf2-1-coref-Daniel_Bernoulli)
-39	from	from	ADP	IN	_	37	mod	_	_
+39	from	from	ADP	IN	_	37	comp:obl	_	_
 40	his	his	PRON	PRP$	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	41	mod@poss	_	Entity=(61-place-new-nnnnn-cf9-2-sgl(45-person-giv:act-nssnn-cf1*-1-ana-Johann_Bernoulli)
 41	house	house	NOUN	NN	Number=Sing	39	comp:obj	_	Entity=61)|SpaceAfter=No
 42	.	.	PUNCT	.	_	37	punct	_	_
@@ -284164,7 +284164,7 @@
 3	years	year	NOUN	NNS	Number=Plur	1	comp:obj	_	Entity=96)|MSeg=year-s
 4	Theodorus	Theodorus	PROPN	NNP	Number=Sing	5	subj	_	Entity=(1-person-giv:act-sssss-cf1*-1-coref-Theodorus_of_Tabennese)
 5	administered	administer	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=administer-ed
-6	from	from	ADP	IN	_	5	mod	_	_
+6	from	from	ADP	IN	_	5	comp:obl	_	_
 7-8	Pachomius’	_	_	_	_	_	_	_	_
 7	Pachomius	Pachomius	PROPN	NNP	Number=Sing	8	comp:obj	_	Entity=(97-place-new-nnnnn-cf9-4-sgl(5-person-giv:inact-ssnss-cf2-1-coref-Pachomius_the_Great
 8	’	's	PART	POS	_	10	udep@poss	_	Entity=5)
@@ -329338,7 +329338,7 @@
 4	that	that	DET	DT	Number=Sing|PronType=Dem	5	det	_	Entity=(157-abstract-giv:inact-nnnnn-cf1-2-coref
 5	separation	separation	NOUN	NN	Number=Sing	3	subj	_	Entity=157)|MSeg=separat-ion
 6	flow	flow	VERB	VB	VerbForm=Inf	3	comp:aux	_	Cxn=Interrogative-WHInfo-Direct|CxnElt=6:Interrogative-WHInfo-Direct.Clause
-7	from	from	ADP	IN	_	6	mod	_	SpaceAfter=No
+7	from	from	ADP	IN	_	6	comp:obl	_	SpaceAfter=No
 8	?	?	PUNCT	.	_	3	punct	_	_
 
 # newpar
@@ -379140,7 +379140,7 @@
 3	remain	remain	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 4	unresolved	unresolved	ADJ	JJ	Degree=Pos	3	comp:pred	_	MSeg=un-resolv-ed|Negation=Yes|SpaceAfter=No
 5	,	,	PUNCT	,	_	6	punct	_	_
-6	from	from	ADP	IN	_	3	mod	_	_
+6	from	from	ADP	IN	_	3	comp:obl	_	_
 7	Yemen	Yemen	PROPN	NNP	Number=Sing	6	comp:obj	_	Entity=(116-place-new-nnnnn-cf2-1-sgl-Yemen)
 8	and	and	CCONJ	CC	_	9	cc	_	_
 9	Libya	Libya	PROPN	NNP	Number=Sing	7	conj:coord	_	Entity=(117-place-new-nnnnn-cf3-1-sgl-Libya)
@@ -387156,7 +387156,7 @@
 8	a	a	DET	DT	Definite=Ind|PronType=Art	9	det	_	Entity=(110-object-new-nnnnn-cf9-2-sgl
 9	rocket	rocket	NOUN	NN	Number=Sing	10	subj	_	Entity=110)
 10	launched	launch	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=launch-ed
-11	from	from	ADP	IN	_	10	mod	_	_
+11	from	from	ADP	IN	_	10	comp:obl	_	_
 12	Earth	Earth	PROPN	NNP	Number=Sing	11	comp:obj	_	Entity=(61-place-giv:inact-nnnnn-cf5-1-coref-Earth)
 13	carrying	carry	VERB	VBG	Tense=Pres|VerbForm=Part	10	mod	_	Discourse=elaboration-attribute:71->70:0:syn-pres-665-_|MSeg=carry-ing
 14	the	the	DET	DT	Definite=Def|PronType=Art	15	det	_	Entity=(6-object-giv:inact-sssss-cf1-11-coref-James_Webb_Space_Telescope(111-place-acc:com-nnnnn-cf7-2-coref
@@ -432865,7 +432865,7 @@
 15	while	while	SCONJ	IN	_	14	mod	_	Discourse=context-circumstance:5->4:0:dm-while-26-_+syn-pres-27-_|PDTB=Explicit:Temporal.Synchronous:while:26:24-25:27-33
 16	looking	look	VERB	VBG	Tense=Pres|VerbForm=Part	15	comp:obj	_	MSeg=look-ing
 17	east	east	ADV	RB	Degree=Pos	16	mod	_	_
-18	from	from	ADP	IN	_	16	mod	_	_
+18	from	from	ADP	IN	_	16	comp:obl	_	_
 19	Fort	Fort	PROPN	NNP	Number=Sing	22	compound	_	Entity=(8-place-new-snnnn-cf5-1,2,3,4-sgl-Fort_Lee_Historic_Park(1-place-giv:act-sssss-cf1*-1,2-coref-Fort_Lee%2C_New_Jersey
 20	Lee	Lee	PROPN	NNP	Number=Sing	19	flat	_	Entity=1)
 21	Historic	Historic	ADJ	NNP	Degree=Pos	22	mod	_	MSeg=Histor-ic
@@ -435875,7 +435875,7 @@
 18	trade	trade	NOUN	NN	Number=Sing	19	compound	_	Entity=(40-abstract-new-nnnnn-cf9-1-sgl)
 19	network	network	NOUN	NN	Number=Sing	15	comp:obj	_	MSeg=net-work
 20	extending	extend	VERB	VBG	VerbForm=Ger	19	mod	_	Discourse=elaboration-attribute:29->28:0:syn-mdf-242-_+syn-nmn-243-_|MSeg=extend-ing
-21	from	from	ADP	IN	_	20	mod	_	_
+21	from	from	ADP	IN	_	20	comp:obl	_	_
 22	Singapore	Singapore	PROPN	NNP	Number=Sing	21	comp:obj	_	Entity=(41-place-new-nnnnn-cf4-1-sgl-Singapore)
 23	and	and	CCONJ	CC	_	24	cc	_	_
 24	India	India	PROPN	NNP	Number=Sing	22	conj:coord	_	Entity=(42-place-new-nnnnn-cf5-1-sgl-India)|MSeg=Ind-ia
@@ -446317,7 +446317,7 @@
 3	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	Entity=(180-place-giv:inact-nnnnn-cf1-2,3-coref-Arkansas_River
 4	Arkansas	Arkansas	PROPN	NNP	Number=Sing	5	compound	_	_
 5	River	River	PROPN	NNP	Number=Sing	2	comp:obj	_	Entity=180)
-6	from	from	ADP	IN	_	2	mod	_	_
+6	from	from	ADP	IN	_	2	comp:obl	_	_
 7	downtown	downtown	ADJ	JJ	Degree=Pos	8	mod	_	Entity=(52-place-giv:inact-nnnnn-cf2-2-coref-Downtown_Tulsa|MSeg=down-town
 8	Tulsa	Tulsa	PROPN	NNP	Number=Sing	6	comp:obj	_	Entity=52)
 9	south	south	ADV	RB	Degree=Pos	2	mod	_	_
@@ -447195,7 +447195,7 @@
 # s_prominence = 1
 # transition = zero
 # text = From the west, the A59 and the M62 provide connections from Liverpool and Manchester, and from the north the A1 and the A19 link York with Tyneside, Northumberland and south-eastern Scotland.
-1	From	from	ADP	IN	_	10	mod	_	Discourse=joint-list_m:48->44:2:sem-mrnym-436,481-482-_|PDTB=Implicit:Expansion.Conjunction:and:_:444-479:480-516
+1	From	from	ADP	IN	_	10	comp:obl	_	Discourse=joint-list_m:48->44:2:sem-mrnym-436,481-482-_|PDTB=Implicit:Expansion.Conjunction:and:_:444-479:480-516
 2	the	the	DET	DT	Definite=Def|PronType=Art	3	det	_	Bridge=1<92:entity-associative|Entity=(92-place-acc:inf-nnnnn-cf4-2-sgl
 3	west	west	NOUN	NN	Number=Sing	1	comp:obj	_	Entity=92)|SpaceAfter=No
 4	,	,	PUNCT	,	_	1	punct	_	_
