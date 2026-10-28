@@ -12642,7 +12642,7 @@
 22	his	his	PRON	PRP$	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	24	mod@poss	_	_
 23	bloody	bloody	ADJ	JJ	Degree=Pos	24	mod	_	_
 24	trail	trail	NOUN	NN	Number=Sing	21	comp:obj	_	_
-25	from	from	ADP	IN	_	21	comp:obl	_	_
+25	from	from	ADP	IN	_	21	mod	_	_
 26	the	the	DET	DT	Definite=Def|PronType=Art	27	det	_	_
 27	Philippines	Philippines	PROPN	NNPS	Number=Ptan	25	comp:obj	_	SpaceAfter=No
 28	,	,	PUNCT	,	_	29	punct	_	_
@@ -159835,7 +159835,7 @@
 6	are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	4	mod@relcl	_	_
 7	served	serve	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	6	comp:aux@pass	_	Cxn=rc-that-nsubj:pass
 8	regularly	regularly	ADV	RB	_	7	mod	_	_
-9	from	from	ADP	IN	_	7	comp:obl	_	_
+9	from	from	ADP	IN	_	7	mod	_	_
 10	the	the	DET	DT	Definite=Def|PronType=Art	12	det	_	_
 11	larger	large	ADJ	JJR	Degree=Cmp	12	mod	_	_
 12	cities	city	NOUN	NNS	Number=Plur	9	comp:obj	_	_
@@ -202115,7 +202115,7 @@
 2	live	live	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	Supersense=v.social
 3	10	10	NUM	CD	NumForm=Digit|NumType=Card	4	mod	_	_
 4	minutes	minute	NOUN	NNS	Number=Plur	5	mod@unmarked	_	Supersense=n.TIME
-5	from	from	ADP	IN	_	2	comp:obl	_	PRel[config]=default|PRel[gov]=2:live|PRel[obj]=7:City|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
+5	from	from	ADP	IN	_	2	mod	_	PRel[config]=default|PRel[gov]=2:live|PRel[obj]=7:City|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
 6	Cycle	Cycle	PROPN	NNP	Number=Sing	7	compound	_	MWECat=N|MWELemma=Cycle City|MWELen=2|Supersense=n.GROUP
 7	City	City	PROPN	NNP	Number=Sing	5	comp:obj	_	SpaceAfter=No
 8	,	,	PUNCT	,	Shared=Yes	11	punct	_	_
@@ -245348,7 +245348,7 @@
 7	around	around	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=9:corner|Supersense=p.Path
 8	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	_
 9	corner	corner	NOUN	NN	Number=Sing	7	comp:obj	_	Supersense=n.LOCATION
-10	from	from	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=12:top|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
+10	from	from	ADP	IN	_	4	mod	_	PRel[config]=default|PRel[gov]=4:stick|PRel[obj]=12:top|Supersense[coding]=p.Source|Supersense[scene]=p.Locus
 11	the	the	DET	DT	Definite=Def|PronType=Art	12	det	_	_
 12	top	top	NOUN	NN	Number=Sing	10	comp:obj	_	Supersense=n.LOCATION
 13	of	of	ADP	IN	_	12	udep	_	PRel[config]=default|PRel[gov]=12:top|PRel[obj]=15:stair|Supersense=p.Whole
@@ -284164,7 +284164,7 @@
 3	years	year	NOUN	NNS	Number=Plur	1	comp:obj	_	Entity=96)|MSeg=year-s
 4	Theodorus	Theodorus	PROPN	NNP	Number=Sing	5	subj	_	Entity=(1-person-giv:act-sssss-cf1*-1-coref-Theodorus_of_Tabennese)
 5	administered	administer	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=administer-ed
-6	from	from	ADP	IN	_	5	comp:obl	_	_
+6	from	from	ADP	IN	_	5	mod	_	_
 7-8	Pachomius’	_	_	_	_	_	_	_	_
 7	Pachomius	Pachomius	PROPN	NNP	Number=Sing	8	comp:obj	_	Entity=(97-place-new-nnnnn-cf9-4-sgl(5-person-giv:inact-ssnss-cf2-1-coref-Pachomius_the_Great
 8	’	's	PART	POS	_	10	udep@poss	_	Entity=5)
@@ -329338,7 +329338,7 @@
 4	that	that	DET	DT	Number=Sing|PronType=Dem	5	det	_	Entity=(157-abstract-giv:inact-nnnnn-cf1-2-coref
 5	separation	separation	NOUN	NN	Number=Sing	3	subj	_	Entity=157)|MSeg=separat-ion
 6	flow	flow	VERB	VB	VerbForm=Inf	3	comp:aux	_	Cxn=Interrogative-WHInfo-Direct|CxnElt=6:Interrogative-WHInfo-Direct.Clause
-7	from	from	ADP	IN	_	6	comp:obl	_	SpaceAfter=No
+7	from	from	ADP	IN	_	6	mod	_	SpaceAfter=No
 8	?	?	PUNCT	.	_	3	punct	_	_
 
 # newpar
@@ -379140,7 +379140,7 @@
 3	remain	remain	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 4	unresolved	unresolved	ADJ	JJ	Degree=Pos	3	comp:pred	_	MSeg=un-resolv-ed|Negation=Yes|SpaceAfter=No
 5	,	,	PUNCT	,	_	6	punct	_	_
-6	from	from	ADP	IN	_	3	comp:obl	_	_
+6	from	from	ADP	IN	_	3	mod	_	_
 7	Yemen	Yemen	PROPN	NNP	Number=Sing	6	comp:obj	_	Entity=(116-place-new-nnnnn-cf2-1-sgl-Yemen)
 8	and	and	CCONJ	CC	_	9	cc	_	_
 9	Libya	Libya	PROPN	NNP	Number=Sing	7	conj:coord	_	Entity=(117-place-new-nnnnn-cf3-1-sgl-Libya)
@@ -432865,7 +432865,7 @@
 15	while	while	SCONJ	IN	_	14	mod	_	Discourse=context-circumstance:5->4:0:dm-while-26-_+syn-pres-27-_|PDTB=Explicit:Temporal.Synchronous:while:26:24-25:27-33
 16	looking	look	VERB	VBG	Tense=Pres|VerbForm=Part	15	comp:obj	_	MSeg=look-ing
 17	east	east	ADV	RB	Degree=Pos	16	mod	_	_
-18	from	from	ADP	IN	_	16	comp:obl	_	_
+18	from	from	ADP	IN	_	16	mod	_	_
 19	Fort	Fort	PROPN	NNP	Number=Sing	22	compound	_	Entity=(8-place-new-snnnn-cf5-1,2,3,4-sgl-Fort_Lee_Historic_Park(1-place-giv:act-sssss-cf1*-1,2-coref-Fort_Lee%2C_New_Jersey
 20	Lee	Lee	PROPN	NNP	Number=Sing	19	flat	_	Entity=1)
 21	Historic	Historic	ADJ	NNP	Degree=Pos	22	mod	_	MSeg=Histor-ic
@@ -435875,7 +435875,7 @@
 18	trade	trade	NOUN	NN	Number=Sing	19	compound	_	Entity=(40-abstract-new-nnnnn-cf9-1-sgl)
 19	network	network	NOUN	NN	Number=Sing	15	comp:obj	_	MSeg=net-work
 20	extending	extend	VERB	VBG	VerbForm=Ger	19	mod	_	Discourse=elaboration-attribute:29->28:0:syn-mdf-242-_+syn-nmn-243-_|MSeg=extend-ing
-21	from	from	ADP	IN	_	20	comp:obl	_	_
+21	from	from	ADP	IN	_	20	mod	_	_
 22	Singapore	Singapore	PROPN	NNP	Number=Sing	21	comp:obj	_	Entity=(41-place-new-nnnnn-cf4-1-sgl-Singapore)
 23	and	and	CCONJ	CC	_	24	cc	_	_
 24	India	India	PROPN	NNP	Number=Sing	22	conj:coord	_	Entity=(42-place-new-nnnnn-cf5-1-sgl-India)|MSeg=Ind-ia
@@ -446317,7 +446317,7 @@
 3	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	Entity=(180-place-giv:inact-nnnnn-cf1-2,3-coref-Arkansas_River
 4	Arkansas	Arkansas	PROPN	NNP	Number=Sing	5	compound	_	_
 5	River	River	PROPN	NNP	Number=Sing	2	comp:obj	_	Entity=180)
-6	from	from	ADP	IN	_	2	comp:obl	_	_
+6	from	from	ADP	IN	_	2	mod	_	_
 7	downtown	downtown	ADJ	JJ	Degree=Pos	8	mod	_	Entity=(52-place-giv:inact-nnnnn-cf2-2-coref-Downtown_Tulsa|MSeg=down-town
 8	Tulsa	Tulsa	PROPN	NNP	Number=Sing	6	comp:obj	_	Entity=52)
 9	south	south	ADV	RB	Degree=Pos	2	mod	_	_
@@ -447195,7 +447195,7 @@
 # s_prominence = 1
 # transition = zero
 # text = From the west, the A59 and the M62 provide connections from Liverpool and Manchester, and from the north the A1 and the A19 link York with Tyneside, Northumberland and south-eastern Scotland.
-1	From	from	ADP	IN	_	10	comp:obl	_	Discourse=joint-list_m:48->44:2:sem-mrnym-436,481-482-_|PDTB=Implicit:Expansion.Conjunction:and:_:444-479:480-516
+1	From	from	ADP	IN	_	10	mod	_	Discourse=joint-list_m:48->44:2:sem-mrnym-436,481-482-_|PDTB=Implicit:Expansion.Conjunction:and:_:444-479:480-516
 2	the	the	DET	DT	Definite=Def|PronType=Art	3	det	_	Bridge=1<92:entity-associative|Entity=(92-place-acc:inf-nnnnn-cf4-2-sgl
 3	west	west	NOUN	NN	Number=Sing	1	comp:obj	_	Entity=92)|SpaceAfter=No
 4	,	,	PUNCT	,	_	1	punct	_	_

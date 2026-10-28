@@ -89,14 +89,19 @@ def load_frames(vn_dir):
         frames = list(inherited)
         for fr in node.findall("./FRAMES/FRAME"):
             syn = list(fr.find("SYNTAX"))
-            seen_v, nps, pps, advs, i = False, 0, [], [], 0
+            seen_v, nps, pps, advs, i, fromsel = False, 0, [], [], 0, False
             while i < len(syn):
                 e = syn[i]
                 if e.tag == "VERB":
                     seen_v = True
                 elif seen_v and e.tag == "PREP":
                     role = syn[i + 1].get("value", "").lstrip("?") if i + 1 < len(syn) and syn[i + 1].tag == "NP" else ""
-                    pps.append((frozenset(R._prep_set(e)), role))
+                    ps = frozenset(R._prep_set(e))
+                    pps.append((ps, role))
+                    # `from` SELECTED by the frame: listed by name, or in a Source / Initial_Location slot (not merely
+                    # admitted by a generic [+spatial] preposition class)
+                    fromsel = fromsel or "from" in R._prep_set(e) and (bool(e.get("value")) or
+                                                                       role in ("Source", "Initial_Location"))
                     i += 1
                 elif seen_v and e.tag == "NP":
                     role = e.get("value", "").lstrip("?")
@@ -105,7 +110,7 @@ def load_frames(vn_dir):
                     else:
                         nps += 1
                 i += 1
-            frames.append(dict(nobj=nps, pps=pps, advs=advs))
+            frames.append(dict(nobj=nps, pps=pps, advs=advs, fromsel=fromsel))
         for m in node.findall("./MEMBERS/MEMBER"):
             mem[m.get("name").lower()].append((node.get("ID"), frames))
         for sub in node.findall("./SUBCLASSES/VNSUBCLASS"):
@@ -225,7 +230,7 @@ def circumstant(t, ocls, lex):
 
 RULINGS = ("occexist", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
            "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod",
-           "nonmannerobl", "nonmannerpred", "goaladv", "homenoun", "baresource")
+           "nonmannerobl", "nonmannerpred", "goaladv", "homenoun", "baresource", "vantage")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
 # is a member of a motion, caused-motion, transfer / change-of-possession or removal class (or a subclass).
 GOAL_SOURCE_P = {"to", "into", "onto", "out", "off", "from", "toward", "towards"}
@@ -286,6 +291,23 @@ def is_date(obj):
 
 def motion_class(cid, classes=MOTION_CLASSES):
     return any(cid == c or cid.startswith(c + "-") for c in classes)
+#   vantage     -- (user ruling of 2026-10-28) a VANTAGE-POINT `from` is `mod` (`see it from here`, `Deal from where the
+#                  dishes are located`, `hit it off from there`). Test (`vantage_from`): no VerbNet frame of the verb
+#                  SELECTS `from` -- names it in a PREP value, or gives it a Source / Initial_Location slot; a generic
+#                  [+spatial] slot (Location, Destination, Trajectory ...) does not count. Frames are the verb key's;
+#                  a particle verb VerbNet does not list takes its bare verb's (lift_off -> lift, move_out -> move),
+#                  except when the object is a deictic place pro-form (here / there / where), the observer's position.
+#                  Fires after nonmannerobl and mannermod, before every rule that could make the PP comp:obl.
+DEICTIC_PLACE = {"here", "there", "where"}
+
+
+def vantage_from(t, frames):
+    """True if this `from` PP is a vantage point: the verb's frames never select `from`."""
+    vf = frames.get(t["key"])
+    deictic = t["obj"] is not None and t["obj"]["lemma"] in DEICTIC_PLACE
+    if not vf and t["prt"] and not deictic:
+        vf = frames.get(t["lemma"])
+    return not any(fr["fromsel"] for _, frs in vf or [] for fr in frs)
 OPTIONAL = ("timesel", "timesel-any")            # off by default; switched on with --with
 
 #   mannermod   -- (user ruling of 2026-10-28) a directional PP is a secondary predicate, `mod`, when the verb denotes a
@@ -522,6 +544,8 @@ def decide(t, ctx, members, frames, oc, lex, rulings=RULINGS):
         return "dir:nonmanner", "comp:obl"         # a non-manner motion verb subcategorises its directional
     if "mannermod" in rulings and prep in V.DIRECTIONAL and manner_check(t, ocls, frames, oc) is None:
         return "dir:manner", "mod"                 # a manner-of-motion verb's directional is a secondary predicate
+    if "vantage" in rulings and prep == "from" and ocls == "place" and not srcverb and vantage_from(t, frames):
+        return "circ:vantage", "mod"               # `see it from here`: the observer's position, not a Source
     if "nodir" not in rulings and prep in V.DIRECTIONAL and ocls != "time":
         return "dir", "comp:obl"
     takeplace = "takeplace" in rulings and ctx["takeplace"]

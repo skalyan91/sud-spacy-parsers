@@ -6233,7 +6233,7 @@
 1	Deal	deal	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	_
 2	your	your	PRON	PRP$	Case=Gen|Person=2|Poss=Yes|PronType=Prs	3	mod@poss	_	_
 3	meal	meal	NOUN	NN	Number=Sing	1	comp:obj	_	_
-4	from	from	ADP	IN	_	1	comp:obl	_	_
+4	from	from	ADP	IN	_	1	mod	_	_
 5	where	where	ADV	WRB	PronType=Rel	4	comp:obj	_	_
 6	the	the	DET	DT	Definite=Def|PronType=Art	7	det	_	_
 7	dishes	dish	NOUN	NNS	Number=Plur	8	subj@pass	_	_
@@ -47119,7 +47119,7 @@
 23	hit	hit	VERB	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	12	conj:coord	_	_
 24	it	it	PRON	PRP	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs|Shared=No	23	comp:obj	_	_
 25	off	off	ADP	RP	Shared=No	23	compound@prt	_	_
-26	from	from	ADP	IN	Shared=No	23	comp:obl	_	_
+26	from	from	ADP	IN	Shared=No	23	mod	_	_
 27	there	there	ADV	RB	PronType=Dem	26	comp:obj	_	Entity=28)|SpaceAfter=No
 28	.	.	PUNCT	.	_	12	punct	_	_
 
