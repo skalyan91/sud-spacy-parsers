@@ -222,7 +222,8 @@ def circumstant(t, ocls, lex):
 
 
 RULINGS = ("occexist", "origin", "fixedpp", "objclass", "nodir", "dirlocsel", "narrowdir", "throughtime", "takeplace",
-           "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod")
+           "recipient", "particlefb", "gapadjunct", "goalprep", "srcselect", "comitative", "purposefor", "mannermod",
+           "nonmannerobl")
 # Narrow directional rule (ruling of 2026-10-26): a goal / source / path preposition is comp:obl when the verb
 # is a member of a motion, caused-motion, transfer / change-of-possession or removal class (or a subclass).
 GOAL_SOURCE_P = {"to", "into", "onto", "out", "off", "from", "toward", "towards"}
@@ -302,15 +303,57 @@ CONCRETE_LEX = {"noun.location", "noun.artifact", "noun.object", "noun.body", "n
 # User ruling of 2026-10-28: `move` is not a manner-of-motion verb, although VerbNet lists it in roll-51.3.1. The
 # exclusion is by lemma, so particle forms (move_in, move_out ...) are excluded too.
 MANNER_EXCLUDED_LEMMAS = {"move"}
+#   nonmannerobl -- (user ruling of 2026-10-28, the converse of mannermod) a motion verb that does NOT specify a manner
+#                  (escape-51.1: come, go, arrive, enter ...; leave-51.2; reach-51.8) subcategorises its directional
+#                  PP: comp:obl. Same three sense checks as mannermod (`motion_check` with NONMANNER_CLASSES), and a
+#                  verb that is also in a manner class is left to mannermod. Comes BEFORE the origin rule, so it
+#                  overrides ruling 2 (origin `from` -> mod) for these verbs: `come from Seattle` is comp:obl.
+NONMANNER_CLASSES = ("escape-51.1", "leave-51.2", "reach-51.8")
+
+
+def is_manner_verb(key, lemma, frames):
+    """The verb key is a member of a manner-of-motion class (MANNER_CLASSES) and its lemma is not excluded."""
+    return lemma not in MANNER_EXCLUDED_LEMMAS and any(motion_class(cid, MANNER_CLASSES) for cid, _ in frames.get(key) or [])
 
 
 def manner_check(t, ocls, frames, oc):
     """None if a directional PP under this verb is a manner-of-motion secondary predicate, else why it is not."""
-    prep, obj = t["prep"], t["obj"]
-    vf = frames.get(t["key"]) or []
     if t["lemma"] in MANNER_EXCLUDED_LEMMAS:
         return "class:excluded"
-    mcls = [(cid, frs) for cid, frs in vf if motion_class(cid, MANNER_CLASSES)]
+    return motion_check(t, ocls, frames, oc, MANNER_CLASSES)
+
+
+def motion_lexicon(frames, vn_dir):
+    """The manner / non-manner motion verb sets exactly as mannermod and nonmannerobl use them (shared with cxSUD)."""
+    manner, nonmanner = {}, {}
+    for key in sorted(frames):
+        lemma = key.split("_")[0]
+        cls = [cid for cid, _ in frames[key]]
+        if is_manner_verb(key, lemma, frames):
+            manner[key] = sorted(c for c in cls if motion_class(c, MANNER_CLASSES))
+        elif any(motion_class(c, NONMANNER_CLASSES) for c in cls):
+            nonmanner[key] = sorted(c for c in cls if motion_class(c, NONMANNER_CLASSES))
+    return {"_provenance": "scripts/relabel_vnrulings.py --emit-motion-lexicon, from VerbNet at " + os.path.basename(
+                os.path.normpath(vn_dir)) + "; keys are VerbNet members (particle verbs joined by `_`); a key in "
+                "`manner` takes mod for a directional, a key in `nonmanner` comp:obl (rulings mannermod, nonmannerobl "
+                "of 2026-10-28), subject to the sense checks in motion_check",
+            "manner_classes": list(MANNER_CLASSES), "manner_excluded_lemmas": sorted(MANNER_EXCLUDED_LEMMAS),
+            "nonmanner_classes": list(NONMANNER_CLASSES), "directional_preps": sorted(V.DIRECTIONAL),
+            "manner": manner, "nonmanner": nonmanner}
+
+
+def nonmanner_check(t, ocls, frames, oc):
+    """None if a directional PP under this verb is subcategorised by a non-manner motion verb, else why it is not."""
+    if is_manner_verb(t["key"], t["lemma"], frames):
+        return "class:manner"
+    return motion_check(t, ocls, frames, oc, NONMANNER_CLASSES)
+
+
+def motion_check(t, ocls, frames, oc, classes):
+    """The three sense checks of mannermod / nonmannerobl for the verb's classes among `classes`."""
+    prep, obj = t["prep"], t["obj"]
+    vf = frames.get(t["key"]) or []
+    mcls = [(cid, frs) for cid, frs in vf if motion_class(cid, classes)]
     if not mcls:
         return "class"
     if not any(prep in ps and role in LOCROLES for _, frs in mcls for fr in frs for ps, role in fr["pps"]):
@@ -391,6 +434,8 @@ def decide(t, ctx, members, frames, oc, lex, rulings=RULINGS):
     classes = members.get(key) or []
     nlic = sum(1 for _, lic in classes if prep in lic)
     srcverb = "srcselect" in rulings and prep == "from" and any(motion_class(cid, SOURCE_CLASSES) for cid, _ in classes)
+    if "nonmannerobl" in rulings and prep in V.DIRECTIONAL and nonmanner_check(t, ocls, frames, oc) is None:
+        return "dir:nonmanner", "comp:obl"         # a non-manner motion verb subcategorises its directional
     if prep == "from" and ocls == "place" and not srcverb and ("origin" in rulings or (classes and nlic == 0)):
         return "circ:origin", "mod"
     if "mannermod" in rulings and prep in V.DIRECTIONAL and manner_check(t, ocls, frames, oc) is None:
@@ -462,10 +507,19 @@ def main():
                     help="timesel-any: any licence (VerbNet majority, idiom, G2) beats a time-class object")
     ap.add_argument("--inplace", action="store_true")
     ap.add_argument("--log", help="write per-token decisions (TSV) here")
+    ap.add_argument("--emit-motion-lexicon", metavar="OUT.json",
+                    help="write the manner / non-manner motion verb sets (assets/en_manner_motion.json) and exit")
     a = ap.parse_args()
     rulings = tuple(r for r in RULINGS if r not in a.without) + tuple(a.with_)
     members = R.load_verbnet(a.verbnet)
     frames = load_frames(a.verbnet)
+    if a.emit_motion_lexicon:
+        lexd = motion_lexicon(frames, a.verbnet)
+        with open(a.emit_motion_lexicon, "w", encoding="utf-8") as fh:
+            json.dump(lexd, fh, indent=1, sort_keys=False)
+            fh.write("\n")
+        print(f"{a.emit_motion_lexicon}: {len(lexd['manner'])} manner, {len(lexd['nonmanner'])} non-manner verb keys")
+        return
     gold = load_pristine(DEFAULT_PRISTINE)
     oc = ObjectClassifier() if "objclass" in rulings else V.ObjectClassifier()
     lex = Lexicon(a.lexicon)

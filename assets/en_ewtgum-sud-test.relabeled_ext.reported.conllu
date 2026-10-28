@@ -16698,7 +16698,7 @@
 7	fifty	fifty	NUM	CD	NumForm=Word|NumType=Card	8	mod	_	_
 8	children	child	NOUN	NNS	Number=Plur	6	comp:obj	_	_
 9	drove	drive	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	2	comp:obj	_	CxnElt=22:Conditional-UnspecifiedEpistemic-NoInversion.Protasis
-10	off	off	ADP	IN	_	9	mod	_	_
+10	off	off	ADP	IN	_	9	comp:obl	_	_
 11	a	a	DET	DT	Definite=Ind|PronType=Art	12	det	_	_
 12	cliff	cliff	NOUN	NN	Number=Sing	10	comp:obj	_	SpaceAfter=No
 13	,	,	PUNCT	,	_	14	punct	_	_
@@ -26249,7 +26249,7 @@
 3	the	the	DET	DT	Definite=Def|PronType=Art	4	det	_	_
 4	way	way	NOUN	NN	Number=Sing	5	udep@unmarked	_	_
 5	over	over	ADV	RB	_	1	mod	_	PRel[config]=default|PRel[gov]=1:drive|Supersense=p.Direction
-6	from	from	ADP	IN	_	1	mod	_	PRel[config]=default|PRel[gov]=1:drive|PRel[obj]=8:highway|Supersense=p.Source
+6	from	from	ADP	IN	_	1	comp:obl	_	PRel[config]=default|PRel[gov]=1:drive|PRel[obj]=8:highway|Supersense=p.Source
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	_
 8	highway	highway	NOUN	NN	Number=Sing	6	comp:obj	_	SpaceAfter=No|Supersense=n.LOCATION
 9	...	...	PUNCT	:	_	10	punct	_	_
@@ -36586,7 +36586,7 @@
 5	,	,	PUNCT	,	_	1	punct	_	_
 6	he	he	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	subj	_	Entity=(1-person-giv:act-sssss-cf1*-1-ana-Otto_Jespersen)
 7	traveled	travel	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	MSeg=travel-ed
-8	to	to	ADP	IN	_	7	mod	_	_
+8	to	to	ADP	IN	_	7	comp:obl	_	_
 9	England	England	PROPN	NNP	Number=Sing	8	comp:obj	_	Entity=(42-place-new-nnnnn-cf6-1-sgl-England)|SpaceAfter=No
 10	,	,	PUNCT	,	_	11	punct	_	_
 11	Germany	Germany	PROPN	NNP	Number=Sing	9	conj:coord	_	Entity=(43-place-new-nnnnn-cf7-1-sgl-Germany)|MSeg=German-y
@@ -51173,7 +51173,7 @@
 1	All	all	DET	DT	PronType=Ind	2	det	_	Discourse=explanation-evidence:77->76:0:_|Entity=(102-organization-new-nnnnn-cf3-2,6-sgl
 2	airlines	airline	NOUN	NNS	Number=Plur|Shared=No	7	subj@pass	_	MSeg=airl-ine-s
 3	flying	fly	VERB	VBG	VerbForm=Ger	2	mod	_	Discourse=elaboration-attribute:78->77:0:syn-mdf-613-_+syn-nmn-614-_|MSeg=fly-ing
-4	into	into	ADP	IN	_	3	mod	_	MSeg=in-to
+4	into	into	ADP	IN	_	3	comp:obl	_	MSeg=in-to
 5	New	New	PROPN	NNP	Number=Sing	4	comp:obj	_	Entity=(5-place-giv:inact-sssss-cf1-1,2-coref-New_Zealand
 6	Zealand	Zealand	PROPN	NNP	Number=Sing	5	flat	_	Entity=5)102)|MSeg=Zea-land
 7	have	have	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	Discourse=same-unit_m:79->77:1:_

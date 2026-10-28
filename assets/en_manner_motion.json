@@ -1,0 +1,911 @@
+{
+ "_provenance": "scripts/relabel_vnrulings.py --emit-motion-lexicon, from VerbNet at verbnet3; keys are VerbNet members (particle verbs joined by `_`); a key in `manner` takes mod for a directional, a key in `nonmanner` comp:obl (rulings mannermod, nonmannerobl of 2026-10-28), subject to the sense checks in motion_check",
+ "manner_classes": [
+  "run-51.3.2",
+  "roll-51.3.1",
+  "vehicle-51.4.1",
+  "nonvehicle-51.4.2",
+  "waltz-51.5"
+ ],
+ "manner_excluded_lemmas": [
+  "move"
+ ],
+ "nonmanner_classes": [
+  "escape-51.1",
+  "leave-51.2",
+  "reach-51.8"
+ ],
+ "directional_preps": [
+  "across",
+  "along",
+  "around",
+  "away",
+  "down",
+  "from",
+  "into",
+  "off",
+  "onto",
+  "out",
+  "over",
+  "past",
+  "round",
+  "through",
+  "throughout",
+  "to",
+  "toward",
+  "towards",
+  "up",
+  "via"
+ ],
+ "manner": {
+  "amble": [
+   "run-51.3.2"
+  ],
+  "ambulate": [
+   "run-51.3.2"
+  ],
+  "back": [
+   "run-51.3.2-2"
+  ],
+  "backpack": [
+   "run-51.3.2"
+  ],
+  "balloon": [
+   "vehicle-51.4.1"
+  ],
+  "bicycle": [
+   "vehicle-51.4.1-1"
+  ],
+  "bike": [
+   "vehicle-51.4.1-1"
+  ],
+  "boat": [
+   "vehicle-51.4.1"
+  ],
+  "bobsled": [
+   "vehicle-51.4.1"
+  ],
+  "bolt": [
+   "run-51.3.2"
+  ],
+  "boogie": [
+   "waltz-51.5"
+  ],
+  "bop": [
+   "waltz-51.5"
+  ],
+  "bounce": [
+   "roll-51.3.1",
+   "run-51.3.2-2"
+  ],
+  "bound": [
+   "run-51.3.2"
+  ],
+  "bowl": [
+   "run-51.3.2-2"
+  ],
+  "breeze": [
+   "run-51.3.2"
+  ],
+  "bus": [
+   "vehicle-51.4.1"
+  ],
+  "bustle": [
+   "run-51.3.2"
+  ],
+  "cab": [
+   "vehicle-51.4.1"
+  ],
+  "cancan": [
+   "waltz-51.5"
+  ],
+  "canoe": [
+   "vehicle-51.4.1-1"
+  ],
+  "canter": [
+   "run-51.3.2-2"
+  ],
+  "caper": [
+   "run-51.3.2"
+  ],
+  "caravan": [
+   "vehicle-51.4.1"
+  ],
+  "carom": [
+   "run-51.3.2"
+  ],
+  "cavort": [
+   "run-51.3.2"
+  ],
+  "charge": [
+   "run-51.3.2"
+  ],
+  "chariot": [
+   "vehicle-51.4.1"
+  ],
+  "chunter": [
+   "run-51.3.2"
+  ],
+  "clamber": [
+   "run-51.3.2"
+  ],
+  "climb": [
+   "run-51.3.2"
+  ],
+  "clog": [
+   "waltz-51.5"
+  ],
+  "clump": [
+   "run-51.3.2"
+  ],
+  "coach": [
+   "vehicle-51.4.1"
+  ],
+  "coast": [
+   "run-51.3.2-2"
+  ],
+  "coil": [
+   "roll-51.3.1"
+  ],
+  "conga": [
+   "waltz-51.5"
+  ],
+  "crawl": [
+   "run-51.3.2"
+  ],
+  "creep": [
+   "run-51.3.2"
+  ],
+  "cruise": [
+   "nonvehicle-51.4.2-1"
+  ],
+  "cycle": [
+   "vehicle-51.4.1-1"
+  ],
+  "dance": [
+   "waltz-51.5"
+  ],
+  "dart": [
+   "run-51.3.2-2"
+  ],
+  "dash": [
+   "run-51.3.2-2"
+  ],
+  "dodder": [
+   "run-51.3.2"
+  ],
+  "dogsled": [
+   "vehicle-51.4.1"
+  ],
+  "drift": [
+   "roll-51.3.1",
+   "run-51.3.2-2"
+  ],
+  "drive": [
+   "nonvehicle-51.4.2-1"
+  ],
+  "drop": [
+   "roll-51.3.1"
+  ],
+  "ferry": [
+   "vehicle-51.4.1"
+  ],
+  "flit": [
+   "run-51.3.2"
+  ],
+  "float": [
+   "roll-51.3.1",
+   "run-51.3.2-2"
+  ],
+  "flounce": [
+   "run-51.3.2"
+  ],
+  "fly": [
+   "nonvehicle-51.4.2-1",
+   "run-51.3.2-2-1"
+  ],
+  "foxtrot": [
+   "waltz-51.5"
+  ],
+  "frolic": [
+   "run-51.3.2"
+  ],
+  "gallivant": [
+   "run-51.3.2"
+  ],
+  "gallop": [
+   "run-51.3.2-2"
+  ],
+  "gambol": [
+   "run-51.3.2"
+  ],
+  "ghost": [
+   "run-51.3.2"
+  ],
+  "glide": [
+   "roll-51.3.1",
+   "run-51.3.2-2"
+  ],
+  "globetrot": [
+   "run-51.3.2"
+  ],
+  "gondola": [
+   "vehicle-51.4.1"
+  ],
+  "goose_step": [
+   "run-51.3.2"
+  ],
+  "hasten": [
+   "run-51.3.2-2"
+  ],
+  "helicopter": [
+   "vehicle-51.4.1"
+  ],
+  "hike": [
+   "run-51.3.2"
+  ],
+  "hitchhike": [
+   "run-51.3.2"
+  ],
+  "hobble": [
+   "run-51.3.2-2"
+  ],
+  "hop": [
+   "run-51.3.2-1"
+  ],
+  "hopscotch": [
+   "run-51.3.2"
+  ],
+  "hurry": [
+   "run-51.3.2-2"
+  ],
+  "hurtle": [
+   "run-51.3.2-2"
+  ],
+  "inch": [
+   "run-51.3.2-2"
+  ],
+  "jeep": [
+   "vehicle-51.4.1"
+  ],
+  "jet": [
+   "vehicle-51.4.1"
+  ],
+  "jig": [
+   "waltz-51.5"
+  ],
+  "jitterbug": [
+   "waltz-51.5"
+  ],
+  "jive": [
+   "waltz-51.5"
+  ],
+  "jog": [
+   "run-51.3.2-2-1"
+  ],
+  "jounce": [
+   "run-51.3.2"
+  ],
+  "journey": [
+   "run-51.3.2-1"
+  ],
+  "jump": [
+   "run-51.3.2-2-1"
+  ],
+  "kayak": [
+   "vehicle-51.4.1-1"
+  ],
+  "leap": [
+   "run-51.3.2-1"
+  ],
+  "limp": [
+   "run-51.3.2"
+  ],
+  "lollop": [
+   "run-51.3.2"
+  ],
+  "lope": [
+   "run-51.3.2-2"
+  ],
+  "lumber": [
+   "run-51.3.2"
+  ],
+  "lurch": [
+   "run-51.3.2"
+  ],
+  "march": [
+   "run-51.3.2-2-1"
+  ],
+  "meander": [
+   "run-51.3.2"
+  ],
+  "mince": [
+   "run-51.3.2"
+  ],
+  "moped": [
+   "vehicle-51.4.1"
+  ],
+  "mosey": [
+   "run-51.3.2"
+  ],
+  "motor": [
+   "vehicle-51.4.1"
+  ],
+  "motorbike": [
+   "vehicle-51.4.1-1"
+  ],
+  "motorcycle": [
+   "vehicle-51.4.1-1"
+  ],
+  "navigate": [
+   "nonvehicle-51.4.2-1"
+  ],
+  "nip": [
+   "run-51.3.2"
+  ],
+  "nose": [
+   "roll-51.3.1"
+  ],
+  "oar": [
+   "nonvehicle-51.4.2"
+  ],
+  "pace": [
+   "run-51.3.2"
+  ],
+  "pad": [
+   "run-51.3.2-1"
+  ],
+  "paddle": [
+   "nonvehicle-51.4.2"
+  ],
+  "parachute": [
+   "vehicle-51.4.1"
+  ],
+  "parade": [
+   "run-51.3.2-2-1"
+  ],
+  "pedal": [
+   "nonvehicle-51.4.2"
+  ],
+  "perambulate": [
+   "run-51.3.2-1"
+  ],
+  "pirouette": [
+   "waltz-51.5"
+  ],
+  "plod": [
+   "run-51.3.2-1"
+  ],
+  "polka": [
+   "waltz-51.5"
+  ],
+  "pootle": [
+   "run-51.3.2"
+  ],
+  "pounce": [
+   "run-51.3.2"
+  ],
+  "prance": [
+   "run-51.3.2-2"
+  ],
+  "promenade": [
+   "run-51.3.2-2-1"
+  ],
+  "prowl": [
+   "run-51.3.2-1"
+  ],
+  "punt": [
+   "vehicle-51.4.1"
+  ],
+  "pussyfoot": [
+   "run-51.3.2"
+  ],
+  "quickstep": [
+   "waltz-51.5"
+  ],
+  "race": [
+   "run-51.3.2-2"
+  ],
+  "raft": [
+   "vehicle-51.4.1-1"
+  ],
+  "ramble": [
+   "run-51.3.2-1"
+  ],
+  "revolve": [
+   "roll-51.3.1"
+  ],
+  "rickshaw": [
+   "vehicle-51.4.1"
+  ],
+  "ride": [
+   "nonvehicle-51.4.2"
+  ],
+  "roam": [
+   "run-51.3.2-1"
+  ],
+  "roar": [
+   "run-51.3.2"
+  ],
+  "rocket": [
+   "vehicle-51.4.1"
+  ],
+  "roll": [
+   "roll-51.3.1",
+   "run-51.3.2-2"
+  ],
+  "romp": [
+   "run-51.3.2"
+  ],
+  "rotate": [
+   "roll-51.3.1"
+  ],
+  "rove": [
+   "run-51.3.2-1"
+  ],
+  "row": [
+   "nonvehicle-51.4.2"
+  ],
+  "rumba": [
+   "waltz-51.5"
+  ],
+  "run": [
+   "run-51.3.2-2-1"
+  ],
+  "rush": [
+   "run-51.3.2-2-1"
+  ],
+  "sail": [
+   "nonvehicle-51.4.2-1"
+  ],
+  "samba": [
+   "waltz-51.5"
+  ],
+  "sashay": [
+   "run-51.3.2"
+  ],
+  "saunter": [
+   "run-51.3.2"
+  ],
+  "scamper": [
+   "run-51.3.2"
+  ],
+  "scoot": [
+   "run-51.3.2-2"
+  ],
+  "scram": [
+   "run-51.3.2"
+  ],
+  "scramble": [
+   "run-51.3.2"
+  ],
+  "scud": [
+   "run-51.3.2"
+  ],
+  "scurry": [
+   "run-51.3.2"
+  ],
+  "scutter": [
+   "run-51.3.2"
+  ],
+  "scuttle": [
+   "run-51.3.2"
+  ],
+  "seesaw": [
+   "run-51.3.2"
+  ],
+  "shamble": [
+   "run-51.3.2"
+  ],
+  "shuffle": [
+   "run-51.3.2",
+   "waltz-51.5"
+  ],
+  "sidle": [
+   "run-51.3.2"
+  ],
+  "skate": [
+   "vehicle-51.4.1-1"
+  ],
+  "skateboard": [
+   "vehicle-51.4.1-1"
+  ],
+  "skedaddle": [
+   "run-51.3.2"
+  ],
+  "ski": [
+   "vehicle-51.4.1-1"
+  ],
+  "skid": [
+   "run-51.3.2"
+  ],
+  "skip": [
+   "run-51.3.2-2"
+  ],
+  "skitter": [
+   "run-51.3.2-2"
+  ],
+  "skulk": [
+   "run-51.3.2"
+  ],
+  "sled": [
+   "vehicle-51.4.1-1"
+  ],
+  "sledge": [
+   "vehicle-51.4.1"
+  ],
+  "sleepwalk": [
+   "run-51.3.2"
+  ],
+  "sleigh": [
+   "vehicle-51.4.1"
+  ],
+  "slide": [
+   "roll-51.3.1",
+   "run-51.3.2-2"
+  ],
+  "slink": [
+   "run-51.3.2"
+  ],
+  "slither": [
+   "run-51.3.2"
+  ],
+  "slog": [
+   "run-51.3.2"
+  ],
+  "slouch": [
+   "run-51.3.2"
+  ],
+  "snake": [
+   "roll-51.3.1"
+  ],
+  "sneak": [
+   "run-51.3.2-2"
+  ],
+  "soar": [
+   "roll-51.3.1"
+  ],
+  "somersault": [
+   "run-51.3.2"
+  ],
+  "speed": [
+   "run-51.3.2-2"
+  ],
+  "spin": [
+   "roll-51.3.1"
+  ],
+  "spiral": [
+   "roll-51.3.1"
+  ],
+  "spring": [
+   "run-51.3.2"
+  ],
+  "sprint": [
+   "run-51.3.2"
+  ],
+  "squaredance": [
+   "waltz-51.5"
+  ],
+  "stagger": [
+   "run-51.3.2"
+  ],
+  "step": [
+   "run-51.3.2"
+  ],
+  "stomp": [
+   "run-51.3.2"
+  ],
+  "stray": [
+   "run-51.3.2"
+  ],
+  "streak": [
+   "run-51.3.2"
+  ],
+  "stride": [
+   "run-51.3.2-1"
+  ],
+  "stroll": [
+   "run-51.3.2-1"
+  ],
+  "strut": [
+   "run-51.3.2-2"
+  ],
+  "stumble": [
+   "run-51.3.2"
+  ],
+  "stump": [
+   "run-51.3.2"
+  ],
+  "swag": [
+   "run-51.3.2"
+  ],
+  "swagger": [
+   "run-51.3.2"
+  ],
+  "swan": [
+   "run-51.3.2"
+  ],
+  "sweep": [
+   "run-51.3.2-1"
+  ],
+  "swerve": [
+   "run-51.3.2"
+  ],
+  "swim": [
+   "run-51.3.2-1"
+  ],
+  "swing": [
+   "roll-51.3.1"
+  ],
+  "tack": [
+   "nonvehicle-51.4.2-1",
+   "run-51.3.2-2"
+  ],
+  "tango": [
+   "waltz-51.5"
+  ],
+  "tapdance": [
+   "waltz-51.5"
+  ],
+  "taxi": [
+   "vehicle-51.4.1"
+  ],
+  "tear": [
+   "run-51.3.2"
+  ],
+  "tiptoe": [
+   "run-51.3.2"
+  ],
+  "toboggan": [
+   "vehicle-51.4.1-1"
+  ],
+  "toddle": [
+   "run-51.3.2"
+  ],
+  "toil": [
+   "run-51.3.2"
+  ],
+  "tootle": [
+   "run-51.3.2"
+  ],
+  "totter": [
+   "run-51.3.2"
+  ],
+  "traipse": [
+   "run-51.3.2-1"
+  ],
+  "tram": [
+   "vehicle-51.4.1"
+  ],
+  "tramp": [
+   "run-51.3.2-1"
+  ],
+  "travel": [
+   "run-51.3.2-1"
+  ],
+  "tread": [
+   "run-51.3.2"
+  ],
+  "trek": [
+   "run-51.3.2-1"
+  ],
+  "trip": [
+   "run-51.3.2-2"
+  ],
+  "trolley": [
+   "vehicle-51.4.1"
+  ],
+  "troop": [
+   "run-51.3.2"
+  ],
+  "trot": [
+   "run-51.3.2-2"
+  ],
+  "trudge": [
+   "run-51.3.2-1"
+  ],
+  "trundle": [
+   "run-51.3.2"
+  ],
+  "turn": [
+   "roll-51.3.1"
+  ],
+  "twirl": [
+   "roll-51.3.1"
+  ],
+  "twist": [
+   "roll-51.3.1"
+  ],
+  "undulate": [
+   "roll-51.3.1"
+  ],
+  "vault": [
+   "run-51.3.2-1"
+  ],
+  "voyage": [
+   "nonvehicle-51.4.2-1"
+  ],
+  "waddle": [
+   "run-51.3.2"
+  ],
+  "wade": [
+   "run-51.3.2-1"
+  ],
+  "walk": [
+   "run-51.3.2-2-1"
+  ],
+  "waltz": [
+   "waltz-51.5"
+  ],
+  "wander": [
+   "run-51.3.2-1"
+  ],
+  "weave": [
+   "run-51.3.2"
+  ],
+  "wend": [
+   "run-51.3.2"
+  ],
+  "whirl": [
+   "roll-51.3.1"
+  ],
+  "whiz": [
+   "run-51.3.2"
+  ],
+  "wind": [
+   "roll-51.3.1"
+  ],
+  "wing": [
+   "nonvehicle-51.4.2-1",
+   "run-51.3.2-1"
+  ],
+  "worm": [
+   "run-51.3.2"
+  ],
+  "yacht": [
+   "vehicle-51.4.1"
+  ],
+  "yaw": [
+   "run-51.3.2"
+  ],
+  "zigzag": [
+   "run-51.3.2"
+  ],
+  "zoom": [
+   "run-51.3.2"
+  ]
+ },
+ "nonmanner": {
+  "abandon": [
+   "leave-51.2"
+  ],
+  "advance": [
+   "escape-51.1-1"
+  ],
+  "approach": [
+   "escape-51.1-1",
+   "escape-51.1-1-2"
+  ],
+  "arrive": [
+   "escape-51.1-1"
+  ],
+  "ascend": [
+   "escape-51.1-1-3"
+  ],
+  "breast": [
+   "reach-51.8"
+  ],
+  "come": [
+   "escape-51.1-1"
+  ],
+  "continue": [
+   "escape-51.1-1"
+  ],
+  "cross": [
+   "escape-51.1-1-3"
+  ],
+  "cut": [
+   "escape-51.1"
+  ],
+  "decamp": [
+   "escape-51.1-1"
+  ],
+  "depart": [
+   "escape-51.1-1-1"
+  ],
+  "descend": [
+   "escape-51.1-1-3"
+  ],
+  "desert": [
+   "leave-51.2-1"
+  ],
+  "disembark": [
+   "escape-51.1-1-1"
+  ],
+  "emerge": [
+   "escape-51.1-1"
+  ],
+  "emigrate": [
+   "escape-51.1-1"
+  ],
+  "enter": [
+   "escape-51.1-1-2"
+  ],
+  "escape": [
+   "escape-51.1-1-1"
+  ],
+  "exit": [
+   "escape-51.1-1-1"
+  ],
+  "fall": [
+   "escape-51.1-1"
+  ],
+  "file": [
+   "escape-51.1-1"
+  ],
+  "flee": [
+   "escape-51.1-1-1"
+  ],
+  "get": [
+   "escape-51.1"
+  ],
+  "go": [
+   "escape-51.1-1"
+  ],
+  "hit": [
+   "reach-51.8"
+  ],
+  "leave": [
+   "escape-51.1-1-1",
+   "leave-51.2-1"
+  ],
+  "make": [
+   "reach-51.8"
+  ],
+  "make_it": [
+   "escape-51.1"
+  ],
+  "pass": [
+   "escape-51.1-1-3"
+  ],
+  "plunge": [
+   "escape-51.1-1"
+  ],
+  "reach": [
+   "reach-51.8"
+  ],
+  "recede": [
+   "escape-51.1-1"
+  ],
+  "retreat": [
+   "escape-51.1-1"
+  ],
+  "return": [
+   "escape-51.1-1"
+  ],
+  "rise": [
+   "escape-51.1-1"
+  ],
+  "set_off": [
+   "escape-51.1-1"
+  ],
+  "set_out": [
+   "escape-51.1-1"
+  ],
+  "split": [
+   "leave-51.2"
+  ],
+  "tumble": [
+   "escape-51.1-1"
+  ],
+  "vacate": [
+   "escape-51.1-1-1"
+  ],
+  "vamoose": [
+   "escape-51.1-1"
+  ],
+  "withdraw": [
+   "escape-51.1-1"
+  ]
+ }
+}
