@@ -57196,7 +57196,7 @@
 7	performing	performing	NOUN	NN	Number=Sing	8	compound	_	Entity=(89-abstract-new-nnnnn-cf2-2-sgl|MSeg=perform-ing
 8	arts	art	NOUN	NNS	Number=Plur	6	comp:obj	_	MSeg=art-s
 9	ranging	range	VERB	VBG	VerbForm=Ger	8	mod	_	Discourse=elaboration-attribute:40->39:0:syn-mdf-502-_+syn-nmn-503-_|MSeg=rang-ing
-10	from	from	ADP	IN	_	9	mod	_	_
+10	from	from	ADP	IN	_	9	comp:obl	_	_
 11	nightclubs	nightclub	NOUN	NNS	Number=Plur	10	comp:obj	_	Entity=(90-place-new-snnnn-cf3-1-sgl)|MSeg=nightclub-s
 12	to	to	ADP	IN	_	9	comp:obl	_	_
 13	music	music	NOUN	NN	Number=Sing|Shared=No	14	compound	_	Entity=(91-place-new-nnnnn-cf4-2-sgl
@@ -57333,7 +57333,7 @@
 7	north	north	ADV	RB	Degree=Pos	9	compound	_	SpaceAfter=No|XML=<w>
 8	-	-	PUNCT	HYPH	_	7	punct	_	SpaceAfter=No
 9	northwest	northwest	ADV	RB	Degree=Pos	6	mod	_	XML=</w>
-10	from	from	ADP	IN	_	6	mod	_	_
+10	from	from	ADP	IN	_	6	comp:obl	_	_
 11	Downtown	Downtown	PROPN	NNP	Number=Sing	10	comp:obj	_	Entity=(3-place-giv:act-ssnss-cf1*-1-coref)|MSeg=Down-town|SpaceAfter=No
 12	,	,	PUNCT	,	_	13	punct	_	_
 13	centered	center	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	4	mod	_	Discourse=elaboration-attribute:48->46:1:syn-nmn-617-_|MSeg=center-ed
@@ -57497,7 +57497,7 @@
 13	a	a	DET	DT	Definite=Ind|PronType=Art	14	det	_	Entity=(129-place-giv:act-nnnns-cf3-2-appos-Piedmont_Avenue_%28Oakland%2C_California%29
 14	street	street	NOUN	NN	Number=Sing	11	conj:appos	_	_
 15	extending	extend	VERB	VBG	VerbForm=Ger	14	mod	_	Discourse=elaboration-attribute:57->56:0:syn-mdf-745-_+syn-nmn-746-_|MSeg=extend-ing
-16	from	from	ADP	IN	_	15	mod	_	_
+16	from	from	ADP	IN	_	15	comp:obl	_	_
 17	Broadway	Broadway	PROPN	NNP	Number=Sing	16	comp:obj	_	Entity=(53-place-giv:inact-nnnnn-cf5-1-coref-Broadway_%28San_Francisco%29)|MSeg=Broad-way
 18	near	near	ADP	IN	_	17	mod	_	_
 19	34th	34th	ADJ	JJ	Degree=Pos|NumForm=Combi|NumType=Ord	18	comp:obj	_	Entity=(130-place-new-nnnnn-cf13-1-sgl)

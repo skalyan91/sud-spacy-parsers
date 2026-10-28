@@ -291,23 +291,49 @@ def is_date(obj):
 
 def motion_class(cid, classes=MOTION_CLASSES):
     return any(cid == c or cid.startswith(c + "-") for c in classes)
-#   vantage     -- (user ruling of 2026-10-28) a VANTAGE-POINT `from` is `mod` (`see it from here`, `Deal from where the
-#                  dishes are located`, `hit it off from there`). Test (`vantage_from`): no VerbNet frame of the verb
-#                  SELECTS `from` -- names it in a PREP value, or gives it a Source / Initial_Location slot; a generic
-#                  [+spatial] slot (Location, Destination, Trajectory ...) does not count. Frames are the verb key's;
-#                  a particle verb VerbNet does not list takes its bare verb's (lift_off -> lift, move_out -> move),
-#                  except when the object is a deictic place pro-form (here / there / where), the observer's position.
-#                  Fires after nonmannerobl and mannermod, before every rule that could make the PP comp:obl.
-DEICTIC_PLACE = {"here", "there", "where"}
+#   vantage     -- (user rulings of 2026-10-28) a VANTAGE-POINT or DISTANCE `from` is `mod` (`look from the outside`,
+#                  `Deal from where the dishes are located`, `hit it off from there`, `live 10 minutes from Cycle City`);
+#                  extent, origin and provision `from` (`extend from Broadway`, `follow from the Philippines`, `serve
+#                  from the larger cities`) stay with the ordinary rules. Test (`vantage_from`), all of:
+#                  (1) no VerbNet frame of the verb SELECTS `from` -- names it in a PREP value, or gives it a Source /
+#                  Initial_Location slot (a generic [+spatial] slot does not count); frames are the verb key's, an
+#                  unlisted particle verb taking its bare verb's (lift_off -> lift) unless the object is deictic;
+#                  (2) the object is place-class and the verb is not a source-taking verb (srcselect, in decide);
+#                  (3) one of: PERCEPTION -- the verb is in a perception class (PERCEPTION_CLASSES: see, sight, peer,
+#                  stimulus_subject); OBSERVER POSITION -- the object is `here` / `there`, or a `where` after `from`
+#                  (a locative free relative; `where ... from` before it is an interrogative origin); DISTANCE -- a
+#                  measure noun phrase depends on `from` from its left (`10 minutes from`), or `far` / `away` stands
+#                  immediately before it (`not far from a saloon`).
+PERCEPTION_CLASSES = ("see-30.1", "sight-30.2", "peer-30.3", "stimulus_subject-30.4")
+
+
+def vantage_flags(lines, f):
+    """(observer position, distance) for the `from` target row f, read from the tree."""
+    rows = {}
+    for ln in lines:
+        if ln and not ln.startswith("#"):
+            c = ln.split("\t")
+            if len(c) == 10 and c[0].isdigit():
+                rows[c[0]] = c
+    me = int(f[0])
+    kids = [c for c in rows.values() if c[6] == f[0]]
+    obs = any(c[2].lower() in ("here", "there") or (c[2].lower() == "where" and int(c[0]) > me) for c in kids
+              if c[3] in ("ADV", "PRON", "NOUN"))
+    prev = rows.get(str(me - 1))
+    dist = any(int(c[0]) < me and c[3] in ("NOUN", "NUM") for c in kids) or (
+        prev is not None and prev[3] == "ADV" and prev[2].lower() in ("far", "away"))
+    return obs, dist
 
 
 def vantage_from(t, frames):
-    """True if this `from` PP is a vantage point: the verb's frames never select `from`."""
+    """True if this `from` PP is a vantage point or a distance reference (see `vantage` above)."""
     vf = frames.get(t["key"])
-    deictic = t["obj"] is not None and t["obj"]["lemma"] in DEICTIC_PLACE
-    if not vf and t["prt"] and not deictic:
+    obs, dist = t.get("vantage", (False, False))
+    if not vf and t["prt"] and not obs:
         vf = frames.get(t["lemma"])
-    return not any(fr["fromsel"] for _, frs in vf or [] for fr in frs)
+    if any(fr["fromsel"] for _, frs in vf or [] for fr in frs):
+        return False
+    return obs or dist or any(motion_class(cid, PERCEPTION_CLASSES) for cid, _ in vf or [])
 OPTIONAL = ("timesel", "timesel-any")            # off by default; switched on with --with
 
 #   mannermod   -- (user ruling of 2026-10-28) a directional PP is a secondary predicate, `mod`, when the verb denotes a
@@ -590,6 +616,8 @@ def relabel(text, members, frames, gold, oc, lex, stats, rulings, log=None):
         for lines_, i, f, t in V.targets(blk, gold):
             lines = lines_
             ctx = shape_context(lines, f)
+            if t["prep"] == "from":
+                t["vantage"] = vantage_flags(lines, f)
             src, lab = decide(t, ctx, members, frames, oc, lex, rulings)
             stats[src] += 1
             if log is not None:
