@@ -2870,7 +2870,7 @@
 13	child	child	NOUN	NN	Number=Sing	14	subj	_	_
 14	can	can	AUX	MD	VerbForm=Fin	9	mod@relcl	_	_
 15	come	come	VERB	VB	VerbForm=Inf	14	comp:aux	_	Cxn=rc-wh-obl
-16	to	to	ADP	IN	_	15	comp:obl	_	_
+16	to	to	ADP	IN	_	15	comp:pred	_	_
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	_
 18	US	US	PROPN	NNP	Number=Sing	16	comp:obj	_	_
 19	for	for	ADP	IN	_	15	mod	_	_
@@ -5373,7 +5373,7 @@
 1	Although	although	SCONJ	IN	_	19	mod	_	_
 2	Israel	Israel	PROPN	NNP	Number=Sing	3	subj	_	_
 3	withdrew	withdraw	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	1	comp:obj	_	_
-4	from	from	ADP	IN	_	3	comp:obl	_	_
+4	from	from	ADP	IN	_	3	comp:pred	_	_
 5	Lebanese	Lebanese	ADJ	JJ	Degree=Pos	6	mod	_	_
 6	territory	territory	NOUN	NN	Number=Sing	4	comp:obj	_	_
 7	in	in	ADP	IN	_	3	mod	_	_
@@ -5419,7 +5419,7 @@
 21	them	they	PRON	PRP	Case=Acc|Number=Plur|Person=3|PronType=Prs	20	comp:obj	_	_
 22	to	to	PART	TO	_	20	comp:obl	_	_
 23	withdraw	withdraw	VERB	VB	VerbForm=Inf	22	comp:obj	_	Subject=SubjRaising
-24	from	from	ADP	IN	_	23	comp:obl	_	_
+24	from	from	ADP	IN	_	23	comp:pred	_	_
 25	the	the	DET	DT	Definite=Def|PronType=Art	27	det	_	_
 26	Shebaa	Shebaa	PROPN	NNP	Number=Sing	27	compound	_	_
 27	Farms	Farm	PROPN	NNPS	Number=Plur	24	comp:obj	_	SpaceAfter=No
@@ -7970,7 +7970,7 @@
 3	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 4	now	now	ADV	RB	PronType=Dem	3	mod	_	_
 5	gone	go	VERB	VBN	Tense=Past|VerbForm=Part	3	comp:aux	_	_
-6	to	to	ADP	IN	_	5	comp:obl	_	_
+6	to	to	ADP	IN	_	5	comp:pred	_	_
 7	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	_
 8	United	United	ADJ	NNP	Degree=Pos	9	mod	_	_
 9	States	State	PROPN	NNPS	Number=Plur	6	comp:obj	_	SpaceAfter=No
@@ -10006,7 +10006,7 @@
 4	permission	permission	NOUN	NN	Number=Sing	3	comp:obj	_	_
 5	to	to	PART	TO	_	4	udep	_	_
 6	go	go	VERB	VB	VerbForm=Inf	5	comp:obj	_	_
-7	to	to	ADP	IN	_	6	comp:obl	_	_
+7	to	to	ADP	IN	_	6	comp:pred	_	_
 8	Alabama	Alabama	PROPN	NNP	Number=Sing	7	comp:obj	_	_
 9	to	to	PART	TO	_	6	mod	_	_
 10	work	work	VERB	VB	VerbForm=Inf	9	comp:obj	_	_
@@ -16240,7 +16240,7 @@
 9	's	's	PART	POS	_	10	udep@poss	_	_
 10	Bazar	Bazar	PROPN	NNP	Number=Sing	7	comp:obj	_	_
 11	passes	pass	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
-12	through	through	ADP	IN	_	11	comp:obl	_	_
+12	through	through	ADP	IN	_	11	comp:pred	_	_
 13	northern	northern	ADJ	JJ	Degree=Pos	14	mod	_	_
 14	Bengal	Bengal	PROPN	NNP	Number=Sing	12	comp:obj	_	SpaceAfter=No
 15	,	,	PUNCT	,	_	16	punct	_	_
@@ -19823,7 +19823,7 @@
 9	Lieutenant	Lieutenant	PROPN	NNP	Number=Sing	10	mod@desc	_	_
 10	Bush	Bush	PROPN	NNP	Number=Sing	11	subj	_	_
 11	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	mod@relcl	_	Cxn=rc-free-advmod
-12	to	to	ADP	IN	_	11	comp:obl	_	_
+12	to	to	ADP	IN	_	11	comp:pred	_	_
 13	Montgomery	Montgomery	PROPN	NNP	Number=Sing	12	comp:obj	_	SpaceAfter=No
 14	,	,	PUNCT	,	_	15	punct	_	_
 15	at	at	ADP	IN	_	11	comp:obl	_	_
@@ -24490,7 +24490,7 @@
 1	We	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	2	subj	_	_
 2	're	be	AUX	VBP	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	entering	enter	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:aux	_	_
-4	into	into	ADP	IN	_	3	comp:obl	_	_
+4	into	into	ADP	IN	_	3	comp:pred	_	_
 5	some	some	DET	DT	PronType=Ind	14	det	_	_
 6	interesting	interesting	ADJ	JJ	Degree=Pos	14	mod	_	_
 7	and	and	CCONJ	CC	_	10	cc	_	_
@@ -26061,7 +26061,7 @@
 # text = I went across the bay last night to attend a farmer's market and music event.
 1	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	2	subj	_	_
 2	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
-3	across	across	ADP	IN	_	2	comp:obl	_	_
+3	across	across	ADP	IN	_	2	comp:pred	_	_
 4	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	_
 5	bay	bay	NOUN	NN	Number=Sing	3	comp:obj	_	_
 6	last	last	ADJ	JJ	Degree=Pos	7	mod	_	_
@@ -26891,7 +26891,7 @@
 17	where	where	ADV	WRB	PronType=Int	20	comp:obj	_	_
 18	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	19	subj	_	_
 19	come	come	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	16	mod	_	_
-20	from	from	ADP	IN	_	19	comp:obl	_	SpaceAfter=No
+20	from	from	ADP	IN	_	19	comp:pred	_	SpaceAfter=No
 21	.	.	PUNCT	.	_	3	punct	_	_
 
 # sent_id = weblog-blogspot.com_rigorousintuition_20060511134300_ENG_20060511_134300-0290
@@ -39351,7 +39351,7 @@
 9	that	that	SCONJ	IN	_	4	comp:obj	_	_
 10	martyrs	martyr	NOUN	NNS	Number=Plur	11	subj	_	_
 11	go	go	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	9	comp:obj	_	_
-12	to	to	ADP	IN	_	11	comp:obl	_	_
+12	to	to	ADP	IN	_	11	comp:pred	_	_
 13	paradise	paradise	NOUN	NN	Number=Sing	12	comp:obj	_	_
 14	"	"	PUNCT	``	_	15	punct	_	SpaceAfter=No
 15	in	in	ADP	IN	_	11	mod	_	_
@@ -46647,7 +46647,7 @@
 1	When	when	ADV	WRB	PronType=Int	3	mod	_	_
 2	she	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	3	subj	_	_
 3	goes	go	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	9	mod	_	_
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	_
 6	zoo	zoo	NOUN	NN	Number=Sing	4	comp:obj	_	_
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	_
@@ -47407,7 +47407,7 @@
 8	discuss	discuss	VERB	VB	VerbForm=Inf	7	comp:obj	_	_
 9	(	(	PUNCT	-LRB-	_	10	punct	_	SpaceAfter=No
 10	gone	go	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	1	parataxis	_	_
-11	to	to	ADP	IN	_	10	comp:obl	_	_
+11	to	to	ADP	IN	_	10	comp:pred	_	_
 12	Kelowna	Kelowna	PROPN	NNP	Number=Sing	11	comp:obj	_	_
 13	golfing	golf	VERB	VBG	Tense=Pres|VerbForm=Part	10	mod	_	_
 14	for	for	ADP	IN	_	13	mod	_	_
@@ -53873,7 +53873,7 @@
 2	will	will	AUX	MD	VerbForm=Fin	0	root	_	_
 3	not	not	PART	RB	Polarity=Neg	2	mod	_	_
 4	go	go	VERB	VB	VerbForm=Inf	2	comp:aux	_	_
-5	over	over	ADP	IN	_	4	comp:obl	_	_
+5	over	over	ADP	IN	_	4	comp:pred	_	_
 6-7	Global's	_	_	_	_	_	_	_	_
 6	Global	Global	PROPN	NNP	Number=Sing	7	comp:obj	_	_
 7	's	's	PART	POS	_	8	udep@poss	_	_
@@ -56744,7 +56744,7 @@
 12	when	when	ADV	WRB	PronType=Int	14	mod	_	_
 13	she	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	14	subj	_	_
 14	comes	come	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	mod	_	_
-15	to	to	ADP	IN	_	14	comp:obl	_	_
+15	to	to	ADP	IN	_	14	comp:pred	_	_
 16	Houston	Houston	PROPN	NNP	Number=Sing	15	comp:obj	_	SpaceAfter=No
 17	.	.	PUNCT	.	_	2	punct	_	_
 
@@ -58997,7 +58997,7 @@
 7	dough	dough	NOUN	NN	Number=Sing	5	comp:obj	_	_
 8	and	and	CCONJ	CC	_	9	cc	_	_
 9	go	go	VERB	VBP	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	5	conj:coord	_	_
-10	to	to	ADP	IN	Shared=No	9	comp:obl	_	_
+10	to	to	ADP	IN	Shared=No	9	comp:pred	_	_
 11	Mexico	Mexico	PROPN	NNP	Number=Sing	10	comp:obj	_	SpaceAfter=No
 12	.	.	PUNCT	.	_	2	punct	_	_
 
@@ -62968,7 +62968,7 @@
 32	are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=1|Tense=Pres|VerbForm=Fin	5	conj:coord	_	_
 33	considering	consider	VERB	VBG	Shared=No|Tense=Pres|VerbForm=Part	32	comp:aux	_	_
 34	going	go	VERB	VBG	VerbForm=Ger	33	comp:obj	_	Subject=SubjRaising
-35	to	to	ADP	IN	_	34	comp:obl	_	_
+35	to	to	ADP	IN	_	34	comp:pred	_	_
 36	China	China	PROPN	NNP	Number=Sing	35	comp:obj	_	_
 37	or	or	CCONJ	CC	_	38	cc	_	_
 38	somewhere	somewhere	ADV	RB	PronType=Ind	35	conj:coord	_	_
@@ -70310,7 +70310,7 @@
 1	My	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	2	mod@poss	_	_
 2	flight	flight	NOUN	NN	Number=Sing	3	subj	_	_
 3	gets	get	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
-4	into	into	ADP	IN	_	3	comp:obl	_	_
+4	into	into	ADP	IN	_	3	comp:pred	_	_
 5	S.D.	S.D.	PROPN	NNP	Number=Sing	4	comp:obj	_	_
 6	at	at	ADP	IN	_	7	conj:dicto	_	_
 7	at	at	ADP	IN	_	3	mod	_	_
@@ -84178,7 +84178,7 @@
 6	to	to	PART	TO	_	4	comp:obl	_	_
 7	come	come	VERB	VB	VerbForm=Inf	6	comp:obj	_	Subject=SubjRaising
 8	over	over	ADV	RB	_	7	comp:pred	_	_
-9	to	to	ADP	IN	_	7	comp:obl	_	_
+9	to	to	ADP	IN	_	7	comp:pred	_	_
 10	the	the	DET	DT	Definite=Def|PronType=Art	12	det	_	_
 11	Enron	Enron	PROPN	NNP	Number=Sing	12	compound	_	_
 12	b	building	NOUN	NN	Abbr=Yes|Number=Sing	9	comp:obj	_	_
@@ -92925,7 +92925,7 @@
 13	,	,	PUNCT	,	_	15	punct	_	_
 14	May	May	PROPN	NNP	Number=Sing	15	mod@unmarked	_	_
 15	24	24	NUM	CD	NumForm=Digit|NumType=Card	12	conj:appos	_	_
-16	to	to	ADP	IN	_	9	comp:obl	_	_
+16	to	to	ADP	IN	_	9	comp:pred	_	_
 17	Newark	Newark	PROPN	NNP	Number=Sing	16	comp:obj	_	SpaceAfter=No
 18	/	/	SYM	SYM	_	19	cc	_	SpaceAfter=No
 19	Rome	Rome	PROPN	NNP	Number=Sing	17	conj:coord	_	_
@@ -92936,7 +92936,7 @@
 24	,	,	PUNCT	,	_	26	punct	_	_
 25	June	June	PROPN	NNP	Number=Sing	26	mod@unmarked	_	_
 26	9	9	NUM	CD	NumForm=Digit|NumType=Card	23	conj:appos	_	_
-27	from	from	ADP	IN	Shared=No	21	comp:obl	_	_
+27	from	from	ADP	IN	Shared=No	21	comp:pred	_	_
 28	Rome	Rome	PROPN	NNP	Number=Sing	27	comp:obj	_	_
 29	to	to	ADP	IN	Shared=No	21	comp:obl	_	_
 30	Newark	Newark	PROPN	NNP	Number=Sing	29	comp:obj	_	SpaceAfter=No
@@ -103847,7 +103847,7 @@
 6	for	for	ADP	IN	_	5	comp:obl	_	_
 7	his	his	PRON	PRP$	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	8	mod@poss	_	_
 8	company	company	NOUN	NN	Number=Sing	6	comp:obj	_	_
-9	from	from	ADP	IN	_	3	comp:obl	_	_
+9	from	from	ADP	IN	_	3	comp:pred	_	_
 10	'	'	PUNCT	``	Shared=No	13	punct	_	SpaceAfter=No
 11	The	the	DET	DT	Definite=Def|PronType=Art|Shared=No	13	det	_	_
 12	Lotus	lotus	NOUN	NN	Number=Sing|Shared=No	13	compound	_	_
@@ -111476,7 +111476,7 @@
 27	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	28	subj	_	_
 28	are	be	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	26	comp:obj	_	_
 29	withdrawing	withdraw	VERB	VBG	Tense=Pres|VerbForm=Part	28	comp:aux	_	_
-30	from	from	ADP	IN	_	29	comp:obl	_	_
+30	from	from	ADP	IN	_	29	comp:pred	_	_
 31	the	the	DET	DT	Definite=Def|PronType=Art	32	det	_	_
 32	world	world	NOUN	NN	Number=Sing	30	comp:obj	_	_
 33	into	into	ADP	IN	_	29	comp:obl	_	_
@@ -121364,7 +121364,7 @@
 11	species	species	NOUN	NNS	Number=Plur	6	comp:obj	_	_
 12	coming	come	VERB	VBG	VerbForm=Ger	11	mod	_	_
 13	up	up	ADV	RB	_	12	comp:pred	_	_
-14	from	from	ADP	IN	_	12	comp:obl	_	_
+14	from	from	ADP	IN	_	12	comp:pred	_	_
 15	Mexico	Mexico	PROPN	NNP	Number=Sing	14	comp:obj	_	_
 16	and	and	CCONJ	CC	_	18	cc	_	_
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	_
@@ -123080,7 +123080,7 @@
 5	who	who	PRON	WP	PronType=Rel	6	subj	_	_
 6	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	mod@relcl	_	Cxn=rc-wh-nsubj
 7	here	here	ADV	RB	PronType=Dem	6	comp:pred	_	_
-8	from	from	ADP	IN	_	6	comp:obl	_	_
+8	from	from	ADP	IN	_	6	comp:pred	_	_
 9	Bulgaria	Bulgaria	PROPN	NNP	Number=Sing	8	comp:obj	_	_
 10	after	after	SCONJ	IN	_	6	mod	_	_
 11	winning	win	VERB	VBG	Tense=Pres|VerbForm=Part	10	comp:obj	_	_
@@ -124790,7 +124790,7 @@
 10	knocks	knock	NOUN	NNS	Number=Plur	8	comp:obj	_	_
 11	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 12	come	come	VERB	VBN	Tense=Past|VerbForm=Part	11	comp:aux	_	_
-13	to	to	ADP	IN	_	12	comp:obl	_	_
+13	to	to	ADP	IN	_	12	comp:pred	_	_
 14	an	a	DET	DT	Definite=Ind|PronType=Art	15	det	_	_
 15	end	end	NOUN	NN	Number=Sing	13	comp:obj	_	SpaceAfter=No
 16	,	,	PUNCT	,	_	17	punct	_	_
@@ -126657,7 +126657,7 @@
 # text = Koran descends to Earth: April 6, 610 AD Monday
 1	Koran	Koran	PROPN	NNP	Number=Sing	2	subj	_	_
 2	descends	descend	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
-3	to	to	ADP	IN	_	2	comp:obl	_	_
+3	to	to	ADP	IN	_	2	comp:pred	_	_
 4	Earth	Earth	PROPN	NNP	Number=Sing	3	comp:obj	_	SpaceAfter=No
 5	:	:	PUNCT	:	_	7	punct	_	_
 6	April	April	PROPN	NNP	Number=Sing	7	mod@unmarked	_	_
@@ -127480,7 +127480,7 @@
 38	accidentally	accidentally	ADV	RB	_	36	mod	_	SpaceAfter=No
 39	"	"	PUNCT	''	_	38	punct	_	_
 40	fallen	fall	VERB	VBN	Tense=Past|VerbForm=Part	36	comp:aux	_	_
-41	down	down	ADP	IN	_	40	comp:obl	_	_
+41	down	down	ADP	IN	_	40	comp:pred	_	_
 42	the	the	DET	DT	Definite=Def|PronType=Art	43	det	_	_
 43	stairs	stair	NOUN	NNS	Number=Plur	41	comp:obj	_	SpaceAfter=No
 44	)	)	PUNCT	-RRB-	_	33	punct	_	SpaceAfter=No
@@ -129082,7 +129082,7 @@
 # text = It came from Liverpool, that was the port base to the Titanic, destroyed by God because of the arrogant insult of captain Smith (also from Liverpool): "Not even God can sink my ship" (not only the captain, but also the rest of the crew and even the orchestra playing at the Titanic were from Liverpool).
 1	It	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	2	subj	_	_
 2	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-3	from	from	ADP	IN	_	2	comp:obl	_	_
+3	from	from	ADP	IN	_	2	comp:pred	_	_
 4	Liverpool	Liverpool	PROPN	NNP	Number=Sing	3	comp:obj	_	SpaceAfter=No
 5	,	,	PUNCT	,	_	7	punct	_	_
 6	that	that	PRON	DT	Number=Sing|PronType=Dem	7	subj	_	_
@@ -136544,7 +136544,7 @@
 8	hijackers	hijacker	NOUN	NNS	Number=Plur	4	comp:obj	_	_
 9	who	who	PRON	WP	PronType=Rel	10	subj	_	_
 10	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	3	mod@relcl	_	Cxn=rc-wh-nsubj
-11	from	from	ADP	IN	_	10	comp:obl	_	_
+11	from	from	ADP	IN	_	10	comp:pred	_	_
 12	Saudi	Saudi	ADJ	NNP	Degree=Pos	13	mod	_	_
 13	Arabia	Arabia	PROPN	NNP	Number=Sing	11	comp:obj	_	SpaceAfter=No
 14	.	.	PUNCT	.	_	1	punct	_	_
@@ -139180,7 +139180,7 @@
 8	when	when	ADV	WRB	PronType=Int	10	mod	_	_
 9	Bush	Bush	PROPN	NNP	Number=Sing	10	subj	_	_
 10	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	mod	_	_
-11	to	to	ADP	IN	_	10	comp:obl	_	_
+11	to	to	ADP	IN	_	10	comp:pred	_	_
 12	office	office	NOUN	NN	Number=Sing	11	comp:obj	_	SpaceAfter=No
 13	.	.	PUNCT	.	_	1	punct	_	_
 
@@ -141890,7 +141890,7 @@
 6	her	she	PRON	PRP	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	5	comp:obj	_	_
 7	to	to	PART	TO	_	2	mod	_	_
 8	get	get	VERB	VB	VerbForm=Inf	7	comp:obj	_	_
-9	off	off	ADP	IN	_	8	comp:obl	_	_
+9	off	off	ADP	IN	_	8	comp:pred	_	_
 10	her	her	PRON	PRP$	Case=Gen|Gender=Fem|Number=Sing|Person=3|Poss=Yes|PronType=Prs	12	mod@poss	_	_
 11	four	four	NUM	CD	NumForm=Word|NumType=Card	12	mod	_	_
 12	hand	hand	NOUN	NN	Number=Sing	9	comp:obj	_	SpaceAfter=No
@@ -146987,7 +146987,7 @@
 6	Dwarf	dwarf	ADJ	JJ	Degree=Pos	7	mod	_	_
 7	Hamster	hamster	NOUN	NN	Number=Sing	8	subj	_	_
 8	Escaping	escape	VERB	VBG	VerbForm=Ger	4	comp:obj	_	_
-9	From	from	ADP	IN	_	8	comp:obl	_	_
+9	From	from	ADP	IN	_	8	comp:pred	_	_
 10	The	the	DET	DT	Definite=Def|PronType=Art	11	det	_	_
 11	Cage	cage	NOUN	NN	Number=Sing	9	comp:obj	_	SpaceAfter=No
 12	?	?	PUNCT	.	_	2	punct	_	_
@@ -147086,7 +147086,7 @@
 26	the	that	PRON	WDT	PronType=Rel|Typo=Yes	28	comp:obj	_	CorrectForm=that
 27	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	28	subj	_	_
 28	got	get	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	23	mod@relcl	_	Cxn=rc-that-obj
-29	from	from	ADP	IN	_	28	comp:obl	_	_
+29	from	from	ADP	IN	_	28	comp:pred	_	_
 30	home	home	PROPN	NNP	Number=Sing	31	compound	_	_
 31	depot	depot	PROPN	NNP	Number=Sing	29	comp:obj	_	_
 32	and	and	CCONJ	CC	_	35	cc	_	_
@@ -149311,7 +149311,7 @@
 # newpar id = answers-20111108110610AA4bcXX_ans-p0003
 # text = Go to Jeju island!
 1	Go	go	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	_
-2	to	to	ADP	IN	_	1	comp:obl	_	_
+2	to	to	ADP	IN	_	1	comp:pred	_	_
 3	Jeju	Jeju	PROPN	NNP	Number=Sing	4	compound	_	_
 4	island	Island	PROPN	NNP	Number=Sing	2	comp:obj	_	SpaceAfter=No
 5	!	!	PUNCT	.	_	1	punct	_	_
@@ -149348,7 +149348,7 @@
 2	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	3	subj	_	_
 3	're	be	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	1	comp:obj	_	_
 4	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	3	comp:aux	_	CxnElt=12:Conditional-UnspecifiedEpistemic-NoInversion.Protasis
-5	to	to	ADP	IN	_	4	comp:obl	_	_
+5	to	to	ADP	IN	_	4	comp:pred	_	_
 6	Seoul	Seoul	PROPN	NNP	Number=Sing	5	comp:obj	_	SpaceAfter=No
 7	,	,	PUNCT	,	_	1	punct	_	_
 8	then	then	ADV	RB	PronType=Dem	10	mod	_	_
@@ -150029,7 +150029,7 @@
 6	4	4	NUM	CD	NumForm=Digit|NumType=Card	5	flat	_	_
 7	line	line	NOUN	NN	Number=Sing	3	comp:obj	_	_
 8	going	go	VERB	VBG	VerbForm=Ger	7	mod	_	_
-9	toward	toward	ADP	IN	_	8	comp:obl	_	_
+9	toward	toward	ADP	IN	_	8	comp:pred	_	_
 10	"	"	PUNCT	``	_	11	punct	_	SpaceAfter=No
 11	Porte	Porte	PROPN	NNP	Number=Sing	9	comp:obj	_	_
 12-13	d'Orleans	_	_	_	_	_	_	_	SpaceAfter=No
@@ -150108,7 +150108,7 @@
 7	Bus	bus	NOUN	NN	Number=Sing	6	comp:obj	_	FlatType=Enumerated
 8	95	95	NUM	CD	NumForm=Digit|NumType=Card	7	flat	_	_
 9	going	go	VERB	VBG	VerbForm=Ger	7	mod	_	_
-10	toward	toward	ADP	IN	_	9	comp:obl	_	_
+10	toward	toward	ADP	IN	_	9	comp:pred	_	_
 11	"	"	PUNCT	``	_	12	punct	_	SpaceAfter=No
 12	Porte	Porte	PROPN	NNP	Number=Sing	10	comp:obj	_	_
 13	de	de	PROPN	NNP	Number=Sing	12	flat	_	_
@@ -150529,14 +150529,14 @@
 2	want	want	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	to	to	PART	TO	_	2	comp:obl	_	_
 4	go	go	VERB	VB	VerbForm=Inf	3	comp:obj	_	Subject=SubjRaising
-5	to	to	ADP	IN	_	4	comp:obl	_	_
+5	to	to	ADP	IN	_	4	comp:pred	_	_
 6	thailand	Thailand	PROPN	NNP	Number=Sing	5	comp:obj	_	_
 7	to	to	PART	TO	_	4	mod	_	_
 8	do	do	VERB	VB	VerbForm=Inf	7	comp:obj	_	_
 9	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	11	mod@poss	_	_
 10	boob	boob	NOUN	NN	Number=Sing	11	compound	_	_
 11	job	job	NOUN	NN	Number=Sing	8	comp:obj	_	_
-12	from	from	ADP	IN	_	4	comp:obl	_	_
+12	from	from	ADP	IN	_	4	comp:pred	_	_
 13	South	South	PROPN	NNP	Number=Sing	14	compound	_	_
 14	Africa	Africa	PROPN	NNP	Number=Sing	12	comp:obj	_	_
 15	but	but	CCONJ	CC	_	16	cc	_	_
@@ -152664,7 +152664,7 @@
 22	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	23	subj	_	_
 23	get	get	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	21	comp:obj	_	_
 24	air	air	NOUN	NN	Number=Sing	23	comp:obj	_	_
-25	from	from	ADP	IN	_	23	comp:obl	_	_
+25	from	from	ADP	IN	_	23	comp:pred	_	_
 26	the	the	DET	DT	Definite=Def|PronType=Art	27	det	_	_
 27	surface	surface	NOUN	NN	Number=Sing	25	comp:obj	_	SpaceAfter=No
 28	.	.	PUNCT	.	_	2	punct	_	_
@@ -154446,7 +154446,7 @@
 22	can	can	AUX	MD	VerbForm=Fin	14	conj:coord@emb	_	_
 23	still	still	ADV	RB	Shared=No	22	mod	_	_
 24	go	go	VERB	VB	Shared=No|VerbForm=Inf	22	comp:aux	_	_
-25	to	to	ADP	IN	_	24	comp:obl	_	_
+25	to	to	ADP	IN	_	24	comp:pred	_	_
 26	Dubai	Dubai	PROPN	NNP	Number=Sing	25	comp:obj	_	_
 27	in	in	ADP	IN	_	24	mod	_	_
 28	45	45	NUM	CD	NumForm=Digit|NumType=Card	29	mod	_	_
@@ -157426,7 +157426,7 @@
 1	Continue	continue	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	_
 2	two	two	NUM	CD	NumForm=Word|NumType=Card	3	mod	_	_
 3	blocks	block	NOUN	NNS	Number=Plur	1	comp:obj	_	_
-4	to	to	ADP	IN	_	1	comp:obl	_	_
+4	to	to	ADP	IN	_	1	comp:pred	_	_
 5	Hubbard	Hubbard	PROPN	NNP	Number=Sing	4	comp:obj	_	_
 6	and	and	CCONJ	CC	_	7	cc	_	_
 7	take	take	VERB	VB	Mood=Imp|VerbForm=Fin	1	conj:coord	_	_
@@ -158105,7 +158105,7 @@
 9	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 10	to	to	PART	TO	_	9	comp:pred	_	_
 11	go	go	VERB	VB	VerbForm=Inf	10	comp:obj	_	_
-12	to	to	ADP	IN	_	11	comp:obl	_	_
+12	to	to	ADP	IN	_	11	comp:pred	_	_
 13	a	a	DET	DT	Definite=Ind|PronType=Art	14	det	_	_
 14	beach	beach	NOUN	NN	Number=Sing	12	comp:obj	_	SpaceAfter=No
 15	.	.	PUNCT	.	_	9	punct	_	_
@@ -158219,7 +158219,7 @@
 6	there	there	ADV	RB	PronType=Dem	5	mod	_	_
 7	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 8	go	go	VERB	VB	VerbForm=Inf	7	comp:pred	_	_
-9	to	to	ADP	IN	_	8	comp:obl	_	_
+9	to	to	ADP	IN	_	8	comp:pred	_	_
 10	the	the	DET	DT	Definite=Def|PronType=Art	11	det	_	_
 11	beach	beach	NOUN	NN	Number=Sing	9	comp:obj	_	SpaceAfter=No
 12	.	.	PUNCT	.	_	7	punct	_	_
@@ -158773,7 +158773,7 @@
 1	Planning	plan	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	_
 2	on	on	SCONJ	IN	_	1	mod	_	_
 3	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:obj	_	_
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	New	New	ADJ	NNP	Degree=Pos	6	mod	_	_
 6	Zealand	Zealand	PROPN	NNP	Number=Sing	4	comp:obj	_	_
 7	in	in	ADP	IN	_	3	mod	_	_
@@ -158819,7 +158819,7 @@
 1	Planning	plan	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	_
 2	on	on	SCONJ	IN	_	1	mod	_	_
 3	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:obj	_	_
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	North	North	PROPN	NNP	Number=Sing	8	compound	_	_
 6	and	and	CCONJ	CC	_	7	cc	_	_
 7	South	South	PROPN	NNP	Number=Sing	5	conj:coord	_	_
@@ -158833,7 +158833,7 @@
 3	safe	safe	ADJ	JJ	Degree=Pos	1	comp:pred	_	_
 4	to	to	PART	TO	_	1	subj	_	_
 5	go	go	VERB	VB	VerbForm=Inf	4	comp:obj	_	_
-6	to	to	ADP	IN	_	5	comp:obl	_	_
+6	to	to	ADP	IN	_	5	comp:pred	_	_
 7	Rotarua	Rotorua	PROPN	NNP	Number=Sing|Typo=Yes	6	comp:obj	_	CorrectForm=Rotorua|SpaceAfter=No
 8	,	,	PUNCT	,	_	9	punct	_	_
 9	since	since	ADP	IN	_	5	mod	_	_
@@ -159008,7 +159008,7 @@
 5	would	would	AUX	MD	VerbForm=Fin	0	root	_	_
 6	recommend	recommend	VERB	VB	VerbForm=Inf	5	comp:aux	_	_
 7	going	go	VERB	VBG	VerbForm=Ger	6	comp:obj	_	Subject=SubjRaising
-8	to	to	ADP	IN	_	7	comp:obl	_	_
+8	to	to	ADP	IN	_	7	comp:pred	_	_
 9	Christchurch	Christchurch	PROPN	NNP	Number=Sing	8	comp:obj	_	SpaceAfter=No
 10	,	,	PUNCT	,	_	12	punct	_	_
 11	just	just	ADV	RB	_	12	mod	_	_
@@ -160439,7 +160439,7 @@
 8	first	first	ADV	RB	NumForm=Word|NumType=Ord	6	mod	_	_
 9	to	to	PART	TO	_	1	mod	_	_
 10	come	come	VERB	VB	VerbForm=Inf	9	comp:obj	_	_
-11	to	to	ADP	IN	_	10	comp:obl	_	_
+11	to	to	ADP	IN	_	10	comp:pred	_	_
 12	canada	Canada	PROPN	NNP	Number=Sing	11	comp:obj	_	SpaceAfter=No
 13	?	?	PUNCT	.	_	1	punct	_	_
 
@@ -162609,7 +162609,7 @@
 4	get	get	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	root	_	_
 5	to	to	PART	TO	_	4	comp:obl	_	_
 6	go	go	VERB	VB	VerbForm=Inf	5	comp:obj	_	Subject=SubjRaising
-7	to	to	ADP	IN	_	6	comp:obl	_	_
+7	to	to	ADP	IN	_	6	comp:pred	_	_
 8	Florida	Florida	PROPN	NNP	Number=Sing	7	comp:obj	_	_
 9	in	in	ADP	IN	_	6	mod	_	_
 10	JANUARY	January	PROPN	NNP	Number=Sing	9	comp:obj	_	SpaceAfter=No
@@ -163150,7 +163150,7 @@
 5	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	6	subj	_	_
 6	am	be	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	2	conj:coord	_	_
 7	going	go	VERB	VBG	Shared=No|Tense=Pres|VerbForm=Part	6	comp:aux	_	_
-8	to	to	ADP	IN	_	7	comp:obl	_	_
+8	to	to	ADP	IN	_	7	comp:pred	_	_
 9	the	the	DET	DT	Definite=Def|PronType=Art	10	det	_	_
 10	UK	UK	PROPN	NNP	Number=Sing	8	comp:obj	_	_
 11	for	for	ADP	IN	_	7	mod	_	_
@@ -163179,7 +163179,7 @@
 10	who	who	PRON	WP	PronType=Rel	11	subj	_	_
 11	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	9	mod@relcl	_	_
 12	gone	go	VERB	VBN	Tense=Past|VerbForm=Part	11	comp:aux	_	Cxn=rc-wh-nsubj
-13	to	to	ADP	IN	_	12	comp:obl	_	_
+13	to	to	ADP	IN	_	12	comp:pred	_	_
 14	the	the	DET	DT	Definite=Def|PronType=Art	15	det	_	_
 15	UK	UK	PROPN	NNP	Number=Sing	13	comp:obj	_	_
 16	before	before	ADV	RB	_	11	mod	_	_
@@ -164003,7 +164003,7 @@
 # text = So crossed to a Sussex you could get a walnut, pea, rose, or single combed bird.
 1	So	so	ADV	RB	_	7	mod	_	_
 2	crossed	cross	VERB	VBN	Tense=Past|VerbForm=Part|Voice=Pass	7	mod	_	_
-3	to	to	ADP	IN	_	2	comp:obl	_	_
+3	to	to	ADP	IN	_	2	comp:pred	_	_
 4	a	a	DET	DT	Definite=Ind|PronType=Art	5	det	_	_
 5	Sussex	Sussex	PROPN	NNP	Number=Sing	3	comp:obj	_	_
 6	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	7	subj	_	_
@@ -164691,7 +164691,7 @@
 4	visitors	visitor	NOUN	NNS	Number=Plur|Shared=Yes	5	subj	_	_
 5	will	will	AUX	MD	VerbForm=Fin	0	root	_	_
 6	come	come	VERB	VB	VerbForm=Inf	5	comp:aux	_	_
-7	to	to	ADP	IN	_	6	comp:obl	_	_
+7	to	to	ADP	IN	_	6	comp:pred	_	_
 8	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	_
 9	house	house	NOUN	NN	Number=Sing	7	comp:obj	_	SpaceAfter=No
 10	,	,	PUNCT	,	_	11	punct	_	_
@@ -168316,7 +168316,7 @@
 1	When	when	ADV	WRB	PronType=Int	3	mod	_	_
 2	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	subj	_	_
 3	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	10	mod	_	_
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	Bosnia	Bosnia	PROPN	NNP	Number=Sing	4	comp:obj	_	SpaceAfter=No
 6	,	,	PUNCT	,	_	3	punct	_	_
 7	all	all	DET	PDT	PronType=Tot	9	det@predet	_	_
@@ -169091,7 +169091,7 @@
 7	her	she	PRON	PRP	Case=Acc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	6	comp:obj	_	_
 8	into	into	SCONJ	IN	_	6	mod	_	_
 9	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	8	comp:obj	_	_
-10	to	to	ADP	IN	_	9	comp:obl	_	_
+10	to	to	ADP	IN	_	9	comp:pred	_	_
 11	the	the	DET	DT	Definite=Def|PronType=Art	13	det	_	_
 12	pet	pet	NOUN	NN	Number=Sing	13	compound	_	_
 13	store	store	NOUN	NN	Number=Sing	10	comp:obj	_	_
@@ -169852,7 +169852,7 @@
 10	come	come	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|Typo=Yes|VerbForm=Fin	4	mod	_	CorrectForm=comes
 11	to	to	SCONJ	IN	_	10	mod	_	_
 12	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	11	comp:obj	_	_
-13	to	to	ADP	IN	_	12	comp:obl	_	_
+13	to	to	ADP	IN	_	12	comp:pred	_	_
 14	Canada	Canada	PROPN	NNP	Number=Sing	13	comp:obj	_	SpaceAfter=No
 15	.	.	PUNCT	.	_	4	punct	_	_
 
@@ -169974,7 +169974,7 @@
 3	wanting	want	VERB	VBG	VerbForm=Ger	9	subj	_	_
 4	to	to	PART	TO	_	3	comp:obl	_	_
 5	come	come	VERB	VB	VerbForm=Inf	4	comp:obj	_	Subject=SubjRaising
-6	to	to	ADP	IN	_	5	comp:obl	_	_
+6	to	to	ADP	IN	_	5	comp:pred	_	_
 7	Canada	Canada	PROPN	NNP	Number=Sing	6	comp:obj	_	_
 8	"	"	PUNCT	''	_	3	punct	_	_
 9	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
@@ -170500,7 +170500,7 @@
 3	of	of	ADP	IN	_	2	udep	_	_
 4	harness	harness	NOUN	NN	Number=Sing	3	comp:obj	_	_
 5	goes	go	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
-6	around	around	ADP	IN	_	5	comp:obl	_	_
+6	around	around	ADP	IN	_	5	comp:pred	_	_
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	_
 8-9	dogs	_	_	_	_	_	_	_	_
 8	dog	dog	NOUN	NN	Number=Sing	9	comp:obj	_	_
@@ -171557,7 +171557,7 @@
 17	LOVE	love	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	13	comp:obj	_	_
 18	to	to	PART	TO	_	17	comp:obl	_	_
 19	escape	escape	VERB	VB	VerbForm=Inf	18	comp:obj	_	Subject=SubjRaising
-20	from	from	ADP	IN	_	19	comp:obl	_	_
+20	from	from	ADP	IN	_	19	comp:pred	_	_
 21	their	their	PRON	PRP$	Case=Gen|Number=Plur|Person=3|Poss=Yes|PronType=Prs	22	mod@poss	_	_
 22	cages	cage	NOUN	NNS	Number=Plur	20	comp:obj	_	SpaceAfter=No
 23	.	.	PUNCT	.	_	8	punct	_	_
@@ -171682,7 +171682,7 @@
 3	to	to	PART	TO	_	2	comp:obl	_	_
 4	"	"	PUNCT	``	_	5	punct	_	SpaceAfter=No
 5	go	go	VERB	VB	VerbForm=Inf	3	comp:obj	_	Subject=SubjRaising
-6	to	to	ADP	IN	_	5	comp:obl	_	_
+6	to	to	ADP	IN	_	5	comp:pred	_	_
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	_
 8	bathroom	bathroom	NOUN	NN	Number=Sing	6	comp:obj	_	SpaceAfter=No
 9	"	"	PUNCT	''	_	5	punct	_	_
@@ -172873,7 +172873,7 @@
 26	supposed	suppose	VERB	VBN	Shared=No|Tense=Past|VerbForm=Part|Voice=Pass	25	comp:aux@pass	_	_
 27	to	to	PART	TO	_	26	comp:obl	_	_
 28	go	go	VERB	VB	VerbForm=Inf	27	comp:obj	_	Subject=SubjRaising
-29	to	to	ADP	IN	_	28	comp:obl	_	_
+29	to	to	ADP	IN	_	28	comp:pred	_	_
 30	city	city	NOUN	NN	Number=Sing	31	compound	_	_
 31	hall	hall	NOUN	NN	Number=Sing	29	comp:obj	_	_
 32	within	within	ADP	IN	_	28	mod	_	_
@@ -173494,7 +173494,7 @@
 2	Both	both	DET	DT	PronType=Tot	3	det	_	_
 3	ships	ship	NOUN	NNS	Number=Plur	4	subj	_	_
 4	go	go	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	1	conj:appos	_	_
-5	to	to	ADP	IN	_	4	comp:obl	_	_
+5	to	to	ADP	IN	_	4	comp:pred	_	_
 6	Caribbean	caribbean	ADJ	JJ	Degree=Pos	7	mod	_	_
 7	Islands	island	NOUN	NNS	Number=Plur	5	comp:obj	_	_
 8	like	like	ADP	IN	_	7	mod	_	_
@@ -174031,7 +174031,7 @@
 4	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	subj	_	_
 5	go	go	VERB	VB	VerbForm=Inf	3	comp:aux	_	Cxn=Interrogative-Polar-Direct,Interrogative-WHInfo-Direct|CxnElt=5:Interrogative-Polar-Direct.Clause,5:Interrogative-WHInfo-Direct.Clause
 6	for	for	ADP	IN	_	5	comp:obl	_	_
-7	to	to	ADP	IN	_	5	comp:obl	_	_
+7	to	to	ADP	IN	_	5	comp:pred	_	_
 8	each	each	DET	DT	PronType=Tot	9	det	_	_
 9	place	place	NOUN	NN	Number=Sing	7	comp:obj	_	SpaceAfter=No
 10	?	?	PUNCT	.	_	3	punct	_	_
@@ -174621,7 +174621,7 @@
 # newpar id = answers-20111108102445AA5mfrq_ans-p0005
 # text = come to Africa.
 1	come	come	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	_
-2	to	to	ADP	IN	_	1	comp:obl	_	_
+2	to	to	ADP	IN	_	1	comp:pred	_	_
 3	Africa	Africa	PROPN	NNP	Number=Sing	2	comp:obj	_	SpaceAfter=No
 4	.	.	PUNCT	.	_	1	punct	_	_
 
@@ -180266,7 +180266,7 @@
 2	has	have	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	been	be	AUX	VBN	Tense=Past|VerbForm=Part	2	comp:aux	_	_
 4	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	3	comp:aux	_	_
-5	to	to	ADP	IN	_	4	comp:obl	_	_
+5	to	to	ADP	IN	_	4	comp:pred	_	_
 6	the	the	DET	DT	Definite=Def|PronType=Art	7	det	_	_
 7	bathroom	bathroom	NOUN	NN	Number=Sing	5	comp:obj	_	_
 8	like	like	SCONJ	IN	_	2	mod	_	_
@@ -180285,7 +180285,7 @@
 7	have	have	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	5	mod@relcl	_	Cxn=rc-that-nsubj
 8	problems	problem	NOUN	NNS	Number=Plur	7	comp:obj	_	_
 9	going	go	VERB	VBG	VerbForm=Ger	8	mod	_	_
-10	to	to	ADP	IN	_	9	comp:obl	_	_
+10	to	to	ADP	IN	_	9	comp:pred	_	_
 11	the	the	DET	DT	Definite=Def|PronType=Art	12	det	_	_
 12	bathroom	bathroom	NOUN	NN	Number=Sing	10	comp:obj	_	_
 13-14	won't	_	_	_	_	_	_	_	_
@@ -185421,7 +185421,7 @@
 6	like	like	VERB	VB	VerbForm=Inf	5	comp:aux	_	_
 7	to	to	PART	TO	_	6	comp:obl	_	_
 8	go	go	VERB	VB	VerbForm=Inf	7	comp:obj	_	Subject=SubjRaising
-9	to	to	ADP	IN	_	8	comp:obl	_	_
+9	to	to	ADP	IN	_	8	comp:pred	_	_
 10	Ireland	Ireland	PROPN	NNP	Number=Sing	9	comp:obj	_	SpaceAfter=No
 11	.	.	PUNCT	.	_	5	punct	_	_
 
@@ -185589,7 +185589,7 @@
 13	us	we	PRON	PRP	Case=Acc|Number=Plur|Person=1|PronType=Prs	14	subj	_	_
 14	to	to	PART	TO	_	12	comp:obj	_	_
 15	go	go	VERB	VB	VerbForm=Inf	14	comp:obj	_	_
-16	to	to	ADP	IN	_	15	comp:obl	_	_
+16	to	to	ADP	IN	_	15	comp:pred	_	_
 17	Ireland	Ireland	PROPN	NNP	Number=Sing	16	comp:obj	_	_
 18	would	would	AUX	MD	VerbForm=Fin	19	comp:pred	_	_
 19	be	be	AUX	VB	VerbForm=Inf	7	comp:obj	_	SpaceAfter=No
@@ -185602,7 +185602,7 @@
 2	do	do	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	not	not	PART	RB	Polarity=Neg	2	mod	_	_
 4	go	go	VERB	VB	VerbForm=Inf	2	comp:aux	_	_
-5	to	to	ADP	IN	_	4	comp:obl	_	_
+5	to	to	ADP	IN	_	4	comp:pred	_	_
 6	Ireland	Ireland	PROPN	NNP	Number=Sing	5	comp:obj	_	_
 7	on	on	ADP	IN	_	4	mod	_	_
 8	holiday	holiday	NOUN	NN	Number=Sing	7	comp:obj	_	_
@@ -186258,7 +186258,7 @@
 14	are	be	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	4	parataxis	_	_
 15	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	14	subj	_	_
 16	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	14	comp:aux	_	_
-17	from	from	ADP	IN	_	16	comp:obl	_	_
+17	from	from	ADP	IN	_	16	comp:pred	_	_
 18	the	the	DET	DT	Definite=Def|PronType=Art	19	det	_	_
 19	US	US	PROPN	NNP	Number=Sing	17	comp:obj	_	SpaceAfter=No
 20	?	?	PUNCT	.	_	14	punct	_	SpaceAfter=No
@@ -186431,7 +186431,7 @@
 4	tourists	tourist	NOUN	NNS	Number=Plur	5	subj	_	_
 5	will	will	AUX	MD	VerbForm=Fin	0	root	_	_
 6	go	go	VERB	VB	VerbForm=Inf	5	comp:aux	_	_
-7	to	to	ADP	IN	_	6	comp:obl	_	_
+7	to	to	ADP	IN	_	6	comp:pred	_	_
 8	the	the	DET	DT	Definite=Def|PronType=Art	10	det	_	_
 9	best	good	ADJ	JJS	Degree=Sup	10	mod	_	_
 10	places	place	NOUN	NNS	Number=Plur	7	comp:obj	_	_
@@ -193304,7 +193304,7 @@
 1	Do	do	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 2	not	not	PART	RB	Polarity=Neg	1	mod	_	_
 3	go	go	VERB	VB	Mood=Imp|VerbForm=Fin	1	comp:aux	_	Cxn=Conditional-UnspecifiedEpistemic-NoInversion|CxnElt=3:Conditional-UnspecifiedEpistemic-NoInversion.Apodosis|Supersense=v.motion
-4	to	to	ADP	IN	_	3	comp:obl	_	PRel[config]=default|PRel[gov]=3:go|PRel[obj]=6:salon|Supersense=p.Goal
+4	to	to	ADP	IN	_	3	comp:pred	_	PRel[config]=default|PRel[gov]=3:go|PRel[obj]=6:salon|Supersense=p.Goal
 5	this	this	DET	DT	Number=Sing|PronType=Dem	6	det	_	_
 6	salon	salon	NOUN	NN	Number=Sing	4	comp:obj	_	SpaceAfter=No|Supersense=n.GROUP
 7	,	,	PUNCT	,	_	9	punct	_	_
@@ -194447,7 +194447,7 @@
 # text = I came to La Crosse to go to college, and my mom would send me birthday flowers though here.
 1	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs|Shared=No	2	subj	_	_
 2	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.motion
-3	to	to	ADP	IN	_	2	comp:obl	_	PRel[config]=default|PRel[gov]=2:come|PRel[obj]=4:La|Supersense=p.Goal
+3	to	to	ADP	IN	_	2	comp:pred	_	PRel[config]=default|PRel[gov]=2:come|PRel[obj]=4:La|Supersense=p.Goal
 4	La	La	PROPN	NNP	Number=Sing	3	comp:obj	_	MWECat=N|MWELemma=La Crosse|MWELen=2|Supersense=n.GROUP
 5	Crosse	Crosse	PROPN	NNP	Number=Sing	4	flat	_	_
 6	to	to	PART	TO	_	2	mod	_	PRel[config]=subordinating|PRel[gov]=2:come|PRel[obj]=7:go|Supersense=p.Purpose
@@ -197205,7 +197205,7 @@
 7	have	have	VERB	VB	VerbForm=Inf	6	comp:aux	_	MWECat=AUX|MWELemma=have to|MWELen=2
 8	to	to	PART	TO	_	7	comp:obl	_	_
 9	go	go	VERB	VB	VerbForm=Inf	8	comp:obj	_	Subject=SubjRaising|Supersense=v.motion
-10	to	to	ADP	IN	_	9	comp:obl	_	PRel[config]=default|PRel[gov]=9:go|PRel[obj]=11:back|Supersense=p.Goal
+10	to	to	ADP	IN	_	9	comp:pred	_	PRel[config]=default|PRel[gov]=9:go|PRel[obj]=11:back|Supersense=p.Goal
 11	back	back	NOUN	NN	Number=Sing	10	comp:obj	_	Supersense=n.RELATION
 12	of	of	ADP	IN	_	11	udep	_	PRel[config]=default|PRel[gov]=11:back|PRel[obj]=13:line|Supersense=p.Whole
 13	line	line	NOUN	NN	Number=Sing	12	comp:obj	_	SpaceAfter=No|Supersense=n.GROUP
@@ -197364,7 +197364,7 @@
 12	when	when	ADV	WRB	PronType=Int	14	mod	_	_
 13	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	14	subj	_	_
 14	go	go	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	9	mod	_	MWELemma[weak]=go to the bathroom|MWELen[weak]=4|Supersense=v.motion
-15	to	to	ADP	IN	_	14	comp:obl	_	PRel[config]=default|PRel[gov]=14:go|PRel[obj]=17:bathroom|Supersense=p.Goal
+15	to	to	ADP	IN	_	14	comp:pred	_	PRel[config]=default|PRel[gov]=14:go|PRel[obj]=17:bathroom|Supersense=p.Goal
 16	the	the	DET	DT	Definite=Def|PronType=Art	17	det	_	_
 17	bathroom	bathroom	NOUN	NN	Number=Sing	15	comp:obj	_	SpaceAfter=No|Supersense=n.LOCATION
 18	)	)	PUNCT	-RRB-	_	9	punct	_	SpaceAfter=No
@@ -198079,7 +198079,7 @@
 2	got	get	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.possession
 3	a	a	DET	DT	Definite=Ind|PronType=Art	4	det	_	_
 4	coupon	coupon	NOUN	NN	Number=Sing	2	comp:obj	_	Supersense=n.POSSESSION
-5	from	from	ADP	IN	_	2	comp:obl	_	PRel[config]=default|PRel[gov]=2:get|PRel[obj]=6:Pennysaver|Supersense=p.Source
+5	from	from	ADP	IN	_	2	comp:pred	_	PRel[config]=default|PRel[gov]=2:get|PRel[obj]=6:Pennysaver|Supersense=p.Source
 6	Pennysaver	Pennysaver	PROPN	NNP	Number=Sing	5	comp:obj	_	Supersense=n.COMMUNICATION
 7	for	for	ADP	IN	_	2	mod	_	PRel[config]=default|PRel[gov]=2:get|PRel[obj]=9:station|Supersense=p.Purpose
 8	this	this	DET	DT	Number=Sing|PronType=Dem	9	det	_	_
@@ -199772,7 +199772,7 @@
 # text = After going to the hospital and paying ER prices ... there is no way I won't be back here!!
 1	After	after	SCONJ	IN	_	12	mod	_	PRel[config]=subordinating|PRel[gov]=12:be|PRel[obj]=2:go|Supersense[coding]=p.Time|Supersense[scene]=p.Explanation
 2	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	1	comp:obj	_	Supersense=v.motion
-3	to	to	ADP	IN	_	2	comp:obl	_	PRel[config]=default|PRel[gov]=2:go|PRel[obj]=5:hospital|Supersense=p.Goal
+3	to	to	ADP	IN	_	2	comp:pred	_	PRel[config]=default|PRel[gov]=2:go|PRel[obj]=5:hospital|Supersense=p.Goal
 4	the	the	DET	DT	Definite=Def|PronType=Art	5	det	_	_
 5	hospital	hospital	NOUN	NN	Number=Sing	3	comp:obj	_	Supersense=n.GROUP
 6	and	and	CCONJ	CC	_	7	cc	_	_
@@ -205043,7 +205043,7 @@
 1	Had	have	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	MWECat=AUX|MWELemma=have to|MWELen=2|MWEString=Had to
 2	to	to	PART	TO	_	1	comp:obl	_	_
 3	go	go	VERB	VB	VerbForm=Inf	2	comp:obj	_	Subject=SubjRaising|Supersense=v.motion
-4	the	to	ADP	IN	Typo=Yes	3	comp:obl	_	CorrectForm=to|PRel[config]=default|PRel[gov]=3:go|PRel[obj]=9:station|Supersense=p.Goal
+4	the	to	ADP	IN	Typo=Yes	3	comp:pred	_	CorrectForm=to|PRel[config]=default|PRel[gov]=3:go|PRel[obj]=9:station|Supersense=p.Goal
 5	the	the	DET	DT	Definite=Def|PronType=Art	7	det	_	_
 6	bus	bus	NOUN	NN	Number=Sing	7	compound	_	MWECat=N|MWELemma=bus boy|MWELen=2|Supersense=n.PERSON
 7-8	boys	_	_	_	_	_	_	_	_
@@ -207067,7 +207067,7 @@
 # text = They came to my house in no time and started working on the gate.
 1	They	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs|Shared=Yes	2	subj	_	_
 2	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.motion
-3	to	to	ADP	IN	_	2	comp:obl	_	PRel[config]=default|PRel[gov]=2:come|PRel[obj]=5:house|Supersense=p.Goal
+3	to	to	ADP	IN	_	2	comp:pred	_	PRel[config]=default|PRel[gov]=2:come|PRel[obj]=5:house|Supersense=p.Goal
 4	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	5	mod@poss	_	PRel[config]=possessive|PRel[gov]=5:house|Supersense=p.Possessor
 5	house	house	NOUN	NN	Number=Sing	3	comp:obj	_	Supersense=n.LOCATION
 6	in	in	ADP	IN	_	2	mod	_	MWECat=PP|MWELemma=in no time|MWELen=3|PRel[config]=default|PRel[gov]=2:come|PRel[obj]=8:time|Supersense=p.Duration
@@ -209311,7 +209311,7 @@
 12	that	that	PRON	WDT	PronType=Rel	13	subj	_	_
 13	comes	come	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	11	mod@relcl	_	Cxn=rc-that-nsubj|Supersense=v.stative
 14	straight	straight	ADV	RB	_	15	mod	_	_
-15	from	from	ADP	IN	_	13	comp:obl	_	PRel[config]=default|PRel[gov]=13:come|PRel[obj]=16:heaven|Supersense=p.Source
+15	from	from	ADP	IN	_	13	comp:pred	_	PRel[config]=default|PRel[gov]=13:come|PRel[obj]=16:heaven|Supersense=p.Source
 16	heaven	heaven	NOUN	NN	Number=Sing	15	comp:obj	_	SpaceAfter=No|Supersense=n.COGNITION
 17	.	.	PUNCT	.	_	3	punct	_	_
 
@@ -209864,7 +209864,7 @@
 # text = After going through 5 other places I finally found Janice at Alta Moda.
 1	After	after	SCONJ	IN	_	9	mod	_	PRel[config]=subordinating|PRel[gov]=9:find|PRel[obj]=2:go|Supersense=p.Time
 2	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	1	comp:obj	_	MWECat=V.IAV|MWELemma=go through|MWELen=2|MWEString=going through|Supersense=v.social
-3	through	through	ADP	IN	_	2	comp:obl	_	_
+3	through	through	ADP	IN	_	2	comp:pred	_	_
 4	5	5	NUM	CD	NumForm=Digit|NumType=Card	6	mod	_	_
 5	other	other	ADJ	JJ	Degree=Pos	6	mod	_	_
 6	places	place	NOUN	NNS	Number=Plur	3	comp:obj	_	Supersense=n.GROUP
@@ -209970,7 +209970,7 @@
 2	have	have	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	been	be	AUX	VBN	Tense=Past|VerbForm=Part	2	comp:aux	_	_
 4	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	3	comp:aux	_	Supersense=v.motion
-5	to	to	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:go|PRel[obj]=7:Wildwood|Supersense=p.Goal
+5	to	to	ADP	IN	_	4	comp:pred	_	PRel[config]=default|PRel[gov]=4:go|PRel[obj]=7:Wildwood|Supersense=p.Goal
 6	the	the	DET	DT	Definite=Def|PronType=Art	7	det	_	_
 7	Wildwood	Wildwood	PROPN	NNP	Number=Sing	5	comp:obj	_	MWECat=N|MWELemma=Wildwood , NJ|MWELen=3|SpaceAfter=No|Supersense=n.LOCATION
 8	,	,	PUNCT	,	_	9	punct	_	_
@@ -211425,7 +211425,7 @@
 2	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs|Shared=No	3	subj	_	_
 3	have	have	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	1	comp:obj	_	_
 4	gone	go	VERB	VBN	Tense=Past|VerbForm=Part	3	comp:aux	_	MWECat=V.IAV|MWELemma=go through|MWELen=2|MWEString=gone through|Supersense=v.social
-5	through	through	ADP	IN	_	4	comp:obl	_	_
+5	through	through	ADP	IN	_	4	comp:pred	_	_
 6	many	many	ADJ	JJ	Degree=Pos	8	mod	_	_
 7	reviews	review	NOUN	NNS	Number=Plur	8	compound	_	Supersense=n.COMMUNICATION
 8	sites	site	NOUN	NNS	Number=Plur	5	comp:obj	_	Supersense=n.COMMUNICATION
@@ -212359,7 +212359,7 @@
 5	have	have	VERB	VB	VerbForm=Inf	4	comp:obj	_	Supersense=v.stative
 6	them	they	PRON	PRP	Case=Acc|Number=Plur|Person=3|PronType=Prs	5	comp:obj	_	_
 7	come	come	VERB	VB	VerbForm=Inf	5	comp:obl	_	Subject=ObjRaising|Supersense=v.motion
-8	to	to	ADP	IN	_	7	comp:obl	_	PRel[config]=default|PRel[gov]=7:come|PRel[obj]=10:house|Supersense=p.Goal
+8	to	to	ADP	IN	_	7	comp:pred	_	PRel[config]=default|PRel[gov]=7:come|PRel[obj]=10:house|Supersense=p.Goal
 9	the	the	DET	DT	Definite=Def|PronType=Art	10	det	_	_
 10	house	house	NOUN	NN	Number=Sing	8	comp:obj	_	Supersense=n.LOCATION
 11	to	to	PART	TO	_	7	mod	_	PRel[config]=subordinating|PRel[gov]=7:come|PRel[obj]=12:discuss|Supersense=p.Purpose
@@ -214928,9 +214928,9 @@
 3	3	3	NUM	CD	NumForm=Digit|NumType=Card	4	mod	_	_
 4	months	month	NOUN	NNS	Number=Plur	2	comp:obj	_	Supersense=n.TIME
 5	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	2	mod	_	Supersense=v.motion
-6	from	from	ADP	IN	_	5	comp:obl	_	PRel[config]=default|PRel[gov]=5:go|PRel[obj]=7:shop|Supersense=p.Source
+6	from	from	ADP	IN	_	5	comp:pred	_	PRel[config]=default|PRel[gov]=5:go|PRel[obj]=7:shop|Supersense=p.Source
 7	shop	shop	NOUN	NN	Number=Sing	6	comp:obj	_	Supersense=n.GROUP
-8	to	to	ADP	IN	_	5	comp:obl	_	PRel[config]=default|PRel[gov]=5:go|PRel[obj]=9:shop|Supersense=p.Goal
+8	to	to	ADP	IN	_	5	comp:pred	_	PRel[config]=default|PRel[gov]=5:go|PRel[obj]=9:shop|Supersense=p.Goal
 9	shop	shop	NOUN	NN	Number=Sing	8	comp:obj	_	Supersense=n.GROUP
 10	trying	try	VERB	VBG	VerbForm=Ger	5	comp:obj	_	Subject=SubjRaising|Supersense=v.social
 11	to	to	PART	TO	_	10	comp:obl	_	_
@@ -215953,7 +215953,7 @@
 13	've	have	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	2	conj:coord	_	_
 14	always	always	ADV	RB	PronType=Tot	13	mod	_	_
 15	gone	go	VERB	VBN	Tense=Past|VerbForm=Part	13	comp:aux	_	Supersense=v.motion
-16	to	to	ADP	IN	_	15	comp:obl	_	PRel[config]=default|PRel[gov]=15:go|PRel[obj]=19:place|Supersense=p.Goal
+16	to	to	ADP	IN	_	15	comp:pred	_	PRel[config]=default|PRel[gov]=15:go|PRel[obj]=19:place|Supersense=p.Goal
 17	the	the	DET	DT	Definite=Def|PronType=Art|Shared=No	19	det	_	_
 18	Pho	pho	NOUN	NN	Number=Sing|Shared=No	19	compound	_	Supersense=n.FOOD
 19	places	place	NOUN	NNS	Number=Plur	16	comp:obj	_	Supersense=n.GROUP
@@ -217751,7 +217751,7 @@
 2	will	will	AUX	MD	VerbForm=Fin	0	root	_	_
 3	NEEEEEEEEEVERRRR	never	ADV	RB	PronType=Neg|Style=Expr	2	mod	_	CorrectForm=never
 4	go	go	VERB	VB	VerbForm=Inf	2	comp:aux	_	Supersense=v.motion
-5	to	to	ADP	IN	_	4	comp:obl	_	PRel[config]=default|PRel[gov]=4:go|PRel[obj]=7:place|Supersense=p.Goal
+5	to	to	ADP	IN	_	4	comp:pred	_	PRel[config]=default|PRel[gov]=4:go|PRel[obj]=7:place|Supersense=p.Goal
 6	this	this	DET	DT	Number=Sing|PronType=Dem	7	det	_	_
 7	place	place	NOUN	NN	Number=Sing	5	comp:obj	_	Supersense=n.GROUP
 8	again	again	ADV	RB	_	2	mod	_	SpaceAfter=No
@@ -218925,7 +218925,7 @@
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	_
 6	children	child	NOUN	NNS	Number=Plur	11	subj	_	Supersense=n.PERSON
 7	getting	get	VERB	VBG	VerbForm=Ger	6	mod	_	Supersense=v.stative
-8	off	off	ADP	IN	_	7	comp:obl	_	PRel[config]=default|PRel[gov]=7:get|PRel[obj]=10:bus|Supersense=p.Source
+8	off	off	ADP	IN	_	7	comp:pred	_	PRel[config]=default|PRel[gov]=7:get|PRel[obj]=10:bus|Supersense=p.Source
 9	the	the	DET	DT	Definite=Def|PronType=Art	10	det	_	_
 10	bus	bus	NOUN	NN	Number=Sing	8	comp:obj	_	Supersense=n.ARTIFACT
 11-12	aren't	_	_	_	_	_	_	_	_
@@ -219074,7 +219074,7 @@
 17	but	but	CCONJ	CC	_	19	cc	_	_
 18	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	19	subj	_	_
 19	go	go	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	2	conj:coord	_	Supersense=v.motion
-20	to	to	ADP	IN	Shared=No	19	comp:obl	_	PRel[config]=default|PRel[gov]=19:go|PRel[obj]=23:District|Supersense=p.Goal
+20	to	to	ADP	IN	Shared=No	19	comp:pred	_	PRel[config]=default|PRel[gov]=19:go|PRel[obj]=23:District|Supersense=p.Goal
 21	the	the	DET	DT	Definite=Def|PronType=Art	23	det	_	_
 22	Garment	Garment	PROPN	NNP	Number=Sing	23	compound	_	MWECat=N|MWELemma=Garment District|MWELen=2|Supersense=n.GROUP
 23	District	District	PROPN	NNP	Number=Sing	20	comp:obj	_	_
@@ -219150,7 +219150,7 @@
 1	She	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs|Shared=Yes	3	subj	_	_
 2	immediately	immediately	ADV	RB	_	3	mod	_	_
 3	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.motion
-4	to	to	ADP	IN	_	3	comp:obl	_	PRel[config]=default|PRel[gov]=3:go|PRel[obj]=6:back|Supersense=p.Goal
+4	to	to	ADP	IN	_	3	comp:pred	_	PRel[config]=default|PRel[gov]=3:go|PRel[obj]=6:back|Supersense=p.Goal
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	_
 6	back	back	NOUN	NN	Number=Sing	4	comp:obj	_	SpaceAfter=No|Supersense=n.LOCATION
 7	,	,	PUNCT	,	_	8	punct	_	_
@@ -222043,7 +222043,7 @@
 1	Go	go	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	Supersense=v.motion
 2	next	next	ADJ	JJ	Degree=Pos	3	mod	_	MWECat=N|MWELemma=next door|MWELen=2|Supersense=n.LOCATION
 3	door	door	NOUN	NN	Number=Sing	1	comp:obj	_	_
-4	to	to	ADP	IN	_	1	comp:obl	_	PRel[config]=default|PRel[gov]=1:go|PRel[obj]=8:Cafe|Supersense=p.Goal
+4	to	to	ADP	IN	_	1	comp:pred	_	PRel[config]=default|PRel[gov]=1:go|PRel[obj]=8:Cafe|Supersense=p.Goal
 5	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	_
 6	Ball	Ball	PROPN	NNP	Number=Sing	8	compound	_	MWECat=N|MWELemma=Ball Square Cafe|MWELen=3|Supersense=n.GROUP
 7	Square	Square	PROPN	NNP	Number=Sing	8	compound	_	_
@@ -224796,7 +224796,7 @@
 1	The	the	DET	DT	Definite=Def|PronType=Art	2	det	_	_
 2	mechanic	mechanic	NOUN	NN	Number=Sing|Shared=Yes	3	subj	_	Supersense=n.PERSON
 3	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.motion
-4	to	to	ADP	IN	_	3	comp:obl	_	PRel[config]=default|PRel[gov]=3:come|PRel[obj]=6:place|Supersense=p.Goal
+4	to	to	ADP	IN	_	3	comp:pred	_	PRel[config]=default|PRel[gov]=3:come|PRel[obj]=6:place|Supersense=p.Goal
 5	our	our	PRON	PRP$	Case=Gen|Number=Plur|Person=1|Poss=Yes|PronType=Prs	6	mod@poss	_	PRel[config]=possessive|PRel[gov]=6:place|Supersense=p.Possessor
 6	place	place	NOUN	NN	Number=Sing	4	comp:obj	_	Supersense=n.LOCATION
 7	and	and	CCONJ	CC	_	8	cc	_	_
@@ -225362,7 +225362,7 @@
 4	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	5	subj	_	_
 5	were	be	AUX	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	3	comp:obj	_	_
 6	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	5	comp:aux	_	Cxn=Interrogative-Polar-Indirect|CxnElt=6:Interrogative-Polar-Indirect.Clause|Supersense=v.communication
-7	down	down	ADP	IN	_	6	comp:obl	_	PRel[config]=default|PRel[gov]=6:go|PRel[obj]=9:hill|Supersense=p.Path
+7	down	down	ADP	IN	_	6	comp:pred	_	PRel[config]=default|PRel[gov]=6:go|PRel[obj]=9:hill|Supersense=p.Path
 8	a	a	DET	DT	Definite=Ind|PronType=Art	9	det	_	_
 9	hill	hill	NOUN	NN	Number=Sing	7	comp:obj	_	SpaceAfter=No|Supersense=n.NATURALOBJECT
 10	!	!	PUNCT	.	_	2	punct	_	_
@@ -230729,7 +230729,7 @@
 9	learn	learn	VERB	VB	VerbForm=Inf	8	comp:obj	_	Supersense=v.cognition
 10	she	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs|Shared=Yes	11	subj	_	_
 11	comes	come	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	9	comp:obj	_	Supersense=v.stative
-12	from	from	ADP	IN	_	11	comp:obl	_	PRel[config]=default|PRel[gov]=11:come|PRel[obj]=13:Oklahoma|Supersense=p.Source
+12	from	from	ADP	IN	_	11	comp:pred	_	PRel[config]=default|PRel[gov]=11:come|PRel[obj]=13:Oklahoma|Supersense=p.Source
 13	Oklahoma	Oklahoma	PROPN	NNP	Number=Sing	12	comp:obj	_	Supersense=n.LOCATION
 14	and	and	CCONJ	CC	_	15	cc	_	_
 15	has	have	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	11	conj:coord	_	Supersense=v.stative
@@ -232981,7 +232981,7 @@
 22	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	23	subj	_	_
 23	payed	pay	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|Typo=Yes|VerbForm=Fin	21	mod@relcl	_	CorrectForm=paid|Cxn=rc-red-obj|Supersense=v.possession
 24	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	23	mod	_	Supersense=v.stative
-25	from	from	ADP	IN	_	24	comp:obl	_	PRel[config]=default|PRel[gov]=24:come|PRel[obj]=26:Brooklyn|Supersense=p.Source
+25	from	from	ADP	IN	_	24	comp:pred	_	PRel[config]=default|PRel[gov]=24:come|PRel[obj]=26:Brooklyn|Supersense=p.Source
 26	Brooklyn	Brooklyn	PROPN	NNP	Number=Sing	25	comp:obj	_	Supersense=n.LOCATION
 27	and	and	CCONJ	CC	_	29	cc	_	_
 28	extra	extra	ADJ	JJ	Degree=Pos	29	mod	_	_
@@ -234753,7 +234753,7 @@
 10	MEAT	meat	NOUN	NN	Number=Sing	11	subj	_	Supersense=n.FOOD
 11	COMES	come	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	8	comp:obj	_	MWELemma[weak]=come <1> off the bone|MWELen[weak]=5|MWEString[weak]=COMES <1> OFF THE BONES|Supersense=v.stative
 12	RIGHT	right	ADV	RB	_	13	mod	_	_
-13	OFF	off	ADP	IN	_	11	comp:obl	_	PRel[config]=default|PRel[gov]=11:come|PRel[obj]=15:bone|Supersense=p.Source
+13	OFF	off	ADP	IN	_	11	comp:pred	_	PRel[config]=default|PRel[gov]=11:come|PRel[obj]=15:bone|Supersense=p.Source
 14	THE	the	DET	DT	Definite=Def|PronType=Art	15	det	_	_
 15	BONES	bone	NOUN	NNS	Number=Plur	13	comp:obj	_	SpaceAfter=No|Supersense=n.NATURALOBJECT
 16	.	.	PUNCT	.	_	3	punct	_	_
@@ -235690,7 +235690,7 @@
 1	They	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs|Shared=No	3	subj	_	_
 2	both	both	DET	DT	PronType=Tot|Shared=No	3	mod	_	_
 3	went	go	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	Supersense=v.social
-4	to	to	ADP	IN	_	3	comp:obl	_	PRel[config]=default|PRel[gov]=3:go|PRel[obj]=5:jail|Supersense=p.Goal
+4	to	to	ADP	IN	_	3	comp:pred	_	PRel[config]=default|PRel[gov]=3:go|PRel[obj]=5:jail|Supersense=p.Goal
 5	jail	jail	NOUN	NN	Number=Sing	4	comp:obj	_	Supersense=n.GROUP
 6	and	and	CCONJ	CC	_	10	cc	_	_
 7	a	a	DET	DT	Definite=Ind|PronType=Art	9	det	_	_
@@ -236672,7 +236672,7 @@
 15	line	line	NOUN	NN	Number=Sing|Shared=Yes	17	subj	_	Supersense=n.COGNITION
 16	literally	literally	ADV	RB	_	17	mod	_	_
 17	goes	go	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	12	comp:obj	_	MWECat=V.VID|MWELemma=go out the door|MWELen=4|MWEString=goes out the door|Supersense=v.stative
-18	out	out	ADP	IN	_	17	comp:obl	_	_
+18	out	out	ADP	IN	_	17	comp:pred	_	_
 19	the	the	DET	DT	Definite=Def|PronType=Art	20	det	_	_
 20	door	door	NOUN	NN	Number=Sing	18	comp:obj	_	_
 21	and	and	CCONJ	CC	_	22	cc	_	_
@@ -240951,7 +240951,7 @@
 4	a	a	DET	DT	Definite=Ind|PronType=Art	6	det	_	_
 5	price	price	NOUN	NN	Number=Sing	6	compound	_	MWECat=N|MWELemma=price quote|MWELen=2|Supersense=n.POSSESSION
 6	quote	quote	NOUN	NN	Number=Sing	3	comp:obj	_	_
-7	over	over	ADP	IN	_	3	comp:obl	_	MWECat=PP|MWELemma=over the phone|MWELen=3|PRel[config]=default|PRel[gov]=3:get|PRel[obj]=9:phone|Supersense[coding]=p.Path|Supersense[scene]=p.Instrument
+7	over	over	ADP	IN	_	3	comp:pred	_	MWECat=PP|MWELemma=over the phone|MWELen=3|PRel[config]=default|PRel[gov]=3:get|PRel[obj]=9:phone|Supersense[coding]=p.Path|Supersense[scene]=p.Instrument
 8	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	_
 9	phone	phone	NOUN	NN	Number=Sing	7	comp:obj	_	_
 10	and	and	CCONJ	CC	_	12	cc	_	_
@@ -244032,7 +244032,7 @@
 24	come	come	VERB	VB	VerbForm=Inf	23	comp:obj	_	Supersense=v.motion
 25	and	and	CCONJ	CC	_	26	cc	_	_
 26	go	go	VERB	VB	VerbForm=Inf	24	conj:coord	_	Supersense=v.motion
-27	from	from	ADP	IN	Shared=Yes	26	comp:obl	_	PRel[config]=default|PRel[gov]=24:come|PRel[obj]=29:Home|Supersense=p.Source
+27	from	from	ADP	IN	Shared=Yes	26	comp:pred	_	PRel[config]=default|PRel[gov]=24:come|PRel[obj]=29:Home|Supersense=p.Source
 28	Second	Second	ADJ	NNP	Degree=Pos|NumForm=Word|NumType=Ord	29	mod	_	MWECat=N|MWELemma=Second Home|MWELen=2|Supersense=n.GROUP
 29	Home	Home	PROPN	NNP	Number=Sing	27	comp:obj	_	_
 30	a	a	DET	DT	Definite=Ind|PronType=Art	31	det	_	MWECat=DET|MWELemma=a couple|MWELen=2
@@ -264970,7 +264970,7 @@
 3	family	family	NOUN	NN	Number=Sing|Shared=Yes	4	subj	_	Entity=10)
 4	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
 5	originally	originally	ADV	RB	Degree=Pos	4	mod	_	MSeg=origin-al-ly
-6	from	from	ADP	IN	_	4	comp:obl	_	_
+6	from	from	ADP	IN	_	4	comp:pred	_	_
 7	Antwerp	Antwerp	PROPN	NNP	Number=Sing	6	comp:obj	_	Entity=(36-place-new-nnnnn-cf6-1,8,9-sgl-Margraviate_of_Antwerp|SpaceAfter=No
 8	,	,	PUNCT	,	_	12	punct	_	_
 9	at	at	ADP	IN	_	12	udep	_	_
@@ -265387,7 +265387,7 @@
 # text = He went to St. Petersburg in 1724 as professor of mathematics, but was very unhappy there, and a temporary illness in 1733 gave him an excuse for leaving St. Petersburg.
 1	He	he	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs|Shared=Yes	2	subj	_	Discourse=context-background:52->54:1:ref-prs-460,485-_+sem-rpt-463-464,490-491-_;adversative-concession:52->53:0:0:orp-but-472-_|Entity=(1-person-giv:act-sssss-cf1*-1-ana-Daniel_Bernoulli)
 2	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-3	to	to	ADP	IN	_	2	comp:obl	_	_
+3	to	to	ADP	IN	_	2	comp:pred	_	_
 4	St.	St.	PROPN	NNP	Abbr=Yes|Number=Sing	5	mod@desc	_	Entity=(83-place-new-snnnn-cf2-2-coref-Saint_Petersburg|XML=<ref target:::"https://en.wikipedia.org/wiki/Saint_Petersburg">
 5	Petersburg	Petersburg	PROPN	NNP	Number=Sing	3	comp:obj	_	Entity=83)|MSeg=Peters-burg|XML=</ref>
 6	in	in	ADP	IN	_	2	mod	_	_
@@ -265794,7 +265794,7 @@
 27	the	the	DET	DT	Definite=Def|PronType=Art	28	det	_	Bridge=137<143:other|Entity=(143-substance-acc:inf-nnnnn-cf4-2-coref
 28	fluid	fluid	NOUN	NN	Number=Sing	29	subj	_	Entity=143)
 29	rose	rise	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	24	mod@relcl	_	_
-30	up	up	ADP	IN	_	29	comp:obl	_	_
+30	up	up	ADP	IN	_	29	comp:pred	_	_
 31	the	the	DET	DT	Definite=Def|PronType=Art	32	det	_	Entity=(141-object-giv:act-nnnnn-cf2-2-coref
 32	straw	straw	NOUN	NN	Number=Sing	30	comp:obj	_	Entity=141)142)
 33	was	be	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	22	comp:obj	_	Discourse=same-unit_m:86->84:1:_
@@ -266160,7 +266160,7 @@
 11	,	,	PUNCT	,	_	1	punct	_	_
 12	Chao	Chao	PROPN	NNP	Number=Sing	13	subj	_	Discourse=ROOT:3:0|Entity=(6-person-new-sssss-cf1-1-coref-Yuen_Ren_Chao)
 13	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-14	to	to	ADP	IN	_	13	comp:obl	_	_
+14	to	to	ADP	IN	_	13	comp:pred	_	_
 15	the	the	DET	DT	Definite=Def|PronType=Art	17	det	_	Entity=(7-place-new-nssss-cf4-2,3-coref-United_States
 16	United	Unite	VERB	NNP	Tense=Past|VerbForm=Part	17	mod	_	MSeg=Unit-ed
 17	States	State	PROPN	NNPS	Number=Plur	14	comp:obj	_	Entity=7)|MSeg=State-s
@@ -273686,7 +273686,7 @@
 1	when	when	ADV	WRB	PronType=Int	3	mod	_	Discourse=context-circumstance:48->50:1:dm-when-519-_|PDTB=Explicit:Temporal.Synchronous:when:519:525-532:520-524
 2	it	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	subj	_	_
 3	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	8	mod	_	_
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	Bridge=103<106:entity-associative|Entity=(106-abstract-acc:inf-nnnnn-cf2-2-coref
 6	joinery	joinery	NOUN	NN	Number=Sing	4	comp:obj	_	Entity=106)|MSeg=joine-ry
 7	she	she	PRON	PRP	Case=Nom|Gender=Fem|Number=Sing|Person=3|PronType=Prs	8	subj	_	Discourse=attribution-positive:49->50:0:sem-atsrc-525-_+lex-indwd-526-_|Entity=(1-person-giv:act-sssss-cf1*-1-ana-Zaha_Hadid)
@@ -276974,7 +276974,7 @@
 12	he	he	PRON	PRP	Case=Nom|Gender=Masc|Number=Sing|Person=3|PronType=Prs	13	subj	_	Entity=(1-person-giv:act-sssss-cf1*-1-ana-Jerome)
 13	had	have	AUX	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	7	mod@relcl	_	_
 14	gone	go	VERB	VBN	Tense=Past|VerbForm=Part	13	comp:aux	_	_
-15	to	to	ADP	IN	_	14	comp:obl	_	_
+15	to	to	ADP	IN	_	14	comp:pred	_	_
 16	Rome	Rome	PROPN	NNP	Number=Sing	15	comp:obj	_	Entity=(30-place-giv:inact-nnsnn-cf4-1-coref-Rome)|XML=<ref></ref>
 17	with	with	ADP	IN	_	14	mod	_	_
 18	his	his	PRON	PRP$	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	19	mod@poss	_	Entity=(60-person-new-nnnnn-cf2-2,5-coref-Bonosus_of_Sardica(1-person-giv:act-sssss-cf1*-1-ana-Jerome)
@@ -277771,7 +277771,7 @@
 14	for	for	ADP	IN	_	13	mod	_	_
 15	a	a	DET	DT	Definite=Ind|PronType=Art	16	det	_	Entity=(174-time-new-nnnnn-cf11-2-coref
 16	time	time	NOUN	NN	Number=Sing	14	comp:obj	_	Entity=174)
-17	to	to	ADP	IN	_	13	comp:obl	_	_
+17	to	to	ADP	IN	_	13	comp:pred	_	_
 18	the	the	DET	DT	Definite=Def|PronType=Art	19	det	_	Entity=(175-place-new-nnnnn-cf1-2,17-coref-Thebaid
 19	desert	desert	NOUN	NN	Number=Sing	17	comp:obj	_	_
 20	of	of	ADP	IN	_	19	udep	_	_
@@ -286975,7 +286975,7 @@
 16	and	and	CCONJ	CC	_	17	cc	_	Discourse=joint-list_m:10->8:0:sem-lxchn-58,70-_+sem-mrnym-60-63,66-70-_
 17	steam	steam	NOUN	NN	Number=Sing	11	conj:coord	_	Entity=(10-substance-auto-snsss-cf4-1-coref
 18	rising	rise	VERB	VBG	Shared=No|VerbForm=Ger	17	mod	_	MSeg=ris-ing
-19	from	from	ADP	IN	_	18	comp:obl	_	_
+19	from	from	ADP	IN	_	18	comp:pred	_	_
 20	this	this	DET	DT	Number=Sing|PronType=Dem	21	det	_	Bridge=3<11:set-member|Entity=(11-object-acc:inf-nnnnn-cf6-2-coref
 21	pot	pot	NOUN	NN	Number=Sing	19	comp:obj	_	Entity=11)10)|SpaceAfter=No
 22	.	.	PUNCT	.	_	2	punct	_	_
@@ -287072,7 +287072,7 @@
 8	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	Entity=(10-substance-giv:inact-snsss-cf3-2-coref
 9	steam	steam	NOUN	NN	Number=Sing	2	conj:coord	_	_
 10	rising	rise	VERB	VBG	Shared=No|VerbForm=Ger	9	mod	_	Discourse=elaboration-attribute:17->16:0:syn-mdf-115-_+syn-nmn-116-_|MSeg=ris-ing
-11	from	from	ADP	IN	_	10	comp:obl	_	_
+11	from	from	ADP	IN	_	10	comp:pred	_	_
 12	this	this	DET	DT	Number=Sing|PronType=Dem	13	det	_	Entity=(11-object-giv:inact-nnnnn-cf4-2-coref
 13	pot	pot	NOUN	NN	Number=Sing	11	comp:obj	_	Entity=11)10)|SpaceAfter=No
 14	,	,	PUNCT	,	_	16	punct	_	_
@@ -288464,7 +288464,7 @@
 1	Three	three	NUM	CD	NumForm=Word|NumType=Card	2	mod	_	Discourse=elaboration-additional:129->126:2:sem-synym-799,806-807-_|Entity=(63-object-giv:inact-nnnnn-cf1-2-coref
 2	balloons	balloon	NOUN	NNS	Number=Plur	3	subj	_	Entity=63)|MSeg=balloon-s
 3	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	MSeg=go-ing
-4	onto	onto	ADP	IN	_	3	comp:obl	_	MSeg=on-to
+4	onto	onto	ADP	IN	_	3	comp:pred	_	MSeg=on-to
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	conj:dicto	_	Entity=(53-object-giv:inact-sssss-cf2-4-coref
 6	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	_
 7	little	little	ADJ	JJ	Degree=Pos	8	mod	_	_
@@ -289874,7 +289874,7 @@
 5	,	,	PUNCT	,	_	6	punct	_	_
 6	people	person	NOUN	NNS	Number=Plur	4	comp:obj	_	Entity=(28-person-new-nnnnn-cf4-1-sgl)
 7	come	come	VERB	VB	VerbForm=Inf	4	comp:obl	_	Subject=ObjRaising
-8	to	to	ADP	IN	_	7	comp:obl	_	_
+8	to	to	ADP	IN	_	7	comp:pred	_	_
 9	our	our	PRON	PRP$	Case=Gen|Number=Plur|Person=1|Poss=Yes|PronType=Prs	10	mod@poss	_	Entity=(29-place-new-nnnnn-cf5-2-sgl(7-person-giv:inact-nnnnn-cf3-1-ana)
 10	place	place	NOUN	NN	Number=Sing	8	comp:obj	_	Entity=29)|SpaceAfter=No
 11	,	,	PUNCT	,	_	13	punct	_	_
@@ -301813,7 +301813,7 @@
 1	It	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	3	subj	_	Discourse=causal-result:129->128:0:_|Entity=(60-substance-giv:inact-nnnnn-cf1-1-ana)|PDTB=Implicit:Contingency.Cause.Result:so:_:732-738:739-746
 2	just	just	ADV	RB	_	3	mod	_	_
 3	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-4	down	down	ADP	IN	_	3	comp:obl	_	_
+4	down	down	ADP	IN	_	3	comp:pred	_	_
 5	the	the	DET	DT	Definite=Def|PronType=Art	7	det	_	Bridge=1<61:entity-meronomy|Entity=(61-object-acc:inf-nnnnn-cf2-3-sgl
 6	wrong	wrong	ADJ	JJ	Degree=Pos	7	mod	_	_
 7	pipe	pipe	NOUN	NN	Number=Sing	4	comp:obj	_	Entity=61)|SpaceAfter=No
@@ -304455,7 +304455,7 @@
 11	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	6	comp:obj	_	MSeg=com-ing
 12	at	at	ADP	IN	_	11	comp:obl	_	_
 13	it	it	PRON	PRP	Case=Acc|Gender=Neut|Number=Sing|Person=3|PronType=Prs	12	comp:obj	_	Entity=(94-abstract-giv:inact-nnnnn-cf1-1-ana)
-14	from	from	ADP	IN	_	11	comp:obl	_	_
+14	from	from	ADP	IN	_	11	comp:pred	_	_
 15	another	another	DET	DT	PronType=Ind	16	det	_	Bridge=38<95:comparison-relative|Entity=(95-abstract-acc:inf-nnnnn-cf2-2-sgl|MSeg=an-other
 16	direction	direction	NOUN	NN	Number=Sing	14	comp:obj	_	Entity=95)|MSeg=direct-ion|SpaceAfter=No
 17	.	.	PUNCT	.	_	6	punct	_	_
@@ -317877,7 +317877,7 @@
 16	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	18	subj	_	Bridge=97<99:entity-associative|Discourse=context-background:99->97:1:sem-rpt-802-803,810-811-_+ref-prs-802,810-_;elaboration-additional:99->97:1:1:orp-and-805-_|Entity=(99-person-acc:inf-nnnnn-cf3-1-sgl)
 17	also	also	ADV	RB	_	18	mod	_	_
 18	come	come	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	8	parataxis	_	_
-19	from	from	ADP	IN	_	18	comp:obl	_	_
+19	from	from	ADP	IN	_	18	comp:pred	_	_
 20	the	the	DET	DT	Definite=Def|PronType=Art	24	det	_	Bridge=98<100:comparison-relative;entity-associative|Entity=(100-place-acc:inf-nnnnn-cf4-5-sgl
 21	smaller	small	ADJ	JJR	Degree=Cmp	23	conj:dicto	_	MSeg=small-er|SpaceAfter=No
 22	,	,	PUNCT	,	_	21	punct	_	_
@@ -321130,7 +321130,7 @@
 5	W.	W.	PROPN	NNP	Abbr=Yes|Number=Sing	4	flat	_	Entity=9)
 6	to	to	PART	TO	_	3	comp:obl	_	_
 7	go	go	VERB	VB	VerbForm=Inf	6	comp:obj	_	Subject=SubjRaising
-8	to	to	ADP	IN	_	7	comp:obl	_	_
+8	to	to	ADP	IN	_	7	comp:pred	_	_
 9	a	a	DET	DT	Definite=Ind|PronType=Art	11	det	_	Entity=(85-place-giv:inact-nnnnn-cf8-3-coref
 10	separate	separate	ADJ	JJ	Degree=Pos	11	mod	_	_
 11	room	room	NOUN	NN	Number=Sing	8	comp:obj	_	Entity=85)
@@ -333967,7 +333967,7 @@
 1	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs|Shared=Yes	2	subj	_	Discourse=joint-sequence_m:52->51:1:_|Entity=(84-event-new-snsnn-cf19-3,13,19,20,24,30,36,46,54-disc(2-person-giv:act-sssss-cf1*-1-ana)
 2	am	be	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:aux	_	MSeg=go-ing
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	Las	Las	PROPN	NNP	Number=Sing	4	comp:obj	_	Entity=(72-place-giv:act-nnnnn-cf2-1,2-coref-Las_Vegas
 6	Vegas	Vegas	PROPN	NNP	Number=Sing	5	flat	_	Entity=72)
 7	and	and	CCONJ	CC	_	8	cc	_	_
@@ -337142,7 +337142,7 @@
 6	after	after	SCONJ	IN	_	3	mod	_	Discourse=context-circumstance:6->5:0:dm-after-35-_|PDTB=Explicit:Temporal.Asynchronous.Succession:after:35:30-34:36-52
 7	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	8	subj	_	Bridge=9<10:set-member|Entity=(10-person-acc:inf-nnnnn-cf3-1-coref)
 8	returned	return	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	6	comp:obj	_	MSeg=return-ed
-9	from	from	ADP	IN	_	8	comp:obl	_	_
+9	from	from	ADP	IN	_	8	comp:pred	_	_
 10	Antarctica	Antarctica	PROPN	NNP	Number=Sing	9	comp:obj	_	Entity=(11-place-new-snnsn-cf5-1-coref-Antarctica)|MSeg=Ant-arct-ic-a
 11	in	in	ADP	IN	_	8	mod	_	_
 12	hopes	hope	NOUN	NNS	Number=Plur	11	comp:obj	_	MSeg=hope-s
@@ -345630,7 +345630,7 @@
 # text = What goes through your head when that happens?
 1	What	what	PRON	WP	PronType=Int	2	subj	_	CxnElt=2:Interrogative-WHInfo-Direct.WHWord|Discourse=topic-question:14->16:2:lex-indwd-82-_+grf-qst-90-_
 2	goes	go	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	Cxn=Interrogative-WHInfo-Direct|CxnElt=2:Interrogative-WHInfo-Direct.Clause|MSeg=goe-s
-3	through	through	ADP	IN	_	2	comp:obl	_	_
+3	through	through	ADP	IN	_	2	comp:pred	_	_
 4	your	your	PRON	PRP$	Case=Gen|Number=Sing|Person=2|Poss=Yes|PronType=Prs	5	mod@poss	_	Entity=(1-person-giv:inact-sssss-cf2-1-ana-Frank_Messina)
 5	head	head	NOUN	NN	Number=Sing	3	comp:obj	_	_
 6	when	when	ADV	WRB	PronType=Int	8	mod	_	Discourse=context-circumstance:15->14:0:dm-when-87-_|PDTB=Explicit:Temporal.Synchronous:when:87:82-86:88-90
@@ -348613,7 +348613,7 @@
 21	than	than	ADP	IN	_	20	unk	_	InIdiom=Yes
 22	people	person	NOUN	NNS	Number=Plur	23	subj	_	Entity=(148-person-new-nnnnn-cf3-1-coref)
 23	falling	fall	VERB	VBG	Tense=Pres|VerbForm=Part	12	conj:coord	_	MSeg=fall-ing
-24	off	off	ADP	IN	Shared=No	23	comp:obl	_	_
+24	off	off	ADP	IN	Shared=No	23	comp:pred	_	_
 25	their	their	PRON	PRP$	Case=Gen|Number=Plur|Person=3|Poss=Yes|PronType=Prs	26	mod@poss	_	Entity=(149-object-new-nnnnn-cf4-2-sgl(148-person-giv:act-nnnnn-cf3-1-ana)
 26	chairs	chair	NOUN	NNS	Number=Plur	24	comp:obj	_	Entity=149)|MSeg=chair-s|SpaceAfter=No
 27	.	.	PUNCT	.	_	2	punct	_	_
@@ -354302,7 +354302,7 @@
 14	silver	silver	ADJ	JJ	Degree=Pos	15	mod	_	_
 15	medal	medal	NOUN	NN	Number=Sing	16	subj	_	Entity=66)
 16	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	12	comp:obj	_	MSeg=go-ing
-17	to	to	ADP	IN	_	16	comp:obl	_	_
+17	to	to	ADP	IN	_	16	comp:pred	_	_
 18	Poland	Poland	PROPN	NNP	Number=Sing	17	comp:obj	_	Entity=(67-place-new-nnnnn-cf6-1-sgl-Poland)|XML=<ref target:::"https://en.wikinews.org/wiki/Poland"></ref>
 19	and	and	CCONJ	CC	_	21	cc	_	Discourse=joint-list_m:37->36:0:sem-mrnym-340-342,347-348-_+sem-lxchn-341-342,348-_+dm-and-346-_|PDTB=Explicit:Expansion.Conjunction:and:346:339-345:347-351
 20	the	the	DET	DT	Definite=Def|PronType=Art	21	det	_	Bridge=5<68:entity-associative|Entity=(68-object-acc:inf-nnnnn-cf4-2-sgl
@@ -354398,7 +354398,7 @@
 18	but	but	CCONJ	CC	Shared=Yes	20	cc	_	Discourse=adversative-contrast_m:49->47:1:dm-but-422-_|PDTB=Explicit:Comparison.Contrast:but:422:409-421:423-438
 19	we	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs|Shared=No	20	subj	_	Entity=(3-organization-giv:act-sssss-cf1*-1-ana-Afghan_Girls_Robotics_Team)
 20	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	7	conj:coord	_	_
-21	to	to	ADP	IN	_	20	comp:obl	_	_
+21	to	to	ADP	IN	_	20	comp:pred	_	_
 22	United	Unite	VERB	NNP	Tense=Past|Typo=Yes|VerbForm=Part	23	mod	_	CorrectForm=the United|Entity=(18-place-giv:inact-sssss-cf2-1,2-coref-United_States|MSeg=Unit-ed|XML=<sic ana:::"the United"></sic>
 23	States	State	PROPN	NNPS	Number=Plur	21	comp:obj	_	Entity=18)|MSeg=State-s
 24	and	and	CCONJ	CC	_	27	cc	_	Discourse=joint-sequence_m:50->49:0:mrf-tns-424,431-_+dm-and-428-_+lex-indwd-429-_|PDTB=Explicit:Expansion.Conjunction:and:428:422-427:429-438;Implicit:Temporal.Asynchronous.Precedence:then:_:422-427:428-438
@@ -354813,7 +354813,7 @@
 11	or	or	CCONJ	CC	_	13	cc	_	_
 12	their	their	PRON	PRP$	Case=Gen|Number=Plur|Person=3|Poss=Yes|PronType=Prs	13	mod@poss	_	Entity=(129-object-new-nnnnn-cf7-2-sgl(126-organization-giv:act-nnnnn-cf1-1-ana)
 13	robots	robot	NOUN	NNS	Number=Plur	10	conj:coord	_	Entity=129)|MSeg=robot-s
-14	across	across	ADP	IN	_	9	comp:obl	_	MSeg=a-cross
+14	across	across	ADP	IN	_	9	comp:pred	_	MSeg=a-cross
 15	the	the	DET	DT	Definite=Def|PronType=Art	17	det	_	Entity=(130-place-new-nnnnn-cf5-3-sgl
 16	U.S.	U.S.	PROPN	NNP	Abbr=Yes|Number=Sing	17	compound	_	Entity=(18-place-giv:inact-sssss-cf3-1-coref-United_States)
 17	border	border	NOUN	NN	Number=Sing	14	comp:obj	_	Entity=130)|SpaceAfter=No
@@ -357851,7 +357851,7 @@
 5	Scientology	Scientology	PROPN	NNP	Number=Sing	6	compound	_	Entity=(92-person-new-nnnsn-cf1-2-coref(2-organization-giv:act-sssss-cf4-1-coref-Church_of_Scientology)|MSeg=Sciento-log-y
 6	officials	official	NOUN	NNS	Number=Plur	7	subj	_	Entity=92)|MSeg=offic-ial-s
 7	went	go	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-8	to	to	ADP	IN	_	7	comp:obl	_	_
+8	to	to	ADP	IN	_	7	comp:pred	_	_
 9	the	the	DET	DT	Definite=Def|PronType=Art	13	det	_	Entity=(93-place-new-nnnnn-cf10-2,4,10-disc(94-person-new-nnnnn-cf8-2,4,5-sgl
 10	East	East	PROPN	NNP	Number=Sing	11	compound	_	Entity=(95-place-auto-nnnnn-cf7-1,2,3-sgl-East_Los_Angeles%2C_California
 11	Los	Los	PROPN	NNP	Number=Sing	13	compound	_	_
@@ -366410,7 +366410,7 @@
 9	header	header	NOUN	NN	Number=Sing	10	subj	_	Entity=49)|MSeg=head-er
 10	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
 11	wide	wide	ADV	RB	Degree=Pos	10	mod	_	_
-12	to	to	ADP	IN	_	10	comp:obl	_	_
+12	to	to	ADP	IN	_	10	comp:pred	_	_
 13	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	Entity=(50-place-acc:com-nnnnn-cf4-2-sgl
 14	left	left	NOUN	NN	Number=Sing	12	comp:obj	_	Entity=50)|SpaceAfter=No
 15	,	,	PUNCT	,	_	16	punct	_	_
@@ -367855,7 +367855,7 @@
 1	Requests	request	NOUN	NNS	Number=Plur	2	subj	_	Discourse=elaboration-additional:11->8:1:sem-rpt-61-65,99-_+sem-mrnym-87-90,103-106-_|Entity=(17-event-giv:act-nnnnn-cf1*-1-coref)|MSeg=Request-s
 2	have	have	AUX	VBP	Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	come	come	VERB	VBN	Tense=Past|VerbForm=Part	2	comp:aux	_	_
-4	from	from	ADP	IN	_	3	comp:obl	_	_
+4	from	from	ADP	IN	_	3	comp:pred	_	_
 5	the	the	DET	DT	Definite=Def|PronType=Art	6	det	_	Entity=(25-organization-auto-snnnn-cf3-2,4-sgl-Bogliasco
 6	Municipality	Municipality	PROPN	NNP	Number=Sing	4	comp:obj	_	MSeg=Municipal-ity
 7	of	of	ADP	IN	_	6	udep	_	_
@@ -374067,7 +374067,7 @@
 12	resource	resource	NOUN	NN	Number=Sing	10	comp:obj	_	_
 13	to	to	PART	TO	_	12	udep	_	Discourse=purpose-attribute:38->37:0:syn-mdf-341-_+syn-inf-342-_
 14	go	go	VERB	VB	VerbForm=Inf	13	comp:obj	_	_
-15	to	to	ADP	IN	_	14	comp:obl	_	Entity=51)|SpaceAfter=No
+15	to	to	ADP	IN	_	14	comp:pred	_	Entity=51)|SpaceAfter=No
 16	,	,	PUNCT	,	_	15	punct	_	_
 17	indigenous	indigenous	ADJ	JJ	Degree=Pos	18	mod	_	Entity=(52-place-new-nnnnn-cf3-2-sgl|MSeg=indigen-ous
 18	places	place	NOUN	NNS	Number=Plur	15	comp:obj	_	Entity=52)|MSeg=place-s|SpaceAfter=No
@@ -384744,7 +384744,7 @@
 4	to	to	PART	TO	_	3	comp:obl	_	_
 5	come	come	VERB	VB	VerbForm=Inf	4	comp:obj	_	Subject=SubjRaising
 6	here	here	ADV	RB	PronType=Dem	5	comp:pred	_	Entity=(2-place-acc:com-sssss-cf2-1-coref-Philadelphia)
-7	to	to	ADP	IN	_	5	comp:obl	_	_
+7	to	to	ADP	IN	_	5	comp:pred	_	_
 8	Philadelphia	Philadelphia	PROPN	NNP	Number=Sing	7	comp:obj	_	Entity=(2-place-giv:act-sssss-cf2-1-coref-Philadelphia)
 9	and	and	CCONJ	CC	_	10	cc	_	Discourse=joint-list_m:2->1:0:dm-and-9-_|PDTB=Explicit:Expansion.Conjunction:and:9:1-8:10-14
 10	join	join	VERB	VB	VerbForm=Inf	5	conj:coord	_	_
@@ -384972,7 +384972,7 @@
 2	do	do	AUX	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	not	not	PART	RB	Polarity=Neg	2	mod	_	Negation=Yes
 4	come	come	VERB	VB	VerbForm=Inf	2	comp:aux	_	_
-5	from	from	ADP	IN	_	4	comp:obl	_	_
+5	from	from	ADP	IN	_	4	comp:pred	_	_
 6	Philadelphia	Philadelphia	PROPN	NNP	Number=Sing	5	comp:obj	_	Entity=(2-place-giv:inact-sssss-cf4-1-coref-Philadelphia)|SpaceAfter=No
 7	,	,	PUNCT	,	_	10	punct	_	_
 8	and	and	CCONJ	CC	_	10	cc	_	Discourse=joint-list_m:21->20:0:dm-and-190-_|PDTB=Explicit:Expansion.Conjunction:and:190:183-189:191-195
@@ -388740,7 +388740,7 @@
 1	It	it	PRON	PRP	Case=Nom|Gender=Neut|Number=Sing|Person=3|PronType=Prs	2	subj	_	Discourse=elaboration-additional:74->73:0:_|Entity=(56-person-giv:inact-nnnnn-cf1-1-coref)
 2	's	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:aux	_	MSeg=com-ing
-4	from	from	ADP	IN	_	3	comp:obl	_	_
+4	from	from	ADP	IN	_	3	comp:pred	_	_
 5	more	more	ADJ	JJR	Degree=Cmp|ExtPos=ADV	7	mod	_	Idiom=Yes
 6	than	than	ADP	IN	_	5	unk	_	InIdiom=Yes
 7	Mexico	Mexico	PROPN	NNP	Number=Sing	4	comp:obj	_	Entity=(39-place-giv:inact-sssss-cf2-1-coref-Mexico)|SpaceAfter=No
@@ -388773,7 +388773,7 @@
 17	—	—	PUNCT	:	_	18	punct	_	_
 18	probably	probably	ADV	RB	Degree=Pos|Shared=No	14	parataxis	_	MSeg=probab-ly
 19	—	—	PUNCT	:	_	20	punct	_	_
-20	from	from	ADP	IN	_	15	comp:obl	_	_
+20	from	from	ADP	IN	_	15	comp:pred	_	_
 21	the	the	DET	DT	Definite=Def|PronType=Art	23	det	_	Entity=(63-place-new-ssnnn-cf3-2,3-coref-Middle_East
 22	Middle	Middle	ADJ	NNP	Degree=Pos	23	mod	_	_
 23	East	East	PROPN	NNP	Number=Sing	20	comp:obj	_	Entity=63)|SpaceAfter=No
@@ -394567,7 +394567,7 @@
 1	Should	should	AUX	MD	VerbForm=Fin	0	root	_	Discourse=joint-list_m:36->35:0:_|Entity=(45-abstract-new-nnnnn-cf5-3-coref|PDTB=NoRel:NoRel:_:_:218-226:227-242
 2	you	you	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	1	subj	_	Entity=(4-person-giv:act-nnnnn-cf1*-1-ana)
 3	go	go	VERB	VB	VerbForm=Inf	1	comp:aux	_	Cxn=Interrogative-Polar-Direct|CxnElt=3:Interrogative-Polar-Direct.Clause|Entity=(46-event-new-nnnnn-cf6-1-disc
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	the	the	DET	DT	Definite=Def|PronType=Art|Shared=No	6	det	_	Bridge=4<47:entity-associative|Entity=(47-place-acc:inf-nnnnn-cf2-2-sgl
 6	bank	bank	NOUN	NN	Number=Sing	4	comp:obj	_	Entity=47)|SpaceAfter=No
 7	,	,	PUNCT	,	_	9	punct	_	_
@@ -398532,7 +398532,7 @@
 17	sense	sense	NOUN	NN	Number=Sing	18	subj	_	Entity=13)
 18	is	be	AUX	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	12	comp:obj	_	_
 19	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	18	comp:aux	_	MSeg=com-ing
-20	from	from	ADP	IN	_	19	comp:obl	_	Entity=133)|SpaceAfter=No
+20	from	from	ADP	IN	_	19	comp:pred	_	Entity=133)|SpaceAfter=No
 21	.	.	PUNCT	.	_	3	punct	_	_
 
 # sent_id = GUM_textbook_evoethics-49
@@ -400370,7 +400370,7 @@
 3	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
 4	by	by	ADP	IN	_	3	comp:obl	_	_
 5	boat	boat	NOUN	NN	Number=Sing	4	comp:obj	_	Entity=(38-object-new-nnnnn-cf3-1-sgl)
-6	across	across	ADP	IN	_	3	comp:obl	_	MSeg=a-cross
+6	across	across	ADP	IN	_	3	comp:pred	_	MSeg=a-cross
 7	the	the	DET	DT	Definite=Def|PronType=Art	9	det	_	Entity=(34-place-giv:act-nnnnn-cf1*-3-coref-Bering_Strait
 8	narrow	narrow	ADJ	JJ	Degree=Pos	9	mod	_	_
 9	strait	strait	NOUN	NN	Number=Sing	6	comp:obj	_	Entity=34)36)|SpaceAfter=No
@@ -403632,7 +403632,7 @@
 13	sociologist	sociologist	NOUN	NN	Number=Sing	3	conj:coord	_	MSeg=sociolog-ist
 14	who	who	PRON	WP	PronType=Rel	15	subj	_	Discourse=elaboration-attribute:141->140:0:syn-mdf-1176-_+syn-relcl-1177-1178-_
 15	returns	return	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Shared=No|Tense=Pres|VerbForm=Fin	13	mod@relcl	_	MSeg=return-s
-16	from	from	ADP	IN	_	15	comp:obl	_	_
+16	from	from	ADP	IN	_	15	comp:pred	_	_
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	Bridge=239<240:entity-associative|Entity=(240-place-acc:inf-nnnnn-cf3-2-sgl
 18	field	field	NOUN	NN	Number=Sing	16	comp:obj	_	Entity=240)239)235)
 19	may	may	AUX	MD	VerbForm=Fin	0	root	_	Discourse=same-unit_m:142->138:1:_
@@ -403962,7 +403962,7 @@
 4	ca	can	AUX	MD	VerbForm=Fin	1	comp:obj	_	_
 5	n’t	not	PART	RB	Polarity=Neg	4	mod	_	Negation=Yes
 6	go	go	VERB	VB	VerbForm=Inf	4	comp:aux	_	_
-7	through	through	ADP	IN	_	6	comp:obl	_	_
+7	through	through	ADP	IN	_	6	comp:pred	_	_
 8	the	the	DET	DT	Definite=Def|PronType=Art	10	det	_	Entity=(46-place-new-nnnnn-cf4-3-sgl
 9	solid	solid	ADJ	JJ	Degree=Pos	10	mod	_	_
 10	body	body	NOUN	NN	Number=Sing	7	comp:obj	_	_
@@ -408614,7 +408614,7 @@
 22	just	just	ADV	RB	_	23	mod	_	Discourse=evaluation-comment:137->35:7:_
 23	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	13	conj:coord	_	MSeg=com-ing
 24	right	right	ADV	RB	Degree=Pos	25	mod	_	_
-25	out	out	ADP	IN	ExtPos=ADP|Shared=No	23	comp:obl	_	Idiom=Yes
+25	out	out	ADP	IN	ExtPos=ADP|Shared=No	23	comp:pred	_	Idiom=Yes
 26	of	of	ADP	IN	_	25	unk	_	InIdiom=Yes
 27	the	the	DET	DT	Definite=Def|PronType=Art	28	det	_	_
 28	gate	gate	NOUN	NN	Number=Sing	25	comp:obj	_	SpaceAfter=No
@@ -408841,7 +408841,7 @@
 7	preparing	prepare	VERB	VBG	Tense=Pres|VerbForm=Part	2	comp:aux	_	MSeg=prepar-ing
 8	to	to	PART	TO	_	7	comp:obl	_	_
 9	go	go	VERB	VB	VerbForm=Inf	8	comp:obj	_	Subject=SubjRaising
-10	out	out	ADP	IN	ExtPos=ADP	9	comp:obl	_	Idiom=Yes
+10	out	out	ADP	IN	ExtPos=ADP	9	comp:pred	_	Idiom=Yes
 11	of	of	ADP	IN	_	10	unk	_	InIdiom=Yes
 12	town	town	NOUN	NN	Number=Sing	10	comp:obj	_	Entity=(109-place-acc:com-nnnnn-cf3-1-sgl)
 13	next	next	ADJ	JJ	Degree=Pos	14	mod	_	Bridge=66<110:comparison-relative;comparison-time|Entity=(110-time-acc:inf-nnnnn-cf2-2-coref|XML=<date from:::"2021-10-25" to:::"2021-10-31">
@@ -409456,7 +409456,7 @@
 29	inclined	inclined	ADJ	JJ	Degree=Pos	27	comp:pred	_	Cxn=Conditional-UnspecifiedEpistemic-NoInversion|CxnElt=29:Conditional-UnspecifiedEpistemic-NoInversion.Apodosis|MSeg=inclin-ed
 30	to	to	PART	TO	_	29	comp:obl	_	_
 31	go	go	VERB	VB	VerbForm=Inf	30	comp:obj	_	Subject=SubjRaising
-32	to	to	ADP	IN	_	31	comp:obl	_	_
+32	to	to	ADP	IN	_	31	comp:pred	_	_
 33	the	the	DET	DT	Definite=Def|PronType=Art	34	det	_	Entity=(31-place-new-nnnnn-cf5-2-sgl
 34	gym	gym	NOUN	NN	Number=Sing	32	comp:obj	_	Entity=31)28)
 35	because	because	SCONJ	IN	_	26	mod	_	Discourse=causal-cause:38->35:1:dm-because-307-_|MSeg=be-cause|PDTB=Explicit:Contingency.Cause.Reason:because:307:281-306:308-317
@@ -411564,7 +411564,7 @@
 17	to	to	PART	TO	Shared=No	16	comp:obl	_	_
 18	go	go	VERB	VB	VerbForm=Inf	17	comp:obj	_	Subject=SubjRaising
 19	straight	straight	ADV	RB	Degree=Pos	18	mod	_	_
-20	to	to	ADP	IN	_	18	comp:obl	_	_
+20	to	to	ADP	IN	_	18	comp:pred	_	_
 21	bed	bed	NOUN	NN	Number=Sing	20	comp:obj	_	Bridge=5<30:entity-associative|Entity=(30-place-acc:inf-nnnnn-cf2-1-coref)
 22	because	because	SCONJ	IN	Shared=No	16	mod	_	Discourse=causal-cause:36->35:1:dm-because-272-_|MSeg=be-cause|PDTB=Explicit:Contingency.Cause.Reason:because:272:251-271:273-277
 23	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	24	subj	_	Entity=(5-person-giv:act-sssss-cf1*-1-ana)
@@ -411597,7 +411597,7 @@
 1	But	but	CCONJ	CC	_	3	cc	_	Discourse=restatement-partial:38->35:2:ref-prs-252,287-_+sem-rpt-256-257,292-293-_+sem-lxchn-268,288-_+sem-rpt-271,290-_;adversative-contrast:38->37:0:0:orp-but-286-_|PDTB=Explicit:Comparison.Contrast:but:286:278-285:287-295
 2	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	3	subj	_	Entity=(5-person-giv:act-sssss-cf1*-1-ana)
 3	went	go	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
-4	to	to	ADP	IN	_	3	comp:obl	_	_
+4	to	to	ADP	IN	_	3	comp:pred	_	_
 5	bed	bed	NOUN	NN	Number=Sing	4	comp:obj	_	Entity=(30-place-giv:inact-nnnnn-cf3-1-coref)
 6	with	with	SCONJ	IN	_	3	mod	_	_
 7	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	8	mod@poss	_	Entity=(29-object-giv:inact-nnnnn-cf2-2-coref(5-person-giv:act-sssss-cf1*-1-ana)
@@ -415672,7 +415672,7 @@
 19	ahead	ahead	ADV	RB	Degree=Pos	18	comp:pred	_	MSeg=a-head
 20	and	and	CCONJ	CC	_	21	cc	_	Discourse=organization-preparation:20->23:4:ref-prs-172,222-_;elaboration-additional:20->19:0:0:orp-and-191-_|PDTB=Explicit:Expansion.Level-of-detail.Arg2-as-detail:and:191:185-190:192-196
 21	get	get	VERB	VB	VerbForm=Inf	18	conj:coord	_	_
-22	into	into	ADP	IN	Shared=No	21	comp:obl	_	MSeg=in-to
+22	into	into	ADP	IN	Shared=No	21	comp:pred	_	MSeg=in-to
 23	these	this	DET	DT	Number=Plur|PronType=Dem	24	det	_	Entity=(7-substance-giv:inact-nnsnn-cf3-2-coref
 24	products	product	NOUN	NNS	Number=Plur	22	comp:obj	_	Entity=7)|MSeg=produc-t-s|SpaceAfter=No
 25	!	!	PUNCT	.	_	2	punct	_	_
@@ -417180,7 +417180,7 @@
 29	we	we	PRON	PRP	Case=Nom|Number=Plur|Person=1|PronType=Prs	30	subj	_	Entity=(2-person-giv:act-nnnss-cf1-1-ana)
 30	could	could	AUX	MD	VerbForm=Fin	27	comp:obj	_	_
 31	get	get	VERB	VB	VerbForm=Inf	30	comp:aux	_	_
-32	into	into	ADP	IN	_	31	comp:obl	_	MSeg=in-to
+32	into	into	ADP	IN	_	31	comp:pred	_	MSeg=in-to
 33	the	the	DET	DT	Definite=Def|PronType=Art	34	det	_	Entity=(4-place-giv:act-sssss-cf3-2-coref-Glacier_National_Park_%28U.S.%29
 34	park	park	NOUN	NN	Number=Sing	32	comp:obj	_	Entity=4)
 35	and	and	CCONJ	CC	_	36	cc	_	Discourse=joint-list_m:6->5:0:dm-and-38-_|PDTB=Explicit:Expansion.Conjunction:and:38:30-37:39-42
@@ -417600,7 +417600,7 @@
 13	uh	uh	INTJ	UH	_	19	discourse	_	_
 14	–	-	PUNCT	:	_	13	punct	_	_
 15	Going	Go	VERB	NNP	VerbForm=Ger	19	compound	_	MSeg=Go-ing
-16	to	to	ADP	IN	_	15	comp:obl	_	_
+16	to	to	ADP	IN	_	15	comp:pred	_	_
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	Entity=(41-place-new-snssn-cf4-2-coref-Sun
 18	Sun	Sun	PROPN	NNP	Number=Sing	16	comp:obj	_	Entity=41)
 19	Road	Road	PROPN	NNP	Number=Sing	11	comp:obj	_	Entity=40)
@@ -418203,7 +418203,7 @@
 7	,	,	PUNCT	,	_	9	punct	_	_
 8	probably	probably	ADV	RB	Degree=Pos	9	mod	_	Discourse=joint-other_m:106->86:3:_|MSeg=probab-ly
 9	go	go	VERB	VB	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	2	parataxis	_	_
-10	to	to	ADP	IN	_	9	comp:obl	_	_
+10	to	to	ADP	IN	_	9	comp:pred	_	_
 11	Saint	Saint	PROPN	NNP	Number=Sing	12	mod@desc	_	Entity=(73-place-new-nnnnn-cf4-4-sgl-Saint_Mary_Lake(74-person-new-nnnnn-cf3-2-sgl-Mary%2C_mother_of_Jesus
 12-13	Mary's	_	_	_	_	_	_	_	_
 12	Mary	Mary	PROPN	NNP	Number=Sing	13	comp:obj	_	_
@@ -422847,7 +422847,7 @@
 3	got	get	VERB	VBD	Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
 4	our	our	PRON	PRP$	Case=Gen|Number=Plur|Person=1|Poss=Yes|PronType=Prs	5	mod@poss	_	Entity=(99-object-new-nnssn-cf1-2-coref(3-person-giv:act-nnnns-cf2-1-ana)
 5	wands	wand	NOUN	NNS	Number=Plur	3	comp:obj	_	Entity=99)|MSeg=wand-s
-6	from	from	ADP	IN	_	3	comp:obl	_	_
+6	from	from	ADP	IN	_	3	comp:pred	_	_
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	Entity=(90-place-giv:inact-nnnnn-cf3-2-coref
 8	shop	shop	NOUN	NN	Number=Sing	6	comp:obj	_	Entity=90)|SpaceAfter=No
 9	,	,	PUNCT	,	_	13	punct	_	_
@@ -425723,7 +425723,7 @@
 3	as	as	SCONJ	IN	_	2	mod	_	_
 4	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	5	subj	_	Entity=(2-person-giv:act-sssss-cf1*-1-ana)
 5	came	come	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	3	comp:obj	_	_
-6	off	off	ADP	IN	_	5	comp:obl	_	_
+6	off	off	ADP	IN	_	5	comp:pred	_	_
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	Bridge=23<24:entity-associative|Entity=(24-object-acc:inf-nnnnn-cf7-2-sgl
 8	pill	pill	NOUN	NN	Number=Sing	6	comp:obj	_	Entity=24)
 9	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	10	mod@poss	_	Discourse=context-background:25->20:1:ref-prs-132,155-_+sem-rpt-142-143,160-161-_|Entity=(23-event-giv:act-nnnnn-cf3-2-coref(2-person-giv:act-sssss-cf1*-1-ana)
@@ -426476,7 +426476,7 @@
 2	these	this	DET	DT	Number=Plur|PronType=Dem	3	det	_	_
 3	things	thing	NOUN	NNS	Number=Plur	0	root	_	MSeg=thing-s
 4	going	go	VERB	VBG	VerbForm=Ger	3	mod	_	MSeg=go-ing
-5	onto	onto	ADP	IN	_	4	comp:obl	_	MSeg=on-to
+5	onto	onto	ADP	IN	_	4	comp:pred	_	MSeg=on-to
 6	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	7	mod@poss	_	Entity=(66-object-giv:inact-nnnnn-cf2-2-coref(2-person-giv:act-sssss-cf1*-1-ana)
 7	head	head	NOUN	NN	Number=Sing	5	comp:obj	_	Entity=66)49)|SpaceAfter=No
 8	.	.	PUNCT	.	_	3	punct	_	_
@@ -429972,7 +429972,7 @@
 3	when	when	ADV	WRB	PronType=Int	5	mod	_	Discourse=context-circumstance:52->54:2:dm-when-433-_|PDTB=Explicit:Temporal.Synchronous:when:433:431-432,440-461:434-439
 4	you	you	PRON	PRP	Case=Nom|Number=Sing|Person=2|PronType=Prs	5	subj	_	Entity=(49-person-giv:act-nnnnn-cf1*-1-ana)
 5	get	get	VERB	VBP	Mood=Ind|Number=Sing|Person=2|Shared=Yes|Tense=Pres|VerbForm=Fin	18	mod	_	_
-6	off	off	ADP	IN	_	5	comp:obl	_	_
+6	off	off	ADP	IN	_	5	comp:pred	_	_
 7	that	that	DET	DT	Number=Sing|PronType=Dem	8	det	_	Entity=(69-object-giv:act-nnnnn-cf2-2-coref
 8	aeroplane	aeroplane	NOUN	NN	Number=Sing	6	comp:obj	_	Entity=69)|MSeg=aero-plane|SpaceAfter=No
 9	,	,	PUNCT	,	_	5	punct	_	_
@@ -432063,7 +432063,7 @@
 11	airports	airport	NOUN	NNS	Number=Plur	6	comp:obj	_	Entity=43)|MSeg=airport-s
 12	if	if	SCONJ	IN	_	2	mod	_	Discourse=contingency-condition:28->27:0:dm-if-234-_|PDTB=Explicit:Contingency.Condition.Arg2-as-cond:if:234:223-233:235-237
 13	departing	depart	VERB	VBG	Tense=Pres|VerbForm=Part	12	comp:obj	_	CxnElt=5:Conditional-UnspecifiedEpistemic-NoInversion.Protasis,5:Conditional-UnspecifiedEpistemic-Reduced.Protasis|MSeg=depart-ing
-14	from	from	ADP	IN	_	13	comp:obl	_	_
+14	from	from	ADP	IN	_	13	comp:pred	_	_
 15	there	there	ADV	RB	PronType=Dem	14	comp:obj	_	Entity=(43-place-giv:act-nnnnn-cf2-1-coref)
 16	(	(	PUNCT	-LRB-	Shared=Yes	17	punct	_	Discourse=elaboration-additional:29->27:1:sem-mrnym-237,239-_+grf-prn-238,249-_|SpaceAfter=No
 17	Cancun	Cancun	PROPN	NNP	Number=Sing	2	parataxis	_	Entity=(44-place-new-nnnnn-cf3-1-coref-Cancún)|SpaceAfter=No
@@ -432089,7 +432089,7 @@
 3	that	that	SCONJ	IN	_	2	comp:obj	_	Discourse=joint-other_m:34->7:2:_
 4	if	if	SCONJ	IN	_	18	mod	_	Discourse=contingency-condition:35->37:1:dm-if-254-_|PDTB=Explicit:Contingency.Condition.Arg2-as-cond:if:254:253,267-278:255-266
 5	departing	depart	VERB	VBG	Tense=Pres|VerbForm=Part	4	comp:obj	_	CxnElt=19:Conditional-UnspecifiedEpistemic-NoInversion.Protasis,19:Conditional-UnspecifiedEpistemic-Reduced.Protasis|MSeg=depart-ing
-6	from	from	ADP	IN	_	5	comp:obl	_	_
+6	from	from	ADP	IN	_	5	comp:pred	_	_
 7	Europe	Europe	PROPN	NNP	Number=Sing	6	comp:obj	_	Entity=(48-place-new-nnnnn-cf6-1-coref-Europe)
 8	(	(	PUNCT	-LRB-	_	10	punct	_	Discourse=adversative-concession:36->35:0:lex-indwd-260-_|SpaceAfter=No
 9	this	this	PRON	DT	Number=Sing|PronType=Dem	10	subj	_	Entity=(49-abstract-new-nsnnn-cf4-1-cata)
@@ -432424,7 +432424,7 @@
 13	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	Entity=(5-place-giv:inact-sssss-cf4-2-coref-Cuba
 14	country	country	NOUN	NN	Number=Sing	12	comp:obj	_	Entity=5)
 15	(	(	PUNCT	-LRB-	_	16	punct	_	Discourse=elaboration-additional:69->68:0:grf-prn-509,513-_|SpaceAfter=No
-16	to	to	ADP	IN	_	12	comp:obl	_	_
+16	to	to	ADP	IN	_	12	comp:pred	_	_
 17	any	any	DET	DT	PronType=Ind	18	det	_	Entity=(80-place-new-nnnnn-cf7-2-sgl
 18	destination	destination	NOUN	NN	Number=Sing	16	comp:obj	_	Entity=80)|MSeg=destin-ation|SpaceAfter=No
 19	)	)	PUNCT	-RRB-	_	16	punct	_	_
@@ -432495,7 +432495,7 @@
 22	days	day	NOUN	NNS	Number=Plur	20	comp:obj	_	Entity=89)|MSeg=day-s
 23	after	after	ADP	IN	_	22	mod	_	_
 24	arrival	arrival	NOUN	NN	Number=Sing	23	comp:obj	_	Bridge=5<90:entity-associative|Entity=(90-event-acc:inf-nnnnn-cf4-1-sgl)|MSeg=arriv-al
-25	to	to	ADP	IN	_	15	comp:obl	_	_
+25	to	to	ADP	IN	_	15	comp:pred	_	_
 26	a	a	DET	DT	Definite=Ind|PronType=Art	28	det	_	Entity=(24-place-giv:inact-nnnnn-cf3-3-coref
 27	migration	migration	NOUN	NN	Number=Sing	28	compound	_	MSeg=migrat-ion
 28	office	office	NOUN	NN	Number=Sing	25	comp:obj	_	Entity=24)
@@ -433231,7 +433231,7 @@
 # text = If coming from New York City, take the George Washington Bridge;
 1	If	if	SCONJ	IN	_	8	mod	_	Discourse=contingency-condition:29->30:0:dm-if-293-_|PDTB=Explicit:Contingency.Condition.Arg2-as-cond:if:293:300-305:294-299
 2	coming	come	VERB	VBG	Tense=Pres|VerbForm=Part	1	comp:obj	_	CxnElt=8:Conditional-UnspecifiedEpistemic-NoInversion.Protasis,8:Conditional-UnspecifiedEpistemic-Reduced.Protasis|MSeg=com-ing
-3	from	from	ADP	IN	_	2	comp:obl	_	_
+3	from	from	ADP	IN	_	2	comp:pred	_	_
 4	New	New	PROPN	NNP	Number=Sing	6	compound	_	Entity=(17-place-giv:inact-ssnss-cf2-1,2,3-coref-New_York_City|XML=<ref>
 5	York	York	PROPN	NNP	Number=Sing	6	compound	_	_
 6	City	City	PROPN	NNP	Number=Sing	3	comp:obj	_	Entity=17)|SpaceAfter=No|XML=</ref>
@@ -433290,7 +433290,7 @@
 5	jitney	jitney	NOUN	NN	Number=Sing	3	conj:coord	_	Entity=56)
 6	driver	driver	NOUN	NN	Number=Sing	1	comp:obl	_	CxnElt=1:Ditransitive.Rec|MSeg=driv-er
 7	leaving	leave	VERB	VBG	VerbForm=Ger	6	mod	_	Discourse=elaboration-attribute:34->33:0:syn-mdf-330-_+syn-nmn-331-_|MSeg=leav-ing
-8	from	from	ADP	IN	_	7	comp:obl	_	_
+8	from	from	ADP	IN	_	7	comp:pred	_	_
 9	the	the	DET	DT	Definite=Def|PronType=Art	15	det	_	Entity=(57-place-new-nnnnn-cf5-2,3,4,5,6,7-sgl-George_Washington_Bridge_Bus_Terminal
 10	Port	Port	PROPN	NNP	Number=Sing	11	compound	_	_
 11	Authority	Authority	PROPN	NNP	Number=Sing	15	compound	_	MSeg=Author-ity
@@ -435461,7 +435461,7 @@
 9	way	way	NOUN	NN	Number=Sing	6	comp:pred	_	_
 10	to	to	PART	TO	_	9	udep	_	_
 11	get	get	VERB	VB	VerbForm=Inf	10	comp:obj	_	_
-12	around	around	ADP	IN	_	11	comp:obl	_	MSeg=a-round
+12	around	around	ADP	IN	_	11	comp:pred	_	MSeg=a-round
 13	the	the	DET	DT	Definite=Def|PronType=Art	14	det	_	Entity=(16-place-giv:inact-nnsss-cf3-2-coref-Grande%2DTerre
 14	island	island	NOUN	NN	Number=Sing	12	comp:obj	_	Entity=16)142)|SpaceAfter=No
 15	,	,	PUNCT	,	_	2	punct	_	Discourse=joint-other_m:94->80:2:_
@@ -437604,7 +437604,7 @@
 5	and	and	CCONJ	CC	_	6	cc	_	_
 6	merchants	merchant	NOUN	NNS	Number=Plur	4	conj:coord	_	Entity=(82-person-new-nnnnn-cf5-1-sgl)|MSeg=merchant-s
 7	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-8	to	to	ADP	IN	_	7	comp:obl	_	_
+8	to	to	ADP	IN	_	7	comp:pred	_	_
 9	Łódź	Łódź	PROPN	NNP	Number=Sing	8	comp:obj	_	Entity=(1-place-giv:act-sssss-cf1*-1-coref-Łódź)|SpaceAfter=No
 10	;	;	PUNCT	:	_	15	punct	_	_
 11	markets	market	NOUN	NNS	Number=Plur	15	subj	_	Discourse=joint-list_m:50->49:0:sem-lxchn-420,425-_+grf-semcol-424-_|Entity=(83-place-new-nnnnn-cf3-1-sgl)|MSeg=market-s
@@ -442291,7 +442291,7 @@
 15	to	to	PART	TO	_	14	comp:obl	_	_
 16	go	go	VERB	VB	VerbForm=Inf	15	comp:obj	_	Subject=SubjRaising
 17	back	back	ADV	RB	Degree=Pos	16	comp:pred	_	_
-18	to	to	ADP	IN	_	16	comp:obl	_	_
+18	to	to	ADP	IN	_	16	comp:pred	_	_
 19	the	the	DET	DT	Definite=Def|PronType=Art	20	det	_	Bridge=7<94:entity-meronomy|Entity=(94-place-acc:inf-nnnnn-cf4-2-sgl
 20	mainland	mainland	NOUN	NN	Number=Sing	18	comp:obj	_	Entity=94)|MSeg=main-land
 21	to	to	PART	TO	_	16	mod	_	Discourse=purpose-goal:59->58:0:syn-inf-507-_|PDTB=Implicit:Contingency.Purpose.Arg2-as-goal:in order:_:497-506:507-512
@@ -445675,7 +445675,7 @@
 8	to	to	PART	TO	_	5	mod	_	Discourse=purpose-goal:78->77:0:syn-inf-705-_|PDTB=Implicit:Contingency.Purpose.Arg2-as-goal:in order:_:698-704:705-713
 9	easily	easily	ADV	RB	Degree=Pos	10	mod	_	MSeg=easi-ly
 10	get	get	VERB	VB	VerbForm=Inf	8	comp:obj	_	_
-11	around	around	ADP	IN	_	10	comp:obl	_	MSeg=a-round
+11	around	around	ADP	IN	_	10	comp:pred	_	MSeg=a-round
 12	the	the	DET	DT	Definite=Def|PronType=Art	15	det	_	Entity=(8-place-giv:inact-sssnn-cf3-4-coref-Tulsa_metropolitan_area
 13	Tulsa	Tulsa	PROPN	NNP	Number=Sing	15	compound	_	Entity=(1-place-giv:inact-sssss-cf4-1-coref-Tulsa%2C_Oklahoma)
 14	Metro	Metro	PROPN	NNP	Number=Sing	15	compound	_	_
@@ -446390,7 +446390,7 @@
 9	through	through	ADP	IN	Shared=No	7	comp:obl	_	_
 10	Broken	Broken	ADJ	NNP	Degree=Pos	11	mod	_	Entity=(141-place-giv:inact-nnnnn-cf1-1,2-coref-Broken_Arrow%2C_Oklahoma|MSeg=Broke-n
 11	Arrow	Arrow	PROPN	NNP	Number=Sing	9	comp:obj	_	Entity=141)
-12	to	to	ADP	IN	Shared=No	7	comp:obl	_	_
+12	to	to	ADP	IN	Shared=No	7	comp:pred	_	_
 13	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	Entity=(233-place-new-nnnnn-cf4-4,6-sgl
 14	NSU	NSU	PROPN	NNP	Abbr=Yes|Number=Sing	18	compound	_	Entity=(234-organization-new-nnnnn-cf5-1-sgl-Northeastern_State_University)|SpaceAfter=No|XML=<w>
 15	-	-	PUNCT	SYM	_	14	punct	_	SpaceAfter=No

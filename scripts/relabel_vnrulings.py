@@ -311,6 +311,10 @@ MANNER_EXCLUDED_LEMMAS = {"move"}
 #                  PP: comp:obl. Same three sense checks as mannermod (`motion_check` with NONMANNER_CLASSES), and a
 #                  verb that is also in a manner class is left to mannermod. (`come from Seattle` is comp:obl;
 #                  the origin rule it used to override is reverted.)
+#                  LABEL REVISED (user ruling of 2026-10-28, later the same day): "Any complement that conveys the same
+#                  predicate as the verb should be `comp:pred`, regardless of its syntactic form." The PP is
+#                  `comp:pred`, like the directional adverbs (nonmannerpred) and goals (goaladv), whatever its current
+#                  label (gold comp:obl included). Bare NP sources (baresource, `leave home`) stay `comp:obj`.
 NONMANNER_CLASSES = ("escape-51.1", "leave-51.2", "reach-51.8")
 
 
@@ -513,7 +517,7 @@ def decide(t, ctx, members, frames, oc, lex, rulings=RULINGS):
     nlic = sum(1 for _, lic in classes if prep in lic)
     srcverb = "srcselect" in rulings and prep == "from" and any(motion_class(cid, SOURCE_CLASSES) for cid, _ in classes)
     if "nonmannerobl" in rulings and prep in V.DIRECTIONAL and nonmanner_check(t, ocls, frames, oc) is None:
-        return "dir:nonmanner", "comp:obl"         # a non-manner motion verb subcategorises its directional
+        return "dir:nonmanner", "comp:pred"        # a non-manner motion verb's directional conveys its predicate
     if "mannermod" in rulings and prep in V.DIRECTIONAL and manner_check(t, ocls, frames, oc) is None:
         return "dir:manner", "mod"                 # a manner-of-motion verb's directional is a secondary predicate
     if "nodir" not in rulings and prep in V.DIRECTIONAL and ocls != "time":

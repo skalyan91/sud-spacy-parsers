@@ -3839,7 +3839,7 @@
 20	once	once	SCONJ	IN	_	17	mod	_	_
 21	I	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	22	subj	_	_
 22	got	get	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	20	comp:obj	_	_
-23	into	into	ADP	IN	_	22	comp:obl	_	_
+23	into	into	ADP	IN	_	22	comp:pred	_	_
 24	the	the	DET	DT	Definite=Def|PronType=Art	26	det	_	_
 25	Oval	Oval	PROPN	NNP	Number=Sing	26	compound	_	_
 26	Office	Office	PROPN	NNP	Number=Sing	23	comp:obj	_	SpaceAfter=No
@@ -5913,7 +5913,7 @@
 2	have	have	VERB	VBP	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
 3	to	to	PART	TO	_	2	comp:obl	_	_
 4	go	go	VERB	VB	VerbForm=Inf	3	comp:obj	_	Subject=SubjRaising
-5	to	to	ADP	IN	_	4	comp:obl	_	_
+5	to	to	ADP	IN	_	4	comp:pred	_	_
 6	butt	butt	NOUN	NN	Number=Sing	8	compound	_	SpaceAfter=No
 7	-	-	PUNCT	HYPH	_	6	punct	_	SpaceAfter=No
 8	fucking	fuck	VERB	VBG	VerbForm=Ger	9	mod	_	_
@@ -13813,7 +13813,7 @@
 6	you	you	PRON	PRP	Case=Acc|Person=2|PronType=Prs	5	comp:obj	_	_
 7	to	to	PART	TO	_	5	comp:obl	_	_
 8	come	come	VERB	VB	VerbForm=Inf	7	comp:obj	_	Subject=SubjRaising
-9	to	to	ADP	IN	_	8	comp:obl	_	_
+9	to	to	ADP	IN	_	8	comp:pred	_	_
 10	a	a	DET	DT	Definite=Ind|PronType=Art	11	det	_	_
 11	site	site	NOUN	NN	Number=Sing	9	comp:obj	_	_
 12	where	where	ADV	WRB	PronType=Rel	14	mod	_	_
@@ -15222,7 +15222,7 @@
 28	services	service	NOUN	NNS	Number=Plur	26	conj:coord	_	_
 29	they	they	PRON	PRP	Case=Nom|Number=Plur|Person=3|PronType=Prs	30	subj	_	_
 30	get	get	VERB	VBP	Mood=Ind|Number=Plur|Person=3|Shared=Yes|Tense=Pres|VerbForm=Fin	28	mod@relcl	_	Cxn=rc-red-obj
-31	from	from	ADP	IN	_	30	comp:obl	_	_
+31	from	from	ADP	IN	_	30	comp:pred	_	_
 32	the	the	DET	DT	Definite=Def|PronType=Art	33	det	_	_
 33	airlines	airline	NOUN	NNS	Number=Plur	31	comp:obj	_	SpaceAfter=No
 34	.	.	PUNCT	.	_	6	punct	_	_
@@ -17724,7 +17724,7 @@
 13	its	its	PRON	PRP$	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	14	mod@poss	_	_
 14	military	military	NOUN	NN	Number=Sing	15	subj	_	_
 15	withdrew	withdraw	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	12	comp:obj	_	_
-16	from	from	ADP	IN	_	15	comp:obl	_	_
+16	from	from	ADP	IN	_	15	comp:pred	_	_
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	_
 18	territory	territory	NOUN	NN	Number=Sing	16	comp:obj	_	SpaceAfter=No
 19	.	.	PUNCT	.	_	5	punct	_	_
@@ -18356,7 +18356,7 @@
 3	ll	will	AUX	MD	Typo=Yes|VerbForm=Fin	1	comp:obj	_	CorrectForm='ll
 4	be	be	AUX	VB	VerbForm=Inf	3	comp:aux	_	_
 5	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	4	comp:aux	_	_
-6	to	to	ADP	IN	_	5	comp:obl	_	_
+6	to	to	ADP	IN	_	5	comp:pred	_	_
 7	baguio	baguio	PROPN	NNP	Number=Sing	6	comp:obj	_	_
 8	alone	alone	ADV	RB	_	3	mod	_	_
 9	and	and	CCONJ	CC	_	11	cc	_	_
@@ -19444,7 +19444,7 @@
 8	on	on	ADP	IN	_	3	mod	_	_
 9	there	their	PRON	PRP$	Case=Gen|Number=Plur|Person=3|Poss=Yes|PronType=Prs|Typo=Yes	10	mod@poss	_	CorrectForm=their
 10	own	own	ADJ	JJ	Degree=Pos	8	comp:obj	_	_
-11	to	to	ADP	IN	_	3	comp:obl	_	_
+11	to	to	ADP	IN	_	3	comp:pred	_	_
 12	France	France	PROPN	NNP	Number=Sing	11	comp:obj	_	_
 13	and	and	CCONJ	CC	_	16	cc	_	_
 14	where	where	ADV	WRB	PronType=Int	15	mod	_	_
@@ -22639,7 +22639,7 @@
 # newpar id = answers-20111108110008AA7xHnL_ans-p0004
 # text = go to LA after say 11:00 search the street corners btw keep ur wallet locked up and have $200 on hand have a gun just in case btw
 1	go	go	VERB	VB	Mood=Imp|VerbForm=Fin	0	root	_	_
-2	to	to	ADP	IN	_	1	comp:obl	_	_
+2	to	to	ADP	IN	_	1	comp:pred	_	_
 3	LA	LA	PROPN	NNP	Number=Sing	2	comp:obj	_	_
 4	after	after	ADP	IN	_	1	mod	_	_
 5	say	say	INTJ	UH	_	4	discourse	_	_
@@ -22673,7 +22673,7 @@
 # newpar id = answers-20111107203006AA9ojw8_ans-p0001
 # text = Going to Fiji and i cannot wait?
 1	Going	go	VERB	VBG	Tense=Pres|VerbForm=Part	0	root	_	_
-2	to	to	ADP	IN	_	1	comp:obl	_	_
+2	to	to	ADP	IN	_	1	comp:pred	_	_
 3	Fiji	Fiji	PROPN	NNP	Number=Sing	2	comp:obj	_	_
 4	and	and	CCONJ	CC	_	6	cc	_	_
 5	i	I	PRON	PRP	Case=Nom|Number=Sing|Person=1|PronType=Prs	6	subj	_	_
@@ -22697,7 +22697,7 @@
 9	will	will	AUX	MD	VerbForm=Fin	0	root	_	_
 10	be	be	AUX	VB	VerbForm=Inf	9	comp:aux	_	_
 11	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	10	comp:aux	_	_
-12	to	to	ADP	IN	_	11	comp:obl	_	_
+12	to	to	ADP	IN	_	11	comp:pred	_	_
 13	Fiji	Fiji	PROPN	NNP	Number=Sing	12	comp:obj	_	_
 14	before	before	SCONJ	IN	_	9	mod	_	_
 15	heading	head	VERB	VBG	Tense=Pres|VerbForm=Part	14	comp:obj	_	_
@@ -23330,7 +23330,7 @@
 23	that	that	PRON	WDT	PronType=Rel|Shared=No	24	subj	_	_
 24	gets	get	VERB	VBZ	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	17	mod@relcl	_	Cxn=rc-that-nsubj
 25	wifi	wifi	NOUN	NN	Number=Sing	24	comp:obj	_	_
-26	from	from	ADP	IN	_	24	comp:obl	_	_
+26	from	from	ADP	IN	_	24	comp:pred	_	_
 27	satellite	satellite	NOUN	NN	Number=Sing	26	comp:obj	_	_
 28	and	and	CCONJ	CC	_	30	cc	_	_
 29	you	you	PRON	PRP	Case=Nom|Person=2|PronType=Prs	30	subj	_	_
@@ -24376,7 +24376,7 @@
 9	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	10	mod@poss	_	_
 10	hamster	hamster	NOUN	NN	Number=Sing	11	subj	_	_
 11	escaped	escape	VERB	VBD	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
-12	from	from	ADP	IN	_	11	comp:obl	_	_
+12	from	from	ADP	IN	_	11	comp:pred	_	_
 13	his	his	PRON	PRP$	Case=Gen|Gender=Masc|Number=Sing|Person=3|Poss=Yes|PronType=Prs	14	mod@poss	_	_
 14	cage	cage	NOUN	NN	Number=Sing	12	comp:obj	_	SpaceAfter=No
 15	.	.	PUNCT	.	_	11	punct	_	_
@@ -29832,7 +29832,7 @@
 3	meeting	meeting	NOUN	NN	Number=Sing	1	comp:obj	_	Supersense=n.EVENT
 4	with	with	ADP	IN	_	3	mod	_	PRel[config]=default|PRel[gov]=3:meeting|PRel[obj]=5:they|Supersense[coding]=p.Ancillary|Supersense[scene]=p.Agent
 5	them	they	PRON	PRP	Case=Acc|Number=Plur|Person=3|PronType=Prs	4	comp:obj	_	_
-6	to	to	ADP	IN	_	13	comp:obl	_	PRel[config]=default|PRel[gov]=13:go|PRel[obj]=7:launch|Supersense=p.EndTime
+6	to	to	ADP	IN	_	13	comp:pred	_	PRel[config]=default|PRel[gov]=13:go|PRel[obj]=7:launch|Supersense=p.EndTime
 7	launch	launch	NOUN	NN	Number=Sing	6	comp:obj	_	Supersense=n.EVENT
 8	of	of	ADP	IN	_	7	udep	_	PRel[config]=default|PRel[gov]=7:launch|PRel[obj]=10:website|Supersense=p.Theme
 9	my	my	PRON	PRP$	Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs	10	mod@poss	_	PRel[config]=possessive|PRel[gov]=10:website|Supersense=p.Possessor
@@ -37069,7 +37069,7 @@
 1	Get	get	VERB	VB	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	0	root	_	Discourse=joint-other_m:9->2:3:_
 2	your	your	PRON	PRP$	Case=Gen|Number=Sing|Person=2|Poss=Yes|PronType=Prs	3	mod@poss	_	Entity=(10-object-new-nnnnn-cf2-2-coref(11-person-acc:com-nssss-cf1-1-ana)
 3	feet	foot	NOUN	NNS	Number=Plur	1	comp:obj	_	Entity=10)
-4	off	off	ADP	IN	ExtPos=ADP	1	comp:obl	_	Idiom=Yes
+4	off	off	ADP	IN	ExtPos=ADP	1	comp:pred	_	Idiom=Yes
 5	of	of	ADP	IN	_	4	unk	_	InIdiom=Yes
 6	there	there	ADV	RB	PronType=Dem	4	comp:obj	_	SpaceAfter=No
 7	.	.	PUNCT	.	_	1	punct	_	_
@@ -37084,7 +37084,7 @@
 1	Get	get	VERB	VB	Mood=Imp|Number=Sing|Person=2|VerbForm=Fin	0	root	_	Discourse=restatement-repetition_m:10->9:0:sem-lxchn-51,58-_+sem-rpt-52-53,59-60-_+ref-prs-52,59-_|PDTB=Implicit:Expansion.Equivalence:in other words:_:51-57:58-64
 2	your	your	PRON	PRP$	Case=Gen|Number=Sing|Person=2|Poss=Yes|PronType=Prs	3	mod@poss	_	Entity=(10-object-giv:act-nnnnn-cf2-2-coref(11-person-giv:act-nssss-cf1*-1-ana)
 3	feet	foot	NOUN	NNS	Number=Plur	1	comp:obj	_	Entity=10)
-4	off	off	ADP	IN	ExtPos=ADP	1	comp:obl	_	Idiom=Yes
+4	off	off	ADP	IN	ExtPos=ADP	1	comp:pred	_	Idiom=Yes
 5	of	of	ADP	IN	_	4	unk	_	InIdiom=Yes
 6	there	there	ADV	RB	PronType=Dem	4	comp:obj	_	SpaceAfter=No
 7	.	.	PUNCT	.	_	1	punct	_	_
@@ -39007,7 +39007,7 @@
 3	wanted	want	VERB	VBD	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	1	comp:obj	_	MSeg=want-ed
 4	to	to	PART	TO	_	3	comp:obl	_	_
 5	go	go	VERB	VB	VerbForm=Inf	4	comp:obj	_	Subject=SubjRaising
-6	to	to	ADP	IN	_	5	comp:obl	_	_
+6	to	to	ADP	IN	_	5	comp:pred	_	_
 7	the	the	DET	DT	Definite=Def|PronType=Art	8	det	_	Entity=(86-place-acc:com-nnnnn-cf3-2-sgl
 8	bathroom	bathroom	NOUN	NN	Number=Sing	6	comp:obj	_	Entity=86)|MSeg=bath-room
 9	when	when	ADV	WRB	PronType=Int	11	mod	_	Discourse=context-circumstance:182->181:0:dm-when-961-_|PDTB=Explicit:Temporal.Synchronous:when:961:953-960:962-965
@@ -48447,7 +48447,7 @@
 17	the	the	DET	DT	Definite=Def|PronType=Art	18	det	_	Entity=(1-person-giv:act-snnsn-cf1-2-coref
 18	parents	parent	NOUN	NNS	Number=Plur	19	subj	_	Entity=1)|MSeg=parent-s
 19	came	come	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	16	comp:obj	_	_
-20	from	from	ADP	IN	_	19	comp:obl	_	_
+20	from	from	ADP	IN	_	19	comp:pred	_	_
 21	India	India	PROPN	NNP	Number=Sing	20	comp:obj	_	Entity=(63-place-giv:inact-snnnn-cf3-8-pred-India|MSeg=Ind-ia|SpaceAfter=No
 22	,	,	PUNCT	,	_	25	punct	_	_
 23	where	where	ADV	WRB	PronType=Int	25	mod	_	Discourse=elaboration-attribute:67->66:0:_
@@ -55267,7 +55267,7 @@
 14	're	be	AUX	VBP	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	12	comp:obj	_	_
 15	just	just	ADV	RB	_	14	mod	_	_
 16	going	go	VERB	VBG	Tense=Pres|VerbForm=Part	14	comp:aux	_	CxnElt=11:Conditional-UnspecifiedEpistemic-NoInversion.Protasis|MSeg=go-ing
-17	to	to	ADP	IN	_	16	comp:obl	_	_
+17	to	to	ADP	IN	_	16	comp:pred	_	_
 18	Portland	Portland	PROPN	NNP	Number=Sing	17	comp:obj	_	Entity=(8-place-giv:inact-sssss-cf3-1-coref-Portland%2C_Oregon)
 19	for	for	ADP	IN	_	16	comp:obl	_	_
 20	a	a	DET	DT	Definite=Ind|PronType=Art	21	det	_	Entity=(47-time-new-nnnnn-cf7-2-coref
@@ -59458,7 +59458,7 @@
 21	the	the	DET	DT	Definite=Def|PronType=Art	22	det	_	Entity=(19-object-giv:act-snnnn-cf1-2-coref
 22	ships	ship	NOUN	NNS	Number=Plur	23	subj	_	Entity=19)|MSeg=ship-s
 23	retreated	retreat	VERB	VBD	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	20	comp:obj	_	MSeg=retreat-ed
-24	from	from	ADP	IN	_	23	comp:obl	_	_
+24	from	from	ADP	IN	_	23	comp:pred	_	_
 25	Manila	Manila	PROPN	NNP	Number=Sing	26	compound	_	Entity=(72-place-auto-nnnnn-cf2-1,2-sgl-Manila_Bay(73-place-new-nnnnn-cf8-1-sgl-Manila)
 26	Bay	Bay	PROPN	NNP	Number=Sing	24	comp:obj	_	Entity=72)|SpaceAfter=No
 27	.	.	PUNCT	.	_	12	punct	_	_
