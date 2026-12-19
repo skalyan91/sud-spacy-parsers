@@ -24,8 +24,8 @@ import argparse
 import json
 import pathlib
 
-AUTHOR = "Sunflower AI"
-URL = "https://github.com/SunflowerAI/sud-spacy-parsers"
+AUTHOR = "Siva Kalyan"
+URL = "https://github.com/skalyan91/sud-spacy-parsers"
 # Keyed by ARM, not language. la is NonCommercial (ITTB + PROIEL + Perseus are all CC BY-NC-SA).
 # ar is NonCommercial too: SUD_Arabic-PADT has always been CC BY-NC-SA 3.0 (its LICENSE.txt:
 # "distributed under the same license terms as PADT 1.0"), and the wheel had been falling through
@@ -151,6 +151,18 @@ SOURCES = {
          "note": "Jiao et al., TinyBERT: Distilling BERT for Natural Language Understanding (Findings of "
                  "EMNLP 2020). Used unmodified; licence text and notice in NOTICE/ inside the model."},
     ],
+    # 0.3.1 and later: the frozen encoder inside tok2vec. Apache-2.0 requires the licence text and notice to
+    # travel with the weights; both are in the wheel under NOTICE/ (package_sud.sh).
+    "ko": [
+        {"name": "SUD_Korean-GSD", "license": "CC BY-SA 4.0",
+         "url": "https://github.com/surfacesyntacticud/SUD_Korean-GSD"},
+        {"name": "bert-ko-small (frozen encoder weights and vocabulary, in tok2vec/model)",
+         "license": "Apache-2.0",
+         "url": "https://huggingface.co/lassl/bert-ko-small",
+         "note": "LASSL (https://github.com/lassl/lassl). Used unmodified; licence text and notice in NOTICE/ "
+                 "inside the model. Pre-trained on Korean Wikipedia and National Institute of Korean Language "
+                 "'Modu' corpora, which are not part of the wheel."},
+    ],
     "lzh": [
         {"name": "SUD_Classical_Chinese-Kyoto", "license": "CC BY-SA 4.0",
          "url": "https://github.com/surfacesyntacticud/SUD_Classical_Chinese-Kyoto"},
@@ -179,7 +191,37 @@ def main():
     m["author"] = AUTHOR
     m["url"] = URL
     if arm in SOURCES:
-        m["sources"] = SOURCES[arm]
+        m["sources"] = list(SOURCES[arm])
+    # en_gum 0.3.2 and later: the parser is distilled (keyed on the NOTICE, like lzh below).
+    if arm == "en_gum" and (pathlib.Path(args.model_dir) / "NOTICE" / "Distillation-NOTICE.txt").exists():
+        m["sources"] = m.get("sources", []) + [
+            {"name": "C4, English (text the parser was distilled on; not in the wheel)",
+             "license": "ODC-BY 1.0, and the Common Crawl terms of use",
+             "url": "https://huggingface.co/datasets/allenai/c4",
+             "note": "Raffel et al. 2020. 12 035 documents, parsed by the teacher below. Notice in NOTICE/ inside the model."},
+            {"name": "bert-base-uncased (fine-tuned as the teacher; not in the wheel)", "license": "Apache-2.0",
+             "url": "https://huggingface.co/google-bert/bert-base-uncased", "note": "Devlin et al. 2019."},
+        ]
+    # lzh 0.3.6 and later: the tok2vec holds a student distilled from SikuBERT. Keyed on the NOTICE the packager puts in the
+    # model (not on the arm), so a rebuild of the 0.3.5 generation (LZH_SIKU=0) does not claim a source it does not carry.
+    if arm == "lzh" and (pathlib.Path(args.model_dir) / "NOTICE" / "SikuBERT-NOTICE.txt").exists():
+        m["sources"] = m.get("sources", []) + [
+            {"name": "SikuBERT (a distilled student of it: frozen encoder weights and vocabulary, in tok2vec/model)",
+             "license": "Apache-2.0", "url": "https://huggingface.co/SIKU-BERT/sikubert",
+             "note": "Modified: distilled into a 4-layer 312-d BERT on Kanseki Repository text. Licence text and notice "
+                     "in NOTICE/ inside the model."},
+            {"name": "Kanseki Repository (text the student was distilled on)", "license": "CC BY-SA 4.0",
+             "url": "https://github.com/kanripo"},
+        ]
+    # zh 0.3.0 and later: the frozen minirbt-h288 encoder inside tok2vec (keyed on the NOTICE, like lzh above).
+    if arm == "zh" and (pathlib.Path(args.model_dir) / "NOTICE" / "MiniRBT-NOTICE.txt").exists():
+        m["sources"] = m.get("sources", []) + [
+            {"name": "minirbt-h288 (frozen encoder weights and vocabulary, in tok2vec/model)", "license": "Apache-2.0",
+             "url": "https://huggingface.co/hfl/minirbt-h288",
+             "note": "HFL (https://github.com/iflytek/MiniRBT), Yao et al. 2023, arXiv:2304.00717. Stored at reduced "
+                     "precision and fed simplified forms of the traditional input; licence text and notice in NOTICE/ "
+                     "inside the model. Its pre-training corpus is not documented by the project and is not part of the wheel."},
+        ]
     if arm in REQUIREMENTS:
         # union, never replace: bundle_zh_charseg / bundle_yue_pkuseg write theirs the same way,
         # and this may run either side of them.

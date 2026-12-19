@@ -1,0 +1,27 @@
+lassl/bert-ko-small (encoder weights and WordPiece vocabulary)
+==============================================================
+
+The `ko_sud_gsd` wheel (version 0.3.1 and later) contains, inside `tok2vec/model`, the pretrained weights and
+the 51 200-entry cased WordPiece vocabulary of
+
+    lassl/bert-ko-small
+    https://huggingface.co/lassl/bert-ko-small
+    LASSL: LAnguage Self-Supervised Learning, https://github.com/lassl/lassl
+
+a 12-layer, 256-dimensional Korean BERT pre-trained by the LASSL project.
+
+The weights are used UNMODIFIED (frozen during training): the encoder is the original network,
+re-implemented for inference in numpy. Only a learned mix of its thirteen hidden states and one scalar were
+trained, and they are stored beside it.
+
+Licence: Apache License, Version 2.0, as declared on the model card and in the LICENSE file of the LASSL
+repository (https://github.com/lassl/lassl/blob/main/LICENSE), which is copied beside this notice as
+bert-ko-small-LICENSE-Apache-2.0.txt.
+
+The model card lists its pre-training corpora (Korean Wikipedia and several National Institute of Korean
+Language "Modu" corpora, among them news, written, spoken and dialogue text). The wheel contains the encoder's
+weights and vocabulary, not those corpora.
+
+This notice is retained as Apache-2.0 section 4 requires. The rest of the wheel (the parser, tagger,
+morphologiser, lemmatiser and sentenciser weights, and the code) is licensed CC BY-SA 4.0, as stated in the
+wheel's metadata; Apache-2.0 material may be combined with it.

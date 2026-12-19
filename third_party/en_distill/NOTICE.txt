@@ -1,0 +1,28 @@
+Distillation sources of the parser (silver text and teacher model)
+==================================================================
+
+The parser in the `en_sud_ewt_gum` wheel (version 0.3.2 and later), together with the learned layer mix in
+`tok2vec`, was trained on the gold treebanks plus 12 035 documents of web text that a teacher model had parsed.
+NEITHER THE TEXT NOR THE TEACHER IS IN THE WHEEL; only weights trained with them are.
+
+1. The text: C4 (Colossal Clean Crawled Corpus), English, from the shard c4-train.00000-of-01024
+
+    https://huggingface.co/datasets/allenai/c4
+    Raffel, Shazeer, Roberts, Lee, Narang, Matena, Zhou, Li, Liu. "Exploring the Limits of Transfer Learning
+    with a Unified Text-to-Text Transformer." Journal of Machine Learning Research 21(140), 2020, 1-67.
+
+    This model was produced using information from C4, which is made available under the Open Data Commons
+    Attribution License (ODC-BY) v1.0: https://opendatacommons.org/licenses/by/1-0/
+    C4 is derived from Common Crawl (https://commoncrawl.org), and its use is also bound by the Common Crawl
+    terms of use: https://commoncrawl.org/terms-of-use
+    The text was filtered and split into sentences before it was parsed.
+
+2. The teacher: a dependency parser fine-tuned from bert-base-uncased
+
+    https://huggingface.co/google-bert/bert-base-uncased
+    Devlin, Chang, Lee, Toutanova. "BERT: Pre-training of Deep Bidirectional Transformers for Language
+    Understanding." NAACL-HLT 2019. https://arxiv.org/abs/1810.04805
+
+    Licence: Apache License, Version 2.0 (the same text as TinyBERT-LICENSE-Apache-2.0.txt, beside this notice).
+
+Neither the providers of C4 and Common Crawl nor the authors of BERT endorse this model.

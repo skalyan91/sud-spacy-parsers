@@ -30,7 +30,10 @@ SEEDS="${SEEDS:-0 1 2}"
 #: set by `pick`, overridable. The arm the stack and the wheel are built on.
 PICK_FILE=.ko_release_pick
 #: the arm that ships — the grafted one, not the lemma arm it was grafted from
-ARM="${ARM:-training_ko_an_senter/model-best}"
+#: AN names the senter-chain generation: configs/config_ko_${AN}_*.cfg and training_ko_${AN}_*. `an` is the
+#: 0.3.0 generation (base training_ko_analyser_s2); `anbert` is the one on the frozen bert-ko-small arm.
+AN="${AN:-anbert}"
+ARM="${ARM:-training_ko_${AN}_senter/model-best}"
 
 do_seeds() {
   for s in $SEEDS; do
@@ -113,40 +116,40 @@ do_altstack() {
   # THE ALTERNATIVE CHAIN: keep the parser trained on single sentences — the one that reads 74.45
   # LAS under gold sentences, 1.57 above the seg recipe — and buy segmentation from a SEPARATE
   # component instead of from the parser. Everything else is the same recipe on a different base.
-  local base=${ALT_BASE:-training_ko_analyser_s2/model-best}
+  local base=${ALT_BASE:-training_ko_analyser_bert_h256_s0/model-best}
   echo "### ALTSTACK: morphologiser, lemmatiser and the graft on $base"
-  $PY scripts/make_ko_stack_configs.py "$base" --prefix an
-  $PY -u -m spacy train configs/config_ko_an_morph.cfg $CODE --output training_ko_an_morph/ \
-    --paths.train "$TRAIN" --paths.dev "$DEV" > train_ko_an_morph.log 2>&1
-  grep -E '^[[:space:]]*[0-9]' train_ko_an_morph.log | tail -1
-  $PY -u -m spacy train configs/config_ko_an_lemma.cfg $CODE --output training_ko_an_lemma/ \
-    --paths.train "$TRAIN" --paths.dev "$DEV" > train_ko_an_lemma.log 2>&1
-  grep -E '^[[:space:]]*[0-9]' train_ko_an_lemma.log | tail -1
-  $PY scripts/make_xpos_config.py configs/config_ko_an_lemma.cfg training_ko_an_lemma/model-best \
-      --out configs/config_ko_an_xposwarm.cfg --top \
-      --warm-start training_ko_an_lemma/model-best --force
-  $PY -u -m spacy train configs/config_ko_an_xposwarm.cfg $CODE \
-    --output training_ko_an_xposwarm/ --paths.train "$TRAIN" --paths.dev "$DEV" \
-    > train_ko_an_xposwarm.log 2>&1
-  grep -E '^[[:space:]]*[0-9]' train_ko_an_xposwarm.log | tail -1
+  $PY scripts/make_ko_stack_configs.py "$base" --prefix $AN
+  $PY -u -m spacy train configs/config_ko_${AN}_morph.cfg $CODE --output training_ko_${AN}_morph/ \
+    --paths.train "$TRAIN" --paths.dev "$DEV" > train_ko_${AN}_morph.log 2>&1
+  grep -E '^[[:space:]]*[0-9]' train_ko_${AN}_morph.log | tail -1
+  $PY -u -m spacy train configs/config_ko_${AN}_lemma.cfg $CODE --output training_ko_${AN}_lemma/ \
+    --paths.train "$TRAIN" --paths.dev "$DEV" > train_ko_${AN}_lemma.log 2>&1
+  grep -E '^[[:space:]]*[0-9]' train_ko_${AN}_lemma.log | tail -1
+  $PY scripts/make_xpos_config.py configs/config_ko_${AN}_lemma.cfg training_ko_${AN}_lemma/model-best \
+      --out configs/config_ko_${AN}_xposwarm.cfg --top \
+      --warm-start training_ko_${AN}_lemma/model-best --force
+  $PY -u -m spacy train configs/config_ko_${AN}_xposwarm.cfg $CODE \
+    --output training_ko_${AN}_xposwarm/ --paths.train "$TRAIN" --paths.dev "$DEV" \
+    > train_ko_${AN}_xposwarm.log 2>&1
+  grep -E '^[[:space:]]*[0-9]' train_ko_${AN}_xposwarm.log | tail -1
 }
 
 do_senter() {
   echo "### SENTER: a standalone sentenciser, grafted in front of the parser"
-  $PY scripts/make_ko_senter_config.py training_ko_an_xposwarm/model-best \
-      --out configs/config_ko_an_senter.cfg
-  $PY -u -m spacy train configs/config_ko_an_senter.cfg $CODE --output training_ko_an_senter/ \
-    --paths.train "$TRAIN" --paths.dev "$DEV" > train_ko_an_senter.log 2>&1
-  [ -d training_ko_an_senter/model-best ] \
-    || { echo "!! FAILED"; tail -20 train_ko_an_senter.log; exit 1; }
-  grep -E '^[[:space:]]*[0-9]' train_ko_an_senter.log | tail -1
+  $PY scripts/make_ko_senter_config.py training_ko_${AN}_xposwarm/model-best \
+      --out configs/config_ko_${AN}_senter.cfg
+  $PY -u -m spacy train configs/config_ko_${AN}_senter.cfg $CODE --output training_ko_${AN}_senter/ \
+    --paths.train "$TRAIN" --paths.dev "$DEV" > train_ko_${AN}_senter.log 2>&1
+  [ -d training_ko_${AN}_senter/model-best ] \
+    || { echo "!! FAILED"; tail -20 train_ko_${AN}_senter.log; exit 1; }
+  grep -E '^[[:space:]]*[0-9]' train_ko_${AN}_senter.log | tail -1
 }
 
 do_compare() {
   # The only comparison that decides anything: RAW end to end, both chains, one command.
   echo "### COMPARE: raw end-to-end, the model finding its own sentences"
   printf "%-30s %7s %7s %7s %7s\n" arm TAG UAS LAS SENT_F
-  for arm in eojeol_lemma anseg_xposwarm an_senter; do
+  for arm in eojeol_lemma anseg_xposwarm ${AN}_senter; do
     d=training_ko_$arm/model-best
     [ -d "$d" ] || { printf "%-30s MISSING\n" "$arm"; continue; }
     printf "%-30s " "$arm"

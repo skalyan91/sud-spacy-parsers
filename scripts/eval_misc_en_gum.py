@@ -9,7 +9,7 @@ in the base underneath.
 
     eval_misc_en_gum.py MODEL_DIR [--rules]   # --rules also scores the Subject and Shared RULES attached to the arm
 
-Gold: assets/en_ewtgum-sud-test.relabeled_ext.reported.udep_resolved.conllu (the file the trained pipes' corpus is
+Gold: assets_en_vnrulings7r/en_ewtgum-sud-test.reported.agreefix.conllu (vnrulings7 + the grafted Reported key; until 0.3.2 it was assets/…reported.udep_resolved) (the file the trained pipes' corpus is
 hoisted from). sud_idiom and sud_reported_rule are added if the model lacks them (they are rules, not weights).
 """
 import argparse, pathlib, sys
@@ -20,7 +20,7 @@ from spacy.tokens import Doc
 import sud_idiom, sud_reported_rule, sud_subject_rule, sud_shared_rule  # noqa: F401
 from sud_misc import get_misc
 
-GOLD = "assets/en_ewtgum-sud-{split}.relabeled_ext.reported.udep_resolved.conllu"
+GOLD = "assets_en_vnrulings7r/en_ewtgum-sud-{split}.reported.agreefix.conllu"   # 0.3.2; the 0.3.1 figures used assets/…reported.udep_resolved
 
 
 def sents(path):

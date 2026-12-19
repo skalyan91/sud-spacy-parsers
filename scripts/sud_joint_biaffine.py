@@ -47,7 +47,8 @@ def window_mask(n, k):
 class JointBiaffine:
     def __init__(self, w, h, nlab, n_dist_bins, dist_buckets_fn, n_agree_bins=0,
                  n_dir_bins=0, dir_buckets_fn=None, n_pos_bins=0, n_lemvec_dim=0,
-                 n_morphhash_bins=0, feat_bins=None, n_pron_bins=0, n_lemvec_dep_dim=0, seed=0):
+                 n_morphhash_bins=0, feat_bins=None, n_pron_bins=0, n_lemvec_dep_dim=0,
+                 n_bertvec_dim=0, seed=0):
         r = np.random.default_rng(seed)
         s = lambda *d: (r.normal(size=d) * (1.0 / np.sqrt(d[0]))).astype("float64")
         self.p = {"Wh": s(w, h), "bh": np.zeros(h), "Wd": s(w, h), "bd": np.zeros(h),
@@ -140,12 +141,23 @@ class JointBiaffine:
         # claim to gradient-check, not assumed correct by the head-side analogy.
         if n_lemvec_dep_dim:
             self.p["lemvec_dep"] = np.zeros((nlab, n_lemvec_dep_dim))
+        # ⚠ HEAD-SIDE CONTEXTUAL-BERT-VECTOR BIAS (sa research channel, `scripts/build_sa_bertvec.py`).
+        # Structurally IDENTICAL to `lemvec` -- a per-label linear readout of a FIXED, pretrained,
+        # lemma-keyed static vector for the HEAD candidate, broadcasting over the dependent axis via
+        # `dlin1`'s reduction exactly like `lemvec` (see `forward`/`loss_and_backward` below, which
+        # literally clone the `lemvec` lines with a different input matrix/parameter name). Kept as
+        # its OWN parameter and its OWN gate (`n_bertvec_dim=0` by default, no "bertvec" key at all)
+        # rather than concatenated onto `lemvec`, so a checkpoint trained with one but not the other
+        # stays loadable, and so the ablation this channel exists to run (real vs SHUFFLED-CONTROL
+        # bertvec table, `lemvec` held fixed either way) isolates exactly one input.
+        if n_bertvec_dim:
+            self.p["bertvec"] = np.zeros((nlab, n_bertvec_dim))
         self.h, self.nlab = h, nlab
         self.dist_buckets_fn = dist_buckets_fn
         self.dir_buckets_fn = dir_buckets_fn
 
     def forward(self, X, k, agree_bkt=None, pos_bkt=None, lemvec=None, morph_bkt=None,
-                feat_bkt=None, pron_bkt=None, lemvec_dep=None):
+                feat_bkt=None, pron_bkt=None, lemvec_dep=None, bertvec=None):
         p = self.p
         n = X.shape[0]
         H = np.maximum(X @ p["Wh"] + p["bh"], 0)
@@ -194,6 +206,9 @@ class JointBiaffine:
         if lemvec_dep is not None and "lemvec_dep" in p:
             depvec_term = lemvec_dep @ p["lemvec_dep"].T                   # (n, nlab)
             combined = combined + depvec_term[None, :, :]
+        if bertvec is not None and "bertvec" in p:
+            bertvec_term = bertvec @ p["bertvec"].T                        # (n+1, nlab)
+            combined = combined + bertvec_term[:, None, :]
         dbkt = None
         if self.dir_buckets_fn is not None and "direction" in p:
             dbkt = self.dir_buckets_fn(n, k)                                  # (n+1, n)
@@ -205,11 +220,12 @@ class JointBiaffine:
         return combined, cache
 
     def loss_and_backward(self, X, k, gold_h, gold_l, agree_bkt=None, pos_bkt=None, lemvec=None,
-                           morph_bkt=None, feat_bkt=None, pron_bkt=None, lemvec_dep=None):
+                           morph_bkt=None, feat_bkt=None, pron_bkt=None, lemvec_dep=None,
+                           bertvec=None):
         """gold_h: (n,) int in [0,n] (0 = virtual root). gold_l: (n,) int label id.
         Returns (loss, grads_dict, dX). dX is the gradient wrt the ENCODER's output (for --joint)."""
         combined, c = self.forward(X, k, agree_bkt, pos_bkt, lemvec, morph_bkt, feat_bkt, pron_bkt,
-                                    lemvec_dep)
+                                    lemvec_dep, bertvec)
         n, nlab = c["n"], self.nlab
         # joint softmax over (h, l) per dependent d
         Z = combined.transpose(1, 0, 2).reshape(n, -1)                       # (n, (n+1)*nlab)
@@ -277,6 +293,12 @@ class JointBiaffine:
         if lemvec is not None and "lemvec" in p:
             g["lemvec"] = dlin1.T @ lemvec                                   # (nlab, dim)
 
+        # -- bertvec_by_label: SAME reduction as lemvec's (both are HEAD-side, dlin1-shaped) -- a
+        # separate parameter/gate, its own claim to gradient-check (not assumed correct merely
+        # because the formula is copy-pasted from lemvec's).
+        if bertvec is not None and "bertvec" in p:
+            g["bertvec"] = dlin1.T @ bertvec                                 # (nlab, dim)
+
         # -- morphhash_by_label: SAME reduction as dlin2 (broadcasts over h identically, the
         # dependent-only side) -- a discrete scatter this time, not a linear readout, so it looks
         # like `dist`'s backward with dlin2 standing in for the usual `flat_dC`.
@@ -333,18 +355,18 @@ class JointBiaffine:
         return loss, g, dX
 
     def decode_scores(self, X, k, agree_bkt=None, pos_bkt=None, lemvec=None, morph_bkt=None,
-                       feat_bkt=None, pron_bkt=None, lemvec_dep=None):
+                       feat_bkt=None, pron_bkt=None, lemvec_dep=None, bertvec=None):
         """For eval: returns (best_label_score[h,d], chosen_label[h,d]) -- best_label_score feeds
         `sud_cle.mst` exactly like the two-stage scorer's `S`; chosen_label is read off for
         whichever arc CLE actually selects."""
         combined, _ = self.forward(X, k, agree_bkt, pos_bkt, lemvec, morph_bkt, feat_bkt, pron_bkt,
-                                    lemvec_dep)
+                                    lemvec_dep, bertvec)
         return combined.max(-1), combined.argmax(-1)
 
 
 def _numeric_grad_check(use_agree=False, use_dir=False, use_pos=False, use_lemvec=False,
                          use_morphhash=False, use_feat=False, use_pron=False,
-                         use_lemvec_dep=False, seed=0):
+                         use_lemvec_dep=False, use_bertvec=False, seed=0):
     """Tiny random example, no windowing edge cases (k large enough to matter, small n) -- finite
     differences against every parameter AND against X (needed for --joint's encoder backprop).
     `use_agree=True` also exercises the agreement-bias path (a second, independent scatter-add
@@ -365,10 +387,14 @@ def _numeric_grad_check(use_agree=False, use_dir=False, use_pos=False, use_lemve
     `feat`'s -- its own claim, since it looks like `pos` but isn't derived from it. `use_lemvec_dep`
     exercises the NINTH path, the dependent-side counterpart of lemvec -- looks like feat/morphhash
     (head-independent, dlin2-shaped) but is a CONTINUOUS linear readout like lemvec, not a discrete
-    scatter, so it inherits neither derivation cleanly and needs its own check."""
+    scatter, so it inherits neither derivation cleanly and needs its own check. `use_bertvec`
+    exercises the TENTH path (sa's contextual-BERT-vector research channel) -- a byte-for-byte
+    structural clone of `lemvec` (HEAD-side, dlin1-shaped, continuous), but its own parameter and
+    its own gate, so a copy-paste bug (e.g. writing into the wrong gradient dict key) would not be
+    caught by `lemvec`'s own check passing."""
     rng = np.random.default_rng(seed)
     n, w, h, nlab, nbins, k = 5, 6, 4, 3, 4, 10
-    nabins, ndbins, npbins, nlvdim, nmbins, nprbins, nlvddim = 5, 3, 7, 6, 8, 4, 5
+    nabins, ndbins, npbins, nlvdim, nmbins, nprbins, nlvddim, nbvdim = 5, 3, 7, 6, 8, 4, 5, 9
     feat_bins = {"f1": 5, "f2": 3} if use_feat else None
 
     def buckets_fn(n_, k_):
@@ -394,7 +420,8 @@ def _numeric_grad_check(use_agree=False, use_dir=False, use_pos=False, use_lemve
                        n_morphhash_bins=(nmbins if use_morphhash else 0),
                        feat_bins=feat_bins,
                        n_pron_bins=(nprbins if use_pron else 0),
-                       n_lemvec_dep_dim=(nlvddim if use_lemvec_dep else 0), seed=seed + 1)
+                       n_lemvec_dep_dim=(nlvddim if use_lemvec_dep else 0),
+                       n_bertvec_dim=(nbvdim if use_bertvec else 0), seed=seed + 1)
     for key in m.p:
         m.p[key] = rng.normal(size=m.p[key].shape) * 0.5
     X = rng.normal(size=(n, w))
@@ -410,13 +437,14 @@ def _numeric_grad_check(use_agree=False, use_dir=False, use_pos=False, use_lemve
                 if use_feat else None)
     pron_bkt = rng.integers(0, nprbins, size=(n + 1, n)) if use_pron else None
     lemvec_dep = rng.normal(size=(n, nlvddim)) if use_lemvec_dep else None
+    bertvec = rng.normal(size=(n + 1, nbvdim)) if use_bertvec else None
 
     loss0, g, dX = m.loss_and_backward(X, k, gold_h, gold_l, agree_bkt, pos_bkt, lemvec, morph_bkt,
-                                        feat_bkt, pron_bkt, lemvec_dep)
+                                        feat_bkt, pron_bkt, lemvec_dep, bertvec)
 
     def loss_at(Xp):
         combined, _ = m.forward(Xp, k, agree_bkt, pos_bkt, lemvec, morph_bkt, feat_bkt, pron_bkt,
-                                 lemvec_dep)
+                                 lemvec_dep, bertvec)
         Z = combined.transpose(1, 0, 2).reshape(n, -1)
         Z = Z - Z.max(1, keepdims=True)
         P = np.exp(Z); P /= P.sum(1, keepdims=True)
@@ -455,7 +483,7 @@ def _numeric_grad_check(use_agree=False, use_dir=False, use_pos=False, use_lemve
     tag = ("+".join([n for n, on in [("agree", use_agree), ("dir", use_dir), ("pos", use_pos),
                                        ("lemvec", use_lemvec), ("morphhash", use_morphhash),
                                        ("feat", use_feat), ("pron", use_pron),
-                                       ("lemvec_dep", use_lemvec_dep)]
+                                       ("lemvec_dep", use_lemvec_dep), ("bertvec", use_bertvec)]
                       if on]) or "plain")
     print(f"[{tag}] worst relative error: {worst:.2e}  (loss0={loss0:.4f})")
     # ⚠ 1e-4 is too strict for a ReLU network: across seeds the worst entry lands EITHER at
@@ -485,9 +513,12 @@ if __name__ == "__main__":
                          use_morphhash=False, use_pron=True)
     _numeric_grad_check(use_agree=False, use_dir=False, use_pos=False, use_lemvec=False,
                          use_morphhash=False, use_lemvec_dep=True)
+    _numeric_grad_check(use_agree=False, use_dir=False, use_pos=False, use_lemvec=False,
+                         use_morphhash=False, use_bertvec=True)
     _numeric_grad_check(use_agree=True, use_dir=True, use_pos=True, use_lemvec=True,
-                         use_morphhash=True, use_feat=True, use_pron=True, use_lemvec_dep=True)
+                         use_morphhash=True, use_feat=True, use_pron=True, use_lemvec_dep=True,
+                         use_bertvec=True)
     for s in range(1, 6):
         _numeric_grad_check(use_agree=True, use_dir=True, use_pos=True, use_lemvec=True,
                              use_morphhash=True, use_feat=True, use_pron=True,
-                             use_lemvec_dep=True, seed=s)
+                             use_lemvec_dep=True, use_bertvec=True, seed=s)

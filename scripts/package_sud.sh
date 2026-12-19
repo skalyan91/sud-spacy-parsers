@@ -338,7 +338,17 @@ for lang in "$@"; do
     #   training_en_gum_tinybert_hash_frozen_mix_s0, seed 0) and sealed by the en_gum branch below.
     # EN_GUM_BASE=training_en_gum_sud_xw_vnrulings6 gets back the 0.2.0 (hash-CNN) arm -- and its 0.2.0
     # version, so pass VERSION=0.2.0 with it.
-    en_gum)       base="${EN_GUM_BASE:-training_en_gum_sud_xw_tinybert}" ;;
+    # ⚠ 2026-10-29: the default moved to the h256 arm (parser hidden layer 256 instead of 128, same frozen
+    # TinyBERT-4L-312D encoder; wheel 0.3.1), built by
+    #   ln -s training_en_gum_tinybert_hash_frozen_mix_h256_s0 training_en_gum_tinybert_h256
+    #   CORPUS_TAG=vnrulings6 bash scripts/build_en_gum_chain.sh tinybert_h256
+    # EN_GUM_BASE=training_en_gum_sud_xw_tinybert gets back the 0.3.0 arm (and its 0.3.0 version).
+    # 2026-11-01: en_gum SHIPS THE DISTILLED ARM (0.3.2, supersedes the never-uploaded 0.3.1): the same frozen TinyBERT student and parser
+    # width, with `parser` trained on gold plus 12 035 teacher-labelled silver documents (training_en_distill/dist_s1) over the vnrulings7 corpus.
+    # Chain: CORPUS_TAG=vnrulings7 CORPUS_SUFFIX=udep_resolved.agreefix SUD_SRC=assets_en_vnrulings7r/en_ewtgum-sud-%s.reported.agreefix.conllu
+    #        bash scripts/build_en_gum_chain.sh dist7   (base: training_en_gum_dist7 = a copy of training_en_distill/dist_s1/model-best)
+    # EN_GUM_BASE=training_en_gum_sud_xw_tinybert_h256 gets back the 0.3.1 arm (and its 0.3.1 version).
+    en_gum)       base="${EN_GUM_BASE:-training_en_gum_sud_xw_dist7}" ;;
     # la ships the ORTHOGRAPHICALLY AUGMENTED chain, not the plain-plus-macron union: one copy of
     # the macronised treebank resampled into a fresh edition style every epoch (macrons, breves,
     # u/v, i/j, æ/œ, sentence-initial capitals). It costs ~0.5 LAS and 2.7 TAG on ordinary input
@@ -393,7 +403,10 @@ for lang in "$@"; do
     # `sud.KoAnalyserEmbed.v1`, so its wheel MUST carry scripts/sud_ko_embed.py and
     # scripts/ko_analyser.py — which the ko --code list below now passes unconditionally, and the
     # missing---code guard in pkg() refuses without.
-    ko)           base=${KO_BASE:-training_ko_eojeol_lemma/model-best} ;;
+    # ⚠ 2026-10-29: the default names the FROZEN bert-ko-small senter chain (wheel 0.3.1), built by
+    #   AN=anbert bash scripts/build_ko_release.sh altstack && AN=anbert bash scripts/build_ko_release.sh senter
+    # on training_ko_analyser_bert_h256_s0. Before this it named the pre-analyser eojeol arm (hazard 2).
+    ko)           base=${KO_BASE:-training_ko_anbert_senter/model-best} ;;
     # lzh ships the punctuation-restored chain and takes its lemmas from a lookup table, so its
     # base is the MORPH arm (there is no trained lemmatizer above it) and it must be packaged
     # against the treebank generation it was trained on. Both are overridable so a differently
@@ -443,7 +456,11 @@ for lang in "$@"; do
     # `training_zh_lemma` is not tidiness: the fall-through is the both-scripts generation, and it
     # is how the id wheel once shipped a generation stale. zh carries no SUD MISC layer, so the
     # lemma arm is the top of its chain.
-    zh)           base="${ZH_BASE:-training_zh_trad_lemma/model-best}" ;;
+    # ⚠ ZH_BASE NAMES THE RELEASED (POST-GRAFT) zh MODEL since 0.3.0: `training_zh_trad_graft_v020` is the unzipped
+    # zh_sud_gsd-0.2.0 asset (the graft is kept in no other directory), so the default no longer names the pre-graft arm
+    # that the XPOS guard refuses. Rebuild it with:  gh release download v0.2.0 -p 'zh_sud_gsd-*.whl'; unzip; cp -R
+    # zh_sud_gsd/zh_sud_gsd-0.2.0 training_zh_trad_graft_v020  (every component but tok2vec/parser comes back byte-identical).
+    zh)           base="${ZH_BASE:-training_zh_trad_graft_v020}" ;;
     # ar names the GRAFTED arm, for the fourth iteration of the same lesson. The v0.2.0 wheel ships
     # the XPOS-downstream tagger -- warm-started, conditioned on UPOS+FEATS, and MOVED behind the
     # morphologiser so it can read them (TAG 89.44 -> 89.71) -- but that release grafted per arm
@@ -504,18 +521,25 @@ case $lang in
        # arm's own predictions, so the rule-vs-trained comparison must be re-run on this arm
        # (eval_sud_reported.py) before this line is trusted.
   en_gum) # the TinyBERT arm packages as 0.3.0 unless the caller names a version; the 0.2.0 arm via EN_GUM_BASE keeps 0.2.0
-       tb_code=""
+       tb_code=""; arm_dir="$base"
        if grep -q 'sud.TinyBertPlusHash.v1' "$base/config.cfg"; then
          # SEAL: torch tok2vec -> numpy twin with weights+vocab inside tok2vec/model (needs torch HERE only; the
          # wheel needs none). Done BEFORE the sud_* surgery so every later step loads the torch-free model.
          $PY scripts/seal_tinybert_tok2vec.py "$base" "$work.seal" >build_sud/en_gum_seal.log 2>&1 \
            || { echo "  en_gum: SEAL FAILED (build_sud/en_gum_seal.log)"; continue; }
          base="$work.seal"; tb_code=",scripts/sud_tinybert_infer.py"
-         [ -z "$VERSION_USER" ] && VERSION=0.3.0
+         if [ -z "$VERSION_USER" ]; then
+           case "$arm_dir" in *dist7*) VERSION=0.3.2 ;; *tinybert_h256*) VERSION=0.3.1 ;; *) VERSION=0.3.0 ;; esac
+         fi
          # Apache-2.0 attribution for the encoder weights + vocab travels INSIDE the model directory
          mkdir -p "$base/NOTICE" && cp third_party/tinybert/LICENSE "$base/NOTICE/TinyBERT-LICENSE-Apache-2.0.txt" \
            && cp third_party/tinybert/NOTICE.txt "$base/NOTICE/TinyBERT-NOTICE.txt" \
            || { echo "  en_gum: TinyBERT NOTICE files missing"; continue; }
+         # the distilled parser (0.3.2+) also owes C4 (ODC-BY) and credits its bert-base-uncased teacher
+         case "$arm_dir" in *dist7*)
+           cp third_party/en_distill/NOTICE.txt "$base/NOTICE/Distillation-NOTICE.txt" \
+             || { echo "  en_gum: distillation NOTICE missing"; continue; } ;;
+         esac
        fi
        $PY scripts/add_sud_reported_rule.py "$base" "$work.rep" --lang en >/dev/null 2>&1
        add_idiom "$work.rep" "$work"
@@ -657,10 +681,32 @@ case $lang in
        # sound because training reads through sud.GoldTokCorpus.v1 and the parser is therefore
        # segmenter-agnostic, and verifiable because every other weight must come back byte-
        # identical (cmp on tok2vec/parser/morphologizer/lemmatizer/tagger `model`):
-       #   gh release download v0.2.0 -R SunflowerAI/sud-spacy-parsers -p 'zh_sud_gsd-*.whl'
+       #   gh release download v0.2.0 -R skalyan91/sud-spacy-parsers -p 'zh_sud_gsd-*.whl'
        #   unzip -q zh_sud_gsd-0.2.0-py3-none-any.whl -d rel
        #   ZH_BASE=rel/zh_sud_gsd/zh_sud_gsd-0.2.0 bash scripts/package_sud.sh zh
-  zh)  $PY scripts/add_zh_script.py "$base" "$work" \
+  zh)  zh_code=""
+       # zh 0.3.0: tok2vec = a FROZEN minirbt-h288 (Apache-2.0) beside the hash-embed CNN, fed SIMPLIFIED characters (the
+       # sealed one-to-one char map), and the parser trained on it (training_zh_bert_t2s_h256_full_s0: gold-preproc LAS
+       # 69.01 -> 70.73). The released tok2vec stays as `tok2vec_tag` for the XPOS tagger, which listens to it; the
+       # morphologiser, lemmatiser and tagger are byte-identical (scripts/swap_lzh_siku_encoder.py asserts it). ZH_BERT=0
+       # packages the 0.2.0 generation (set VERSION=0.2.0 with it). ZH_FP16 = off|word|all storage of the encoder tensors
+       # (default all), ZH_INT8_WORD = row (default) | <group width> | off for the 21 128 x 288 word matrix; compute stays float32.
+       if [ "${ZH_BERT:-1}" != "0" ]; then
+         ZH_BERT_ARM="${ZH_BERT_ARM:-training_zh_bert_t2s_h256_full_s0/model-best}"
+         rm -rf "$work.bert.seal" "$work.bert"
+         $PY scripts/seal_tinybert_tok2vec.py "$ZH_BERT_ARM" "$work.bert.seal" \
+             --fp16 "${ZH_FP16:-all}" --int8-word "${ZH_INT8_WORD:-row}" \
+             --source "hfl/minirbt-h288 (Apache-2.0)" >build_sud/zh_bert_seal.log 2>&1 \
+             || { echo "  zh: SEAL FAILED (build_sud/zh_bert_seal.log)"; continue; }
+         $PY scripts/swap_lzh_siku_encoder.py "$base" "$work.bert.seal" "$work.bert" --import zh_script >build_sud/zh_bert_swap.log 2>&1 \
+             || { echo "  zh: encoder swap FAILED (build_sud/zh_bert_swap.log)"; continue; }
+         base="$work.bert"; zh_code=",scripts/sud_tinybert_infer.py"
+         [ -z "$VERSION_USER" ] && VERSION=0.3.0
+         mkdir -p "$base/NOTICE" && cp third_party/minirbt/LICENSE "$base/NOTICE/MiniRBT-LICENSE-Apache-2.0.txt" \
+           && cp third_party/minirbt/NOTICE.txt "$base/NOTICE/MiniRBT-NOTICE.txt" \
+           || { echo "  zh: MiniRBT NOTICE files missing"; continue; }
+       fi
+       $PY scripts/add_zh_script.py "$base" "$work" \
             --seg models/zh_seg_jbdict_trad --lexicon models/zh_lex_corpus_trad.txt \
             || { echo "  zh: script/segmenter wiring FAILED — skip"; continue; }
        # Vendor the ~6 MB of jieba the BMES channel actually loads and drop the pip requirement.
@@ -670,8 +716,32 @@ case $lang in
        # Saves 36 MB per install; the wheel grows 6 MB. See scripts/vendor_jieba.py.
        $PY scripts/vendor_jieba.py "$work" \
             || { echo "  zh: jieba vendoring FAILED — skip"; continue; }
+       # `[initialize.tokenizer]` still names the superseded pkuseg arm's HOST paths (corpus_zh_pkuseg_simp/userdict.txt, which
+       # the 0.2.0 config carries too). It is read only by `nlp.initialize()`, never at load, and ZhTradTokenizer has no pkuseg,
+       # so the packaged config drops it -- and the HOST-PATH guard in pkg() (hazard 4) stops refusing the arm for it.
+       $PY - "$work" <<'PKUSEG' || { echo "  zh: dropping the legacy [initialize.tokenizer] FAILED — skip"; continue; }
+import pathlib, sys
+from thinc.api import Config
+p = pathlib.Path(sys.argv[1]) / "config.cfg"
+cfg = Config().from_disk(p, interpolate=False)
+blk = cfg.get("initialize", {}).get("tokenizer", {})
+for k in ("pkuseg_model", "pkuseg_user_dict"):
+    blk.pop(k, None)
+if not blk and "tokenizer" in cfg.get("initialize", {}):
+    del cfg["initialize"]["tokenizer"]
+cfg.to_disk(p)
+PKUSEG
+       # ZH_FP16_THINC = off (default: the SHIPPED 0.3.0 is the float32-thinc build) | all | a comma list: store the float32 thinc weights (the two hash-embed CNNs, parser,
+       # morphologiser, lemmatiser, tagger) as float16, ~11 MB unpacked; the loader bundled in sud_tinybert_infer.py upcasts them
+       # and refuses an undeclared or contradicting dtype (scripts/store_thinc_fp16.py). Needs the bundled loader, so ZH_BERT=0 skips it.
+       if [ -n "$zh_code" ] && [ "${ZH_FP16_THINC:-off}" != "off" ]; then
+         zh_fp16_comp=""; [ "${ZH_FP16_THINC:-off}" != "all" ] && zh_fp16_comp="--components ${ZH_FP16_THINC}"
+         $PY scripts/store_thinc_fp16.py "$work" $zh_fp16_comp >build_sud/zh_fp16_thinc.log 2>&1 \
+              || { echo "  zh: fp16 thinc storage FAILED (build_sud/zh_fp16_thinc.log) — skip"; continue; }
+       fi
+       if [ -n "$zh_code" ] && [ -d "$work" ]; then cp -R "$base/NOTICE" "$work/NOTICE"; fi
        pkg zh  "$work" sud_gsd \
-            "scripts/zh_script.py,scripts/char_seg_tokenizer.py,scripts/sa_presegment.py,scripts/sa_presegment_lex.py,scripts/zh_jieba_feature.py" ;;
+            "scripts/zh_script.py,scripts/char_seg_tokenizer.py,scripts/sa_presegment.py,scripts/sa_presegment_lex.py,scripts/zh_jieba_feature.py$zh_code" ;;
        # lzh DOES ship the frame rule for Subject (F 80.0 vs 66.2 trained -- 可/能/欲 carry it;
        # measured on the rule-merged arm, with the lemma layer the wheel ships -- see
        # eval_sud_subject.lzh_rule_arm, without which the rule scores a spurious 0.00),
@@ -715,6 +785,36 @@ case $lang in
          $PY scripts/swap_lzh_mftagger.py "$base" "$work.mft" \
               --donor "${LZH_MFTAGGER_DONOR:-training_lzh_mftagger_adjfix/model-best}" >/dev/null 2>&1 \
               && base="$work.mft" || echo "  lzh: multi-field tagger swap FAILED — keeping the released tagger"
+       fi
+       # 0.3.7 (2026-10-31): the SAME encoder, but `parser` is trained on gold + 76.6 k sentences labelled by a fine-tuned
+       # 12L SikuBERT teacher over the pause-period-rewritten corpus (corpus_lzh_trad_pf; distill/ docs in
+       # docs/release-notes.md). The arm is SEED 2 of the first distilled run, chosen on DEV LAS (78.86; seeds 0/1 78.35/78.19).
+       # 0.3.6 (the non-distilled arm `training_lzh_siku_final_h256_s0`) was built but NEVER uploaded and is superseded.
+       # THE DISTILLED-SIKUBERT ENCODER (0.3.6). `parser` is retrained on a frozen 4L-312D student of SikuBERT beside the
+       # hash CNN (sud.TinyBertPlusHashNumpy.v1, numpy at inference, no torch). The multi-field tagger LISTENS to the old
+       # tok2vec, so the old one stays as `tok2vec_tag` for the tagger alone (swap_lzh_siku_encoder.py; tagger, morphologiser,
+       # sud_shared byte-identical, asserted there). After the mftagger swap above: that swap re-sources the tagger with
+       # `upstream = "tok2vec"`. LZH_SIKU=0 packages the 0.3.5 generation (set VERSION=0.3.5 with it); LZH_SIKU_ARM=training_lzh_siku_final_h256_s0/model-best VERSION=0.3.6 rebuilds the unreleased 0.3.6.
+       lz_code=""
+       if [ "${LZH_SIKU:-1}" != "0" ]; then
+         LZH_SIKU_ARM="${LZH_SIKU_ARM:-training_lzh_distill/dist_s2/model-best}"
+         rm -rf "$work.siku.seal" "$work.siku"
+         # LZH_FP16 = how the STUDENT's tensors are STORED in tok2vec/model (off|word|all; compute stays float32, the choice
+         # is sealed into the weights and the loader refuses a contradiction). `tok2vec_tag`, the old hash-embed CNN, is a
+         # plain thinc model and is always float32. LZH_INT8_WORD = row (default) | <group width, e.g. 52> | off: store the 29 791 x 312
+         # word matrix as int8 with a float16 scale per row / per group of columns (dequantised per gathered row);
+         # `off` keeps it float16 (the 0.3.6 fp16 build, 55.9 MB).
+         $PY scripts/seal_tinybert_tok2vec.py "$LZH_SIKU_ARM" "$work.siku.seal" \
+             --fp16 "${LZH_FP16:-all}" --int8-word "${LZH_INT8_WORD:-row}" \
+             --source "distilled student of SIKU-BERT/sikubert (Apache-2.0), 4L-312D" >build_sud/lzh_siku_seal.log 2>&1 \
+             || { echo "  lzh: SEAL FAILED (build_sud/lzh_siku_seal.log)"; continue; }
+         $PY scripts/swap_lzh_siku_encoder.py "$base" "$work.siku.seal" "$work.siku" >build_sud/lzh_siku_swap.log 2>&1 \
+             || { echo "  lzh: siku encoder swap FAILED (build_sud/lzh_siku_swap.log)"; continue; }
+         base="$work.siku"; lz_code=",scripts/sud_tinybert_infer.py"
+         [ -z "$VERSION_USER" ] && VERSION=0.3.7
+         mkdir -p "$base/NOTICE" && cp third_party/sikubert/LICENSE "$base/NOTICE/SikuBERT-LICENSE-Apache-2.0.txt" \
+           && cp third_party/sikubert/NOTICE.txt "$base/NOTICE/SikuBERT-NOTICE.txt" \
+           || { echo "  lzh: SikuBERT NOTICE files missing"; continue; }
        fi
        $PY scripts/bundle_lzh_charseg.py --src "$base" --seg "${LZH_SEG:-models/lzh_seg_char_trad}" \
             --out "$work.tok" --verify >/dev/null 2>&1 \
@@ -809,8 +909,9 @@ case $lang in
        else
          cp -R "$work.sj" "$work"
        fi
+       if [ -n "$lz_code" ] && [ -d "$work" ]; then cp -R "$base/NOTICE" "$work/NOTICE"; fi
        pkg lzh "$work" sud_kyoto \
-            "$CODE_BASE,$CODE_SHARED,scripts/sud_tagger.py,scripts/lzh_tokenizer.py,scripts/clause_parser.py,scripts/sent_join.py,scripts/lzh_upos_rules.py,scripts/han_lemma_lut.py,scripts/sud_subject_rule.py,scripts/sud_subject_frames.py,scripts/char_seg_tokenizer.py,scripts/sa_presegment.py,scripts/sa_presegment_lex.py,scripts/sud_multifield_tagger.py,scripts/sud_static_channel.py,scripts/sud_feats_embed.py" ;;
+            "$CODE_BASE,$CODE_SHARED,scripts/sud_tagger.py,scripts/lzh_tokenizer.py,scripts/clause_parser.py,scripts/sent_join.py,scripts/lzh_upos_rules.py,scripts/han_lemma_lut.py,scripts/sud_subject_rule.py,scripts/sud_subject_frames.py,scripts/char_seg_tokenizer.py,scripts/sa_presegment.py,scripts/sa_presegment_lex.py,scripts/sud_multifield_tagger.py,scripts/sud_static_channel.py,scripts/sud_feats_embed.py$lz_code" ;;
        # sa: Subject is too sparse to ship (142 train / 14 test); the idiom layer still applies.
        # sa_compound must stay FIRST (the encoder reads MORPH); clause_parser before sud_idiom.
        # sa: the whole front end (CSLiser + de-CSLizer + de-sandhifier + Devanagari rendering)
@@ -863,7 +964,23 @@ case $lang in
        # KO_BASE names an arm that uses them. Inert in a wheel that does not (`ko_analyser` loads
        # its backend lazily, so importing it costs nothing and needs no mecab), and the difference
        # between a working wheel and an E893 on the user's machine in one that does.
-  ko)  pkg ko  "$base" sud_gsd "scripts/sud_ko_embed.py,scripts/ko_analyser.py" ;;
+  ko)  tb_code=""
+       if grep -q 'sud.TinyBertPlusHash.v1' "$base/config.cfg"; then
+         # Same seal as en_gum: torch tok2vec -> numpy twin with weights + the 51 200-entry vocab inside tok2vec/model.
+         # The sealed dir is a COPY of $base, so every other component stays byte-identical (the script asserts it).
+         rm -rf "$work.seal"
+         # KO_FP16 = how the encoder tensors are STORED in tok2vec/model (compute stays float32; the choice is sealed into
+         # the weights' meta and the loader refuses a file that contradicts it). `off` is the 0.3.1 float32 build kept in
+         # build_sud/ko_float32/; the 51 200-entry embedding matrix is most of the 100 MB file.
+         $PY scripts/seal_tinybert_tok2vec.py "$base" "$work.seal" --source "lassl/bert-ko-small (Apache-2.0)" \
+             --fp16 "${KO_FP16:-all}" >build_sud/ko_seal.log 2>&1 || { echo "  ko: SEAL FAILED (build_sud/ko_seal.log)"; continue; }
+         base="$work.seal"; tb_code=",scripts/sud_tinybert_infer.py"
+         [ -z "$VERSION_USER" ] && VERSION=0.3.1
+         mkdir -p "$base/NOTICE" && cp third_party/bert-ko-small/LICENSE "$base/NOTICE/bert-ko-small-LICENSE-Apache-2.0.txt" \
+           && cp third_party/bert-ko-small/NOTICE.txt "$base/NOTICE/bert-ko-small-NOTICE.txt" \
+           || { echo "  ko: bert-ko-small NOTICE files missing"; continue; }
+       fi
+       pkg ko  "$base" sud_gsd "scripts/sud_ko_embed.py,scripts/ko_analyser.py$tb_code" ;;
   *) echo "  unknown lang: $lang" ;;
 esac
 done

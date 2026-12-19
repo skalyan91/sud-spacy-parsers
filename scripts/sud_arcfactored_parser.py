@@ -40,7 +40,7 @@ import sys
 
 import numpy as np
 from spacy.language import Language
-from spacy.tokens import Doc
+from spacy.tokens import Doc, Token
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sud_cle import mst  # noqa: E402
@@ -48,6 +48,17 @@ from sud_joint_biaffine import JointBiaffine  # noqa: E402
 import train_arcfactored as _tr  # noqa: E402
 
 NEG = -1e4
+
+if not Token.has_extension("parse_conf"):
+    # dict, defaulting to None — a caller can always ask; None means "not computed" (e.g. an
+    # empty doc, or a component version that predates this). Per-inference only: never persisted
+    # by to_disk/from_disk, exactly like `Token._.unsandhied` is a runtime write, not a weight.
+    Token.set_extension("parse_conf", default=None)
+
+if not Doc.has_extension("arc_scores"):
+    # (n+1, n+1) float array of the decoder's arc scores, scores[h, d] with node 0 the virtual
+    # root and NEG outside the window -- the matrix CLE ran on. Per-inference, not persisted.
+    Doc.set_extension("arc_scores", default=None)
 
 
 def _window_mask(n, k):
@@ -84,10 +95,12 @@ class ArcFactoredParser:
         if n == 0:
             return doc
         X = self.encoder.predict([doc])[0]
-        heads, labels = self._decode(X, doc)
+        heads, labels, conf = self._decode(X, doc)
+        doc._.arc_scores = self._last_arc_scores
         for i, t in enumerate(doc):
             t.head = doc[i] if heads[i] == 0 else doc[heads[i] - 1]
             t.dep_ = labels[i]
+            t._.parse_conf = conf[i]
         return doc
 
     def _decode(self, X, doc):
@@ -117,6 +130,12 @@ class ArcFactoredParser:
         if meta.get("lemvec") and "lemvec" in P:
             lv = self._lemma_vecs(doc)
             combined = combined + (lv @ P["lemvec"].T)[:, None, :]
+        if meta.get("bertvec") and "bertvec" in P:
+            # HEAD-side, structurally identical to lemvec above but read from its OWN sealed table
+            # (self._bertvec_idx/_bertvec_V, never self._lemvec_idx/_lemvec_V) -- a research channel
+            # (docs/sanskrit-bert-channel.md), never part of any released sa arm.
+            bv = self._bert_vecs(doc)
+            combined = combined + (bv @ P["bertvec"].T)[:, None, :]
         if meta.get("morphhash") and "morphhash" in P:
             mh = _tr.morph_hash_buckets(doc)
             combined = combined + P["morphhash"].T[mh][None, :, :]
@@ -140,9 +159,61 @@ class ArcFactoredParser:
         S, chosen = combined.max(-1), combined.argmax(-1)
         Sq = np.full((n + 1, n + 1), NEG, dtype="float64")
         Sq[:, 1:] = S
+        self._last_arc_scores = Sq
         heads = mst(Sq)[1:]
         label_ids = chosen[heads, np.arange(n)]
-        return heads, [meta["labels"][i] for i in label_ids]
+        conf = self._confidence(S, combined, mask, heads, label_ids)
+        return heads, [meta["labels"][i] for i in label_ids], conf
+
+    def _confidence(self, S, combined, mask, heads, label_ids):
+        """Purely additive, per-inference bootstrap-confidence numbers -- computed from the SAME
+        `S`/`combined`/`mask`/`heads`/`label_ids` the decode above already produced, so this can
+        never change the chosen tree (heads/labels), only annotate it. One dict per token:
+        - `head_margin`: gap between the chosen head's arc+label score and the next-best
+          alternative head for this token (large = the decoder saw one clear winner).
+        - `label_conf`: softmax probability of the chosen label, among labels for the chosen
+          (head, dep) pair only (not renormalised over other heads).
+        - `alt_heads`: up to 3 other head candidates (excluding the chosen one), ranked by `S`,
+          restricted to candidates the window mask actually allowed -- masked-out slots sit at
+          `NEG` and are never offered as an alternative.
+        """
+        n = S.shape[1]
+        out = []
+        for i in range(n):
+            col = S[:, i]
+            h = int(heads[i])
+            chosen_val = float(col[h])
+            col_excl = col.copy()
+            col_excl[h] = -np.inf
+            second = col_excl.max()
+            head_margin = chosen_val - float(second) if np.isfinite(second) else float("inf")
+
+            row = combined[h, i, :]
+            row_max = row.max()
+            probs = np.exp(row - row_max)
+            probs /= probs.sum()
+            label_conf = float(probs[label_ids[i]])
+
+            valid = mask[:, i].copy()
+            valid[h] = False
+            order = np.argsort(-col_excl)
+            alt_heads = []
+            for j in order:
+                if not valid[j]:
+                    continue
+                alt_heads.append({
+                    "head": "ROOT" if j == 0 else int(j - 1),
+                    "score": float(col[j]),
+                })
+                if len(alt_heads) == 3:
+                    break
+
+            out.append({
+                "head_margin": head_margin,
+                "label_conf": label_conf,
+                "alt_heads": alt_heads,
+            })
+        return out
 
     # -- the two lemma-vector lookups read the SEALED table (self._lemvec_idx/_lemvec_V), never a
     # repo path -- see `to_disk`/`from_disk`.
@@ -164,6 +235,18 @@ class ArcFactoredParser:
                 out[i] = self._lemvec_V[j]
         return out
 
+    # -- the sa research bertvec channel reads its OWN sealed table (self._bertvec_idx/_bertvec_V),
+    # kept separate from _lemvec_idx/_lemvec_V so a checkpoint can carry lemvec, bertvec, both or
+    # neither independently -- see to_disk/from_disk.
+    def _bert_vecs(self, doc):
+        dim = self._bertvec_V.shape[1]
+        out = np.zeros((len(doc) + 1, dim), dtype="float32")
+        for i, t in enumerate(doc):
+            j = self._bertvec_idx.get(t.lemma_ or t.text)
+            if j is not None:
+                out[i + 1] = self._bertvec_V[j]
+        return out
+
     def to_disk(self, path, exclude=()):
         out = pathlib.Path(path)
         out.mkdir(parents=True, exist_ok=True)
@@ -176,6 +259,12 @@ class ArcFactoredParser:
                 keys[i] = k
             np.savez_compressed(out / "lemvec.npz", keys=np.array(keys, dtype=object),
                                  vectors=self._lemvec_V)
+        if getattr(self, "_bertvec_idx", None) is not None:
+            keys = [""] * len(self._bertvec_idx)
+            for k, i in self._bertvec_idx.items():
+                keys[i] = k
+            np.savez_compressed(out / "bertvec.npz", keys=np.array(keys, dtype=object),
+                                 vectors=self._bertvec_V)
 
     def from_disk(self, path, exclude=()):
         inp = pathlib.Path(path)
@@ -204,6 +293,14 @@ class ArcFactoredParser:
             self._lemvec_V = d["vectors"].astype("float32")
         else:
             self._lemvec_idx = self._lemvec_V = None
+        bv_path = inp / "bertvec.npz"
+        if bv_path.exists():
+            d = np.load(bv_path, allow_pickle=True)
+            keys = [str(k) for k in d["keys"]]
+            self._bertvec_idx = {k: i for i, k in enumerate(keys)}
+            self._bertvec_V = d["vectors"].astype("float32")
+        else:
+            self._bertvec_idx = self._bertvec_V = None
         return self
 
 

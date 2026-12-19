@@ -23,6 +23,7 @@ HAZARD 4 (docs / CLAUDE.md): `model_path` is a HOST path, serialised verbatim in
 is fine for training here and WRONG for a packaged wheel: before shipping, the weights and
 vocab must be sealed into the component's own `to_disk` bytes and the path replaced.
 """
+import json
 from typing import List
 
 import torch
@@ -79,7 +80,7 @@ class _BertMix(torch.nn.Module):
         return self.proj(self.drop(flat.index_select(0, gather)))
 
 
-def _encode(docs: List[Doc], path: str, max_len: int):
+def _encode(docs: List[Doc], path: str, max_len: int, char_map: dict = None):
     """Return (ids, mask, gather, lengths): padded piece ids, attention mask, the flat position of
     each word's first piece in the padded batch, and the number of words per doc."""
     tok = _tokenizer(path)
@@ -87,6 +88,8 @@ def _encode(docs: List[Doc], path: str, max_len: int):
     chunks = []  # (ids list, first-piece offset per word in that chunk)
     for doc in docs:
         words = [t.text for t in doc]
+        if char_map:  # one-to-one per-character map: the encoder sees e.g. simplified forms, word/piece alignment is untouched
+            words = ["".join(char_map.get(c, c) for c in w) for w in words]
         if not words:
             continue
         enc = tok(words, is_split_into_words=True, add_special_tokens=False)
@@ -121,7 +124,7 @@ def _convert_inputs(model, X, is_train):
 
 
 def _forward(model: Model, docs: List[Doc], is_train: bool):
-    ids, mask, gather, lengths = _encode(docs, model.attrs["model_path"], model.attrs["max_len"])
+    ids, mask, gather, lengths = _encode(docs, model.attrs["model_path"], model.attrs["max_len"], model.attrs.get("char_map"))
     inner = model.layers[0]
     Y, bp_inner = inner((ids, mask, gather), is_train)
 
@@ -135,9 +138,11 @@ def _forward(model: Model, docs: List[Doc], is_train: bool):
 @registry.architectures.register("sud.TinyBertTok2Vec.v1")
 def TinyBertTok2Vec(
     model_path: str, width: int = 0, mix: bool = True, dropout: float = 0.1, max_len: int = 256,
-    freeze: bool = False,
+    freeze: bool = False, char_map: str = "",
 ) -> Model[List[Doc], List[Floats2d]]:
-    """`width = 0` keeps the encoder's own hidden size (312 for TinyBERT-4L)."""
+    """`char_map` is a JSON {char: char} file applied to the words BEFORE word-piece lookup (the hash CNN
+    still reads the original text); the dict is stored in `attrs`, so it travels with the model.
+    `width = 0` keeps the encoder's own hidden size (312 for TinyBERT-4L)."""
     hidden = BertConfig.from_pretrained(model_path).hidden_size
     out = width or hidden
     module = _BertMix(model_path, out, mix, dropout, freeze)
@@ -147,19 +152,21 @@ def TinyBertTok2Vec(
         _forward,
         layers=[wrapper],
         dims={"nO": out},
-        attrs={"model_path": model_path, "max_len": max_len},
+        attrs={"model_path": model_path, "max_len": max_len,
+               "char_map": json.load(open(char_map, encoding="utf8")) if char_map else {}},
     )
 
 
 @registry.architectures.register("sud.TinyBertPlusHash.v1")
 def TinyBertPlusHash(
     embed: Model, encode: Model, model_path: str, width: int = 0, mix: bool = True,
-    dropout: float = 0.1, max_len: int = 256, freeze: bool = False,
+    dropout: float = 0.1, max_len: int = 256, freeze: bool = False, char_map: str = "",
 ) -> Model[List[Doc], List[Floats2d]]:
     """TinyBERT beside spaCy's own hash-embed CNN, concatenated per token.
 
     The CNN reads NORM/PREFIX/SUFFIX/SHAPE, so it still sees the capitalisation an UNCASED encoder
     discards. The listener width downstream is the SUM of the two (312 + the CNN's width).
     """
-    bert = TinyBertTok2Vec(model_path, width=width, mix=mix, dropout=dropout, max_len=max_len, freeze=freeze)
+    bert = TinyBertTok2Vec(model_path, width=width, mix=mix, dropout=dropout, max_len=max_len, freeze=freeze,
+                         char_map=char_map)
     return concatenate(bert, build_Tok2Vec_model(embed, encode))

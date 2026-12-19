@@ -440,8 +440,11 @@ class ClauseParser:
         # Same for the TOKEN-level extensions. `_.unsandhied` (the padapāṭha form, set by the
         # tokeniser's stage B) was silently lost here until the full front end was assembled and
         # every token came out blank — the standing rule for anything that rebuilds a Doc is that it
-        # owns carrying EVERY annotation, not the ones it happens to remember.
-        for attr in ("unsandhied", "translit", "ltranslit"):
+        # owns carrying EVERY annotation, not the ones it happens to remember. `parse_conf` (the
+        # arc-factored decoder's per-inference bootstrap-confidence dict, `sud_arcfactored_parser.py`)
+        # is written by `parser`, which runs BEFORE this component, so it would be silently dropped
+        # here exactly the same way `_.unsandhied` once was.
+        for attr in ("unsandhied", "translit", "ltranslit", "parse_conf"):
             if Token.has_extension(attr):
                 for old, new in zip(doc, out):
                     if getattr(old._, attr):

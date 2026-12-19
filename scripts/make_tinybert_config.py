@@ -10,6 +10,7 @@ Transformer fine-tuning wants a warmed-up, small learning rate and smaller padde
 import argparse
 
 from thinc.api import Config
+from transformers import BertConfig
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
@@ -26,7 +27,7 @@ args = ap.parse_args()
 
 # interpolate=False: the default resolves ${paths.train} to null and breaks CLI path overrides (E913)
 cfg = Config().from_disk(args.base, interpolate=False)
-width = args.width or 312
+width = args.width or BertConfig.from_pretrained(args.model_path).hidden_size  # 312 for TinyBERT-4L
 
 cfg["components"]["tok2vec"]["model"] = {
     "@architectures": "sud.TinyBertTok2Vec.v1",

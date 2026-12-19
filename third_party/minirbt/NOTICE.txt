@@ -1,0 +1,33 @@
+hfl/minirbt-h288 (encoder weights and WordPiece vocabulary)
+===========================================================
+
+The `zh_sud_gsd` wheel (version 0.3.0 and later) contains, inside `tok2vec/model`, the pretrained weights and
+the 21 128-entry WordPiece vocabulary of
+
+    hfl/minirbt-h288 (MiniRBT-H288)
+    https://huggingface.co/hfl/minirbt-h288
+    https://github.com/iflytek/MiniRBT
+    Yao et al., "MiniRBT: A Two-stage Distilled Small Chinese Pre-trained Model", 2023, arXiv:2304.00717.
+    Joint Laboratory of HIT and iFLYTEK Research (HFL).
+
+a 6-layer, 288-dimensional Chinese BERT distilled from RoBERTa-wwm-ext by HFL with the TextBrewer toolkit.
+
+The network is used FROZEN: no weight of it was trained here. Three things differ from the published files, and the
+last is a modification in the sense of Apache-2.0 section 4(b):
+  * the weights are re-implemented for inference in numpy and stored at reduced precision (float16, and the word
+    embedding matrix as int8 with one float16 scale per row), so the numbers are rounded copies of the published ones;
+  * the text the encoder reads is first passed through a fixed one-to-one character map (3 751 traditional characters
+    to their simplified forms; stored in the same file), because the parser did measurably worse on this traditional-script
+    treebank with the traditional forms than with the simplified ones;
+  * a learned mix of its seven hidden states and one scalar were trained on the SUD treebank and are stored beside it.
+
+Licence: Apache License, Version 2.0, as declared on the model card and in the LICENSE file of the MiniRBT
+repository (https://github.com/iflytek/MiniRBT/blob/main/LICENSE), which is copied beside this notice as
+MiniRBT-LICENSE-Apache-2.0.txt.
+
+The repository does not document the encoder's pre-training corpus; the teacher's (RoBERTa-wwm-ext) data is described
+by its own project. The wheel contains the encoder's weights and vocabulary, not that data.
+
+This notice is retained as Apache-2.0 section 4 requires. The rest of the wheel (the parser, tagger, morphologiser
+and lemmatiser weights, the segmenter and the code) is licensed CC BY-SA 4.0, as stated in the wheel's metadata;
+Apache-2.0 material may be combined with it.

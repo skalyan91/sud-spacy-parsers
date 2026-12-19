@@ -474,6 +474,11 @@ LANGS = {
         },
         "window": 50,
         "lemvec_table": "scripts/sa_lemmavec_96.npz",
+        # ⚠ RESEARCH-ONLY, sa's contextual-BERT-vector channel (`--bertvec`, docs/sanskrit-bert-
+        # channel.md). Built by `scripts/build_sa_bertvec.py` from `tanuj437/SanskritBERT` over
+        # LEAK-FREE (train-split-only) Vedic+UFAL text, keyed by LEMMA like `lemvec_table` so it
+        # reuses `lemma_vecs()`/`lemma_vecs_dep()` unchanged. NOT part of any released arm.
+        "bertvec_table": "scripts/sa_bertvec_96.npz",
         "feat_channels": ["Case", "Number", "Gender", "Person"],
         "joint_embed": {
             "arch": "sud.MultiHashEmbedFeats.v1",
@@ -507,6 +512,30 @@ LANGS = {
                 "rows": [5000, 1000, 2500, 2500], "include_static_vectors": False,
             },
         },
+    },
+    # The 0.3.6 arm's own source and corpus: frozen 4L-312D SikuBERT student + hash CNN, scored with
+    # `spacy evaluate --gold-preproc` on corpus_lzh_trad. Use with --student (the encoder is rebuilt
+    # from the source arm's tok2vec config, then trained jointly with the decoder) and --presegment
+    # (gold-preproc scores one gold sentence per example).
+    "lzh_siku_pf": {   # the same arm on corpus_lzh_trad_pf (scripts/pausefix_lzh.py: pause-periods -> commas)
+        "src": "training_lzh_siku_final_h256_s0/model-best",
+        "corpus": ("corpus_lzh_trad_pf/lzh_kyoto-sud-%s."
+                   "relabeled_ext.udep_ruled.punct.rulemerged.spacy"),
+        "window": 50,
+        "lemvec_table": "scripts/lzh_lemmavec_96.npz",
+        "feat_channels": ["xpos_f0", "xpos_f1", "xpos_f2", "xpos_f3"],
+        "joint_embed": None,
+        "student": True,
+    },
+    "lzh_siku": {
+        "src": "training_lzh_siku_final_h256_s0/model-best",
+        "corpus": ("corpus_lzh_trad/lzh_kyoto-sud-%s."
+                   "relabeled_ext.udep_ruled.punct.rulemerged.spacy"),
+        "window": 50,
+        "lemvec_table": "scripts/lzh_lemmavec_96.npz",
+        "feat_channels": ["xpos_f0", "xpos_f1", "xpos_f2", "xpos_f3"],
+        "joint_embed": None,
+        "student": True,
     },
 }
 
@@ -641,6 +670,20 @@ def make_plain(nlp, docs, upstream):
     return out
 
 
+def pred_spans(heads):
+    """Sentence spans implied by a forest: a new sentence starts wherever the root of the tree
+    containing the token changes. `heads` is 1-based, 0 = the virtual root."""
+    n = len(heads)
+    root = []
+    for i in range(n):
+        j = i
+        while heads[j] != 0:
+            j = heads[j] - 1
+        root.append(j)
+    starts = [0] + [i for i in range(1, n) if root[i] != root[i - 1]]
+    return {(st, (starts[k + 1] if k + 1 < len(starts) else n)) for k, st in enumerate(starts)}
+
+
 def window_mask(n, k):
     m = np.zeros((n, n + 1), dtype=bool)
     m[:, 0] = True
@@ -648,6 +691,26 @@ def window_mask(n, k):
     m[:, 1:] = np.abs(idx[:, None] - idx[None, :]) <= k
     np.fill_diagonal(m[:, 1:], False)
     return m
+
+
+_FINAL, _CLOSERS = set("。．.！？!?"), set("」』”’）)》")
+
+
+def barrier_segments(doc):
+    """Segment id per token: a new segment opens after each sentence-final mark and the closing
+    quotes/brackets AND further final marks (。。 is one mark, as `final_pull` requires) that trail it. `--barrier` forbids any head->dependent arc across two segments
+    (the virtual root stays reachable from every segment, so each gets at least one root)."""
+    seg, cur, i, n = [0] * len(doc), 0, 0, len(doc)
+    while i < n:
+        seg[i] = cur
+        if doc[i].text in _FINAL:
+            j = i + 1
+            while j < n and (doc[j].text in _CLOSERS or doc[j].text in _FINAL):
+                seg[j] = cur; j += 1
+            cur += 1; i = j
+        else:
+            i += 1
+    return np.array(seg)
 
 
 class Biaffine:
@@ -734,6 +797,9 @@ def main():
     ap.add_argument("--decay", type=float, default=1.0, help="multiply lr by this each epoch")
     ap.add_argument("--batch", type=int, default=1,
                     help="docs per optimiser step; 1 wastes BLAS throughput")
+    ap.add_argument("--dev-select", action="store_true", dest="dev_select",
+                    help="choose the saved epoch by DEV LAS (not test) and report the test scores at "
+                         "that epoch. Needs the plain scorer: no bias-channel flags.")
     ap.add_argument("--no-dist", action="store_true",
                     help="disable the signed-distance buckets")
     ap.add_argument("--bilstm", action="store_true",
@@ -799,21 +865,53 @@ def main():
                          "pretrained static lemma vector -- the dependent-side counterpart of "
                          "--lemvec, built for la's mod/comp:obl trade (does this dependent word, by "
                          "its own distributional profile, look oblique-like or modifier-like)")
+    ap.add_argument("--bertvec", action="store_true",
+                    help="--joint-label only: add a per-label linear readout of the HEAD's "
+                         "pretrained CONTEXTUAL BERT vector (LANGS[lang]['bertvec_table'], sa "
+                         "research channel from scripts/build_sa_bertvec.py) -- structurally "
+                         "IDENTICAL to --lemvec (same lemma_vecs() lookup, same dlin1-shaped "
+                         "gradient), a SEPARATE parameter/gate so the two can be compared or "
+                         "combined; pass --bertvec-shuffled to read the matched shuffled-control "
+                         "table instead, for the mandatory with-vs-shuffled-control comparison")
+    ap.add_argument("--bertvec-shuffled", action="store_true",
+                    help="with --bertvec: read LANGS[lang]['bertvec_table'] with a "
+                         "'_shuf'-suffixed filename (before the .npz extension) instead of the "
+                         "real one -- the shuffled-control table `build_sa_bertvec.py --shuffle` "
+                         "writes, same shape/norms/parameter count, zero information")
     ap.add_argument("--presegment", action="store_true",
                     help="explode whole docs into one gold SENTENCE per training/eval item, so the "
                          "encoder never carries state across a sentence boundary -- see "
                          "explode_sentences() for why (diagnose_la_longdist.py's finding). Gives up "
                          "self-discovered sentence roots: every item has exactly one root.")
+    ap.add_argument("--barrier", action="store_true",
+                    help="at EVAL, forbid arcs that cross a sentence-final mark (barrier_segments)")
+    ap.add_argument("--test-corpus", default=None, help="score on this .spacy file instead of LANGS[lang]'s test")
+    ap.add_argument("--eval-ckpt", default=None,
+                    help="skip training: load biaffine.npz + encoder.bin from this directory and "
+                         "run one evaluation pass (use with --epochs 1 and the SAME flags as the run)")
     a = ap.parse_args()
     cfg = LANGS[a.lang]
     a.src = a.src or cfg["src"]
     a.window = a.window or cfg["window"]
+    if a.bertvec:
+        bertvec_table_path = cfg["bertvec_table"]
+        if a.bertvec_shuffled:
+            bertvec_table_path = bertvec_table_path[:-len(".npz")] + "_shuf.npz"
+        print(f"  BERTVEC: reading {bertvec_table_path}"
+              + ("  (SHUFFLED CONTROL)" if a.bertvec_shuffled else "  (real table)"), flush=True)
+    if cfg.get("student"):
+        import sud_tinybert_embed  # noqa: F401  (registers sud.TinyBertPlusHash.v1)
     nlp = spacy.load(a.src)
     encoder, upstream = encoder_and_upstream(nlp)
+    # The student encoder reads words only; skip the source arm's tagger unless a bias channel needs it.
+    if cfg.get("student") and not (a.pos or a.feat or a.agreement or a.morphhash or a.lemvec
+                                   or a.lemvec_dep or a.pron or a.bertvec):
+        upstream = []
     print(f"  [{a.lang}] src={a.src} window={a.window}", flush=True)
     print(f"  upstream pipes read before the parser's own input: {upstream}", flush=True)
     tr = load(a.lang, "train", nlp, a.limit or None)
-    te = load(a.lang, "test", nlp, (a.limit // 4) if a.limit else None)
+    te = (list(DocBin().from_disk(a.test_corpus).get_docs(nlp.vocab)) if a.test_corpus
+          else load(a.lang, "test", nlp, (a.limit // 4) if a.limit else None))
     if a.presegment:
         tr, te = explode_sentences(tr), explode_sentences(te)
         print(f"  PRESEGMENT: exploded into {len(tr)} train / {len(te)} test single-sentence items",
@@ -824,7 +922,17 @@ def main():
     print(f"  {len(labs)} deprel labels; window {a.window}", flush=True)
     enc = None
     plain_tr, plain_te = make_plain(nlp, tr, upstream), make_plain(nlp, te, upstream)
-    if a.joint:
+    if cfg.get("student"):
+        # The SAME architecture the transition arm uses, rebuilt FRESH from its config: BERT frozen,
+        # layer mix + scale + hash CNN trainable. Only the objective differs, which is the point.
+        from spacy.util import registry
+        enc = registry.resolve({"m": nlp.config.interpolate()["components"]["tok2vec"]["model"]})["m"]
+        enc.initialize(X=plain_tr[:64])
+        Xtr = Xte = None
+        w = enc.get_dim("nO")
+        print(f"  STUDENT: fresh {enc.name} encoder, width {w}, trained jointly with the decoder "
+              f"(BERT weights frozen)", flush=True)
+    elif a.joint:
         from spacy.util import registry
         from thinc.api import chain as _chain
         embed = build_joint_embed(cfg)
@@ -858,6 +966,14 @@ def main():
         Xtr = batched_predict(encoder, plain_tr)
         Xte = batched_predict(encoder, plain_te)
         w = Xtr[0].shape[1]
+    dev = plain_dev = None
+    if a.dev_select:
+        assert not (a.pos or a.feat or a.agreement or a.morphhash or a.lemvec or a.lemvec_dep
+                    or a.pron or a.bertvec or a.direction), "--dev-select supports the plain scorer only"
+        dev = load(a.lang, "dev", nlp, (a.limit // 4) if a.limit else None)
+        if a.presegment:
+            dev = explode_sentences(dev)
+        plain_dev = make_plain(nlp, dev, upstream)
     if a.joint_label:
         lemvec_dim = 0
         if a.lemvec:
@@ -867,6 +983,10 @@ def main():
         if a.lemvec_dep:
             _, _lvd = load_lemvec_table(cfg["lemvec_table"])
             lemvec_dep_dim = _lvd.shape[1]
+        bertvec_dim = 0
+        if a.bertvec:
+            _, _bv = load_lemvec_table(bertvec_table_path)
+            bertvec_dim = _bv.shape[1]
         # ⚠ THE VOCABULARY MUST BE BUILT (and its order fixed) BEFORE the scorer is constructed --
         # n_bins per feature comes from it -- and from plain_tr, never gold `tr` (see feat_buckets'
         # module note).
@@ -886,7 +1006,8 @@ def main():
                            n_morphhash_bins=(N_MORPHHASH_BINS if a.morphhash else 0),
                            feat_bins=(feat_bins if feat_names else None),
                            n_pron_bins=(N_PRON_BINS if a.pron else 0),
-                           n_lemvec_dep_dim=lemvec_dep_dim)
+                           n_lemvec_dep_dim=lemvec_dep_dim,
+                           n_bertvec_dim=bertvec_dim)
         # ⚠ sud_joint_biaffine.py deliberately keeps float64 (precision for its OWN gradient
         # check); thinc's optimiser and the rest of this file are float32 throughout.
         for kk in m.p:
@@ -901,7 +1022,9 @@ def main():
               + (" + per-label dependent-morph-hash bias" if a.morphhash else "")
               + (f" + per-label bias for each of {feat_names}" if feat_names else "")
               + (" + per-label preverbal-pronoun bias" if a.pron else "")
-              + (" + per-label dependent-lemma-vector bias" if a.lemvec_dep else ""),
+              + (" + per-label dependent-lemma-vector bias" if a.lemvec_dep else "")
+              + (f" + per-label head-BERT-vector bias ({'SHUFFLED CONTROL' if a.bertvec_shuffled else 'real'})"
+                 if a.bertvec else ""),
               flush=True)
     else:
         m = Biaffine(w, a.hidden, len(labs), seed=a.seed)
@@ -946,14 +1069,28 @@ def main():
     if a.joint_label and a.lemvec_dep:
         lemvec_dep_tr = [lemma_vecs_dep(d, cfg["lemvec_table"]) for d in plain_tr]
         lemvec_dep_te = [lemma_vecs_dep(d, cfg["lemvec_table"]) for d in plain_te]
+    bertvec_tr = bertvec_te = None
+    if a.joint_label and a.bertvec:
+        # HEAD-side, same shape/lookup as lemvec -- reuses lemma_vecs() unchanged (bertvec_table_path
+        # is the SHUFFLED-CONTROL filename when --bertvec-shuffled was passed; see its computation
+        # near the top of main()).
+        bertvec_tr = [lemma_vecs(d, bertvec_table_path) for d in plain_tr]
+        bertvec_te = [lemma_vecs(d, bertvec_table_path) for d in plain_te]
     drng = np.random.default_rng(1234 + 7919 * a.seed)
     best = (-1.0, -1)
+    if a.eval_ckpt:
+        ck = pathlib.Path(a.eval_ckpt)
+        z = np.load(ck / "biaffine.npz")
+        for kk in m.p:
+            m.p[kk] = z[kk].astype("float32")
+        enc.from_bytes((ck / "encoder.bin").read_bytes())
+        print(f"  EVAL-ONLY: loaded {ck}; barrier={a.barrier}", flush=True)
     for ep in range(a.epochs):
         opt.learn_rate = a.lr * (a.decay ** ep)
         order = np.random.default_rng(ep + 104729 * a.seed).permutation(len(tr))
         tot = 0.0; t0 = time.time()
         bi = 0
-        while bi < len(order):
+        while bi < len(order) and not a.eval_ckpt:
             chunk = order[bi:bi + a.batch]; bi += a.batch
             c = bi
             if enc is not None:
@@ -975,7 +1112,8 @@ def main():
                     morph_tr[di] if morph_tr is not None else None,
                     feat_tr[di] if feat_tr is not None else None,
                     pron_tr[di] if pron_tr is not None else None,
-                    lemvec_dep_tr[di] if lemvec_dep_tr is not None else None)
+                    lemvec_dep_tr[di] if lemvec_dep_tr is not None else None,
+                    bertvec_tr[di] if bertvec_tr is not None else None)
                 tot += loss / max(n, 1)
                 if bp_enc is not None:
                     dX_b.append(dXin.astype("float32"))
@@ -1027,6 +1165,7 @@ def main():
                       f"({time.time()-t0:.0f}s)", flush=True)
         # ---- evaluate with CLE ----
         uas = las = ntok = 0
+        sp = [0, 0, 0]   # sentence spans: correct, predicted, gold
         Xte_ep = ([enc.predict([pd])[0] for pd in plain_te] if enc is not None else Xte)
         for te_i, (d, X) in enumerate(zip(te, Xte_ep)):
             n = X.shape[0]
@@ -1038,7 +1177,8 @@ def main():
                     morph_te[te_i] if morph_te is not None else None,
                     feat_te[te_i] if feat_te is not None else None,
                     pron_te[te_i] if pron_te is not None else None,
-                    lemvec_dep_te[te_i] if lemvec_dep_te is not None else None)
+                    lemvec_dep_te[te_i] if lemvec_dep_te is not None else None,
+                    bertvec_te[te_i] if bertvec_te is not None else None)
             else:
                 S, *_ = m.arc_scores(X, a.window)      # eval: no dropout
             # `mst` takes a SQUARE matrix over [virtual root | tokens]; arc_scores/decode_scores
@@ -1046,29 +1186,55 @@ def main():
             # never take a head.
             Sq = np.full((n + 1, n + 1), NEG, dtype="float64")
             Sq[:, 1:] = S
+            if a.barrier:
+                sg = barrier_segments(plain_te[te_i])
+                Sq[1:, 1:][sg[:, None] != sg[None, :]] = NEG
             heads = mst(Sq)[1:]
             if a.joint_label:
                 pl = chosen[heads, np.arange(n)]           # the label CHOSEN FOR the winning arc
             else:
                 LS, *_ = m.label_scores(X, heads)
                 pl = LS.argmax(1)
+            ps_, gs_ = pred_spans(heads), {(x.start, x.end) for x in d.sents}
+            sp[0] += len(ps_ & gs_); sp[1] += len(ps_); sp[2] += len(gs_)
             for i, t in enumerate(d):
                 gh_ = 0 if t.head.i == t.i else t.head.i + 1
                 ntok += 1
                 if heads[i] == gh_:
                     uas += 1
                     if labs[pl[i]] == t.dep_: las += 1
+        sp_p, sp_r = sp[0] / max(sp[1], 1), sp[0] / max(sp[2], 1)
+        sents_f = 200 * sp_p * sp_r / max(sp_p + sp_r, 1e-9)
+        crit = las
+        dev_las = None
+        if a.dev_select:
+            du = dl = dn = 0
+            for d, pd in zip(dev, plain_dev):
+                X = enc.predict([pd])[0]; n = X.shape[0]
+                S, chosen = m.decode_scores(X, a.window, None, None, None, None, None, None, None, None)
+                Sq = np.full((n + 1, n + 1), NEG, dtype="float64"); Sq[:, 1:] = S
+                hd = mst(Sq)[1:]; pl = chosen[hd, np.arange(n)]
+                for i, t in enumerate(d):
+                    dn += 1
+                    if hd[i] == (0 if t.head.i == t.i else t.head.i + 1):
+                        du += 1
+                        if labs[pl[i]] == t.dep_: dl += 1
+            dev_las = dl * 100 / dn
+            crit = dev_las
         print(f"  epoch {ep}: loss {tot/len(tr):.4f}   UAS {uas*100/ntok:.2f}   LAS {las*100/ntok:.2f}"
-              f"   (lr {opt.learn_rate:.2e})", flush=True)
-        if a.save and las > best[0]:
-            best = (las, ep)
+              f"   SENTS_F {sents_f:.2f}"
+              + (f"   dev LAS {dev_las:.2f}" if dev_las is not None else "")
+              + f"   (lr {opt.learn_rate:.2e})", flush=True)
+        if a.save and crit > best[0]:
+            best = (crit, ep)
             out = pathlib.Path(a.save); out.mkdir(parents=True, exist_ok=True)
             np.savez(out / "biaffine.npz", **{k: v for k, v in m.p.items()})
             if enc is not None:
                 (out / "encoder.bin").write_bytes(enc.to_bytes())
             (out / "meta.json").write_text(json.dumps(
                 {"lang": a.lang, "src": a.src, "labels": labs, "window": a.window,
-                 "hidden": a.hidden, "epoch": ep, "uas": uas*100/ntok, "las": las*100/ntok,
+                 "hidden": a.hidden, "epoch": ep, "uas": uas*100/ntok, "las": las*100/ntok, "sents_f": sents_f,
+                 "dev_las": dev_las, "dev_select": bool(a.dev_select), "hidden_width": a.hidden,
                  "joint": bool(a.joint), "bilstm": bool(a.bilstm), "presegment": bool(a.presegment),
                  "joint_label": bool(a.joint_label),
                  "agreement": bool(a.joint_label and a.agreement),
@@ -1087,9 +1253,17 @@ def main():
                                 if (a.joint_label and feat_names) else None),
                  "pron": bool(a.joint_label and a.pron),
                  "lemvec_dep": bool(a.joint_label and a.lemvec_dep),
+                 "bertvec": bool(a.joint_label and a.bertvec),
+                 # ⚠ the ACTUAL path read (real or the '_shuf' shuffled-control filename), not just
+                 # cfg's base entry -- seal_sa_arcfactored_bertvec.py reads this back verbatim, the
+                 # same "the checkpoint records what it actually used" discipline lemvec_table
+                 # already follows.
+                 "bertvec_table": bertvec_table_path if (a.joint_label and a.bertvec) else None,
+                 "bertvec_shuffled": bool(a.joint_label and a.bertvec and a.bertvec_shuffled),
                  "joint_embed": cfg["joint_embed"] if a.joint else None,
                  "upstream": upstream}, ensure_ascii=False, indent=1))
-            print(f"    saved -> {a.save} (best LAS {las*100/ntok:.2f})", flush=True)
+            print(f"    saved -> {a.save} (best {'dev' if a.dev_select else 'test'} LAS "
+                  f"{crit if a.dev_select else las*100/ntok:.2f}; test LAS {las*100/ntok:.2f})", flush=True)
 
 
 if __name__ == "__main__":

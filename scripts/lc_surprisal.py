@@ -47,10 +47,10 @@ NEG = -1e9
 
 
 class Hyp:
-    __slots__ = ("cfg", "hx", "lp", "last")
+    __slots__ = ("cfg", "hx", "lp", "last", "prov")
 
-    def __init__(self, cfg, hx, lp, last):
-        self.cfg, self.hx, self.lp, self.last = cfg, hx, lp, last
+    def __init__(self, cfg, hx, lp, last, prov=0):
+        self.cfg, self.hx, self.lp, self.last, self.prov = cfg, hx, lp, last, prov
 
 
 def _stack_row(cfg, wids, vocab):
@@ -84,6 +84,13 @@ def parse_sentence(model, vocab, forms, beam=10, expand=16, lexical_only=False,
     rows, prev_depth, logZ = [], 0.0, 0.0
 
     for t in range(1, n + 1):
+        # Stamp provenance: from here until this word is consumed, every descendant carries the
+        # index of the hypothesis it came from, so the belief that MOVES between analyses over the
+        # word can be measured. `hyps` is sorted by log-probability, so index 0 is the leader.
+        for _i, _h in enumerate(hyps):
+            _h.prov = _i
+        w_prev = torch.softmax(torch.tensor([h.lp for h in hyps]), 0).numpy()
+
         # ---- reduce step (absent only before the first word) -------------------------------
         if t > 1:
             z, hx = _step(model, hyps, wids, vocab)
@@ -109,7 +116,7 @@ def parse_sentence(model, vocab, forms, beam=10, expand=16, lexical_only=False,
                         continue
                     sym = len(vocab.words) + (flat // n_lab) * n_lab + (flat % n_lab)
                     nxt.append(Hyp(cfg, (hx[0][:, i:i+1], hx[1][:, i:i+1]),
-                                   float(top_lp[i, j]), sym))
+                                   float(top_lp[i, j]), sym, h.prov))
             nxt.sort(key=lambda h: -h.lp)
             hyps = nxt[:beam]
             if not hyps:
@@ -146,7 +153,7 @@ def parse_sentence(model, vocab, forms, beam=10, expand=16, lexical_only=False,
                     continue
                 nxt.append(Hyp(cfg, (hx[0][:, i:i+1], hx[1][:, i:i+1]),
                                h.lp + lex_decode_weight * (float(word_lp[i]) + float(sl[i, s])),
-                               wids[t]))
+                               wids[t], h.prov))
         nxt.sort(key=lambda h: -h.lp)
         hyps = nxt[:beam]
         if not hyps:
@@ -160,6 +167,23 @@ def parse_sentence(model, vocab, forms, beam=10, expand=16, lexical_only=False,
         integ = np.array([sum(abs(d - hd) for d, (hd, _) in h.cfg.arcs.items()
                               if d == t or hd == t) for h in hyps], float)
         depth_mean = float(w @ depths)
+        # REVISION. Fold the new beam's posterior back onto the analyses that existed before this
+        # word, then compare with what those analyses were worth beforehand. This is the natural
+        # left-corner analogue of the prefix-replay revision measures: belief moving off an
+        # incrementally committed analysis, which is what a garden path IS.
+        #
+        #   rev_tv      total variation between the two distributions, in [0, 1] -- the fraction of
+        #               belief that changed hands. Not a KL: pruning kills hypotheses outright, so
+        #               a KL would be infinite exactly where revision is largest.
+        #   rev_leader  how much the previous BEST analysis lost. Signed: it can also gain.
+        #   rev_switch  1 when the leading analysis no longer descends from the previous leader.
+        q = np.zeros(len(w_prev))
+        for _h, _p in zip(hyps, w):
+            if _h.prov < len(q):
+                q[_h.prov] += _p
+        rev_tv = float(0.5 * np.abs(q - w_prev).sum()) if t > 1 else 0.0
+        rev_leader = float(w_prev[0] - q[0]) if t > 1 else 0.0
+        rev_switch = float(int(hyps[0].prov != 0)) if t > 1 else 0.0
         if t <= n - 1:                                # the artificial root is not a real token
             rows.append(dict(token=t, form=forms[t - 1],
                              surprisal=surp_bits if not lexical_only else lex_bits,
@@ -167,7 +191,8 @@ def parse_sentence(model, vocab, forms, beam=10, expand=16, lexical_only=False,
                              depth=depth_mean, depth_viterbi=float(depths[0]),
                              open_slots=float(w @ slots), open_slots_viterbi=float(slots[0]),
                              d_depth=depth_mean - prev_depth, integ=float(w @ integ),
-                             beam_entropy=float(-(w * np.log2(np.maximum(w, 1e-12))).sum())))
+                             beam_entropy=float(-(w * np.log2(np.maximum(w, 1e-12))).sum()),
+                             rev_tv=rev_tv, rev_leader=rev_leader, rev_switch=rev_switch))
         prev_depth = depth_mean
 
     best = max((h for h in hyps if h.cfg.terminal), key=lambda h: h.lp, default=None)

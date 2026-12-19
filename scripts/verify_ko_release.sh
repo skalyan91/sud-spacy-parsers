@@ -20,10 +20,10 @@ PY=.venv/bin/python
 # The chain to verify. Defaults to the SENTER chain, which is what ships: it keeps the parser
 # trained on single sentences (74.45 gp LAS against the seg recipe's 72.88) and buys sentence
 # boundaries from a component in front of it instead.
-ARM=${ARM:-training_ko_an_senter/model-best}
-BASE=${BASE:-training_ko_analyser_s2/model-best}
-MORPH_ARM=${MORPH_ARM:-training_ko_an_morph/model-best}
-LEMMA_ARM=${LEMMA_ARM:-training_ko_an_lemma/model-best}
+ARM=${ARM:-training_ko_anbert_senter/model-best}
+BASE=${BASE:-training_ko_analyser_bert_h256_s0/model-best}
+MORPH_ARM=${MORPH_ARM:-training_ko_anbert_morph/model-best}
+LEMMA_ARM=${LEMMA_ARM:-training_ko_anbert_lemma/model-best}
 WHEEL=$(find build_sud/ko -name 'ko_sud_gsd-*.whl' 2>/dev/null | head -1)
 TARGET=${TARGET:-build_sud/ko_install_check}
 MECAB_TARGET=${MECAB_TARGET:-build_sud/ko_mecab_check}
@@ -35,9 +35,15 @@ echo "### 1  frozen components byte-identical (the freeze recipe's own claim)"
 # conditioning it on predicted UPOS+MORPH. Asserting it identical would be asserting the graft did
 # not happen, so it is asserted DIFFERENT instead, and the pipeline order is checked directly.
 for c in tok2vec parser; do
-  cmp -s "$BASE/$c/model" "$ARM/$c/model" \
-    && echo "    $c: identical to the base the parser was measured on" \
-    || { echo "    $c: DIFFERS — the freeze recipe did not hold"; exit 1; }
+  if cmp -s "$BASE/$c/model" "$ARM/$c/model"; then
+    echo "    $c: identical to the base the parser was measured on"
+  elif [ "$c" = tok2vec ] && grep -q 'sud.TinyBertPlusHash.v1' "$ARM/config.cfg" \
+       && MECAB_PATH="${MECAB_PATH:-/opt/homebrew/lib/libmecab.dylib}" $PY scripts/cmp_torch_tok2vec.py "$BASE" "$ARM"; then
+    # a torch pickle re-saves with different container bytes and equal tensors: compare by value
+    echo "    $c: tensor-identical to the base (torch pickle bytes differ by serialisation only)"
+  else
+    echo "    $c: DIFFERS — the freeze recipe did not hold"; exit 1
+  fi
 done
 for c in morphologizer; do
   cmp -s "$MORPH_ARM/$c/model" "$ARM/$c/model" \

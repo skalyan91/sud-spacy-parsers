@@ -27,7 +27,11 @@ PY=.venv/bin/python
 # seg_code registers the TinyBERT tok2vec (when torch is present) so a sourced base with that encoder opens
 CODE="--code scripts/seg_code.py"
 CE=corpus_en_gum_$CORPUS_TAG/en_ewtgum-sud
-TR=$CE-train.relabeled_ext.udep_resolved.spacy; DV=$CE-dev.relabeled_ext.udep_resolved.spacy; TE=$CE-test.relabeled_ext.udep_resolved.spacy
+# CORPUS_SUFFIX / SUD_SRC: the vnrulings7 corpus is `...udep_resolved.agreefix`, and its CoNLL-U (assets_en_vnrulings7/) already carries the
+# Subject / Reported / Shared MISC, so `SUD_SRC='assets_en_vnrulings7/en_ewtgum-sud-%s.relabeled_ext.udep_resolved.agreefix.conllu'` replaces the default.
+CORPUS_SUFFIX=${CORPUS_SUFFIX:-udep_resolved}
+SUD_SRC=${SUD_SRC:-assets/en_ewtgum-sud-%s.relabeled_ext.reported.udep_resolved.conllu}
+TR=$CE-train.relabeled_ext.$CORPUS_SUFFIX.spacy; DV=$CE-dev.relabeled_ext.$CORPUS_SUFFIX.spacy; TE=$CE-test.relabeled_ext.$CORPUS_SUFFIX.spacy
 [ -d training_en_gum_$TAG/model-best ] || { echo "base arm training_en_gum_$TAG/model-best missing: run scripts/build_en_vnrulings.sh $TAG"; exit 1; }
 stage() { echo "=== $(date +%H:%M:%S) $*"; }
 
@@ -57,7 +61,7 @@ stage "SUD corpus (Subject / Reported / Shared hoisted from the reported + udep_
 S=corpus_en_gum_sud_$TAG; mkdir -p "$S" "assets_sud_$TAG"
 for sp in train dev test; do
   h=assets_sud_$TAG/en_gum-$sp.sud.conllu
-  $PY scripts/hoist_sud_gold.py assets/en_ewtgum-sud-$sp.relabeled_ext.reported.udep_resolved.conllu "$h" --keys Subject Reported Shared > /dev/null
+  $PY scripts/hoist_sud_gold.py "$(printf "$SUD_SRC" "$sp")" "$h" --keys Subject Reported Shared > /dev/null
   $PY -m spacy convert "$h" "$S/" --converter conllu -n 10 > /dev/null
   mv "$S/en_gum-$sp.sud.spacy" "$S/$sp.spacy"
 done

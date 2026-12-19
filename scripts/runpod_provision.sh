@@ -13,7 +13,7 @@
 # Usage (on the pod):  bash /workspace/runpod_provision.sh
 set -uo pipefail
 ROOT=${ROOT:-/workspace/SUD-spaCy}
-REPO=${REPO:-https://github.com/SunflowerAI/sud-spacy-parsers.git}
+REPO=${REPO:-https://github.com/skalyan91/sud-spacy-parsers.git}
 BRANCH=${BRANCH:-en-ewt-gum}
 LOGS=${LOGS:-/workspace/logs}
 export DEBIAN_FRONTEND=noninteractive

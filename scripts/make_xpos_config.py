@@ -230,6 +230,11 @@ def _upstream_width(source_model):
     """The shared encoder's output width -- what a Tok2VecListener must declare."""
     cfg = Config().from_disk(f"{source_model}/config.cfg", interpolate=False)
     model = cfg["components"]["tok2vec"]["model"]
+    if "TinyBert" in model["@architectures"]:
+        # `width = 0` there means "the encoder's own hidden size" and the CNN's `encode.width` is only one
+        # branch of the concatenation, so neither is the listener width (352 for bert-ko-small + 96 CNN,
+        # 408 for TinyBERT-4L + 96). The source's own tagger listener declares the real one.
+        return int(cfg["components"]["tagger"]["model"]["tok2vec"]["width"])
     if "width" in model:                      # spacy.HashEmbedCNN.v2
         return int(model["width"])
     return int(model["encode"]["width"])      # spacy.Tok2Vec.v2
