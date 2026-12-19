@@ -85,6 +85,15 @@ assets_dcs/
 # derived CSLiser training pairs (regenerate with make_samhita_pairs.py / dcs_to_samhita.py)
 data_samhita/
 
+# Fetched public-domain epic translations (Gutenberg), large external text, not project-authored.
+# Re-fetch with: curl -sL -o assets_epic_translations/griffith_ramayana_pg24869.txt \
+#     https://www.gutenberg.org/cache/epub/24869/pg24869.txt
+assets_epic_translations/
+
+# Silver CoNLL-U from the sa pipeline run over raw DCS epic text (annotate_dcs_epic.py) —
+# regenerable output, not gold data.
+assets_dcs_silver/
+
 # Latin vowel lengths: neither table is ours to redistribute (see NOTICE.md).
 # The Morpheus cache normally lives in ~/.cache/sud-spacy/, but $LA_MORPHEUS_TABLE can put
 # it anywhere — including here, which is what this line is for.
@@ -204,3 +213,50 @@ assets_typ/
 assets_provo/
 metrics/en/provo_*.tsv
 metrics/en/lc_en_test_surprisal*.tsv
+
+# API keys for local scripts (TypeSafe/Jev, OpenRouter) -- never commit
+.env
+
+# ---- Local-only data and run output, added 2026-12-19 -------------------------------------------
+# Kept on disk, out of the repo: large, regenerable, or third-party text. Files already tracked stay tracked.
+.DS_Store
+/*.out
+/*.err
+/*.bak
+/eval_sa_*.txt
+logs_*/
+# trained arms are also reached through symlinks, which `training_*/` does not match
+training_*
+/lzh_trad_tok2vec.bin
+# treebank copies, relabelled working corpora and external text
+assets/en_ewtgum-sud-*.udep_*.conllu
+assets_ar/
+assets_bible/
+assets_cbdb/
+assets_en_vnr*/
+assets_generic*/
+assets_ml/
+assets_sud_*/
+assets_ta/
+assets_te/
+silver_lzh/
+distill/*/silver*/
+# pre-transform backups
+backup_*/
+# vectors, lemma corpora and segmenter pairs
+release_vectors*/
+vectors_ft/
+vectors_la_lemma_ppmi.vec
+vectors_lzh_siku96*/
+scripts/sa_bertvec_*.npz
+corpus_la_lemmas.txt
+corpus_sa_lemmas_leakfree.txt
+data_seg_*/
+# label sets written by init_aug_labels.py (labels_config_*/ are build inputs and are committed)
+labels_*/
+!labels_config_*/
+# derived lzh clause-linking data (scripts/build_*crossunit*, build_*sikubert*)
+gold/lzh_crossunit_variant_*
+gold/lzh_cross_unit_residue_resolved.json
+gold/lzh_*sikubert*.json
+gold/lzh_*_with_vecs.json
