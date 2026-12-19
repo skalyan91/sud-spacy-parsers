@@ -1,5 +1,8 @@
 # Sanskrit-BERT contextual-vector channel for the arc-factored decoder (EXPLORATORY, unreleased)
 
+⚠ **Every arm here ran on bare-word docs, without NORM or `Compound`** (`sanskrit.md`, "Which parser"): internally fair, but
+not evidence about a parser with correct inputs.
+
 **Status: draft, uncommitted.** Everything in this file lives in new scripts/directories
 (`scripts/build_sa_bertvec.py`, `scripts/seal_sa_arcfactored_bertvec.py`,
 `scripts/eval_sa_arcfactored_bertvec.py`, `training_sa_arcfactored_bertvec_{baseline,real,shuf}/`,

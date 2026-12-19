@@ -113,6 +113,12 @@ class CompoundCorpus(Corpus):
             for pred_tok, ref_tok in zip(eg.predicted, reference):
                 if ref_tok.morph.get("Compound"):
                     pred_tok.set_morph("Compound=Yes")
+        # Publish the decision where the TOKENISER publishes it, so `sa_compound` and `clause_parser`
+        # defer to it as they do on raw text. Otherwise sa_compound re-derives the feature from
+        # adjacency over gold tokens: 1 419 false Compound=Yes and 282 lost on the Vedic test, worth
+        # 4.7 POS and 6.7 MORPH of pure harness error in every full-pipeline score (2026-12-20).
+        if len(eg.predicted) == len(reference) and Doc.has_extension("compound_flags"):
+            eg.predicted._.compound_flags = [bool(t.morph.get("Compound")) for t in reference]
         return eg
 
 

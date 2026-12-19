@@ -1695,3 +1695,22 @@ a layer mix is a frozen-feature device; a fine-tuned encoder adapts each layer i
   inside a decaying schedule is not a plateau.
 * **Single seed per arm.** The 1.5-LAS gap over the base is ~15 of its seed sd, but the spread across seeds of the frozen arm is
   unmeasured, and the mix-over-last gap (0.6) is small enough that one seed each cannot establish it.
+
+## Pruning heads by morphology, and enforcing clause contiguity, buy nothing (sa, 2026-12-20)
+
+Measured on the 0.4.2 weights with correct inputs (Vedic test LAS 57.67 against the labels it was trained on).
+
+**Hard pruning.** A morphology-only arc model cuts the candidate heads from 13.6 to 6.6 per token and keeps 98.6 % of gold
+heads: LAS +0.22. The parser was not choosing the heads that were removed. The SAME model added as a score is worth about a point
+after retraining (`docs/sanskrit.md`). Morphology ranks the survivors; it does not need to exclude anything.
+
+**Clause contiguity.** The premise is true: 95.9 % of finite-verb subtrees in the gold test trees are contiguous, 98.3 % for
+`mod@relcl`, and about 90 % of crossing arcs have no intruder from another clause. Enforcing it by local search over the arc scores, at
+any penalty, with predicted OR gold finite verbs, moves LAS by 0.02 at most. The parser already violates it about as rarely as gold does (63 of
+1 321 predicted clauses against 43 of 1 044), so its clauses are well formed and sometimes wrong. The ceiling is low too: handing it
+the gold clause SPANS is worth +1.0 LAS, and spans plus clause heads +1.9. Same lesson as the compound-internal-head
+constraint: count how often the parser breaks the rule before building the mask.
+
+⚠ **Earlier sa arc-factored results in this file ran on degraded inputs** (bare-word docs: no NORM, no `Compound`): masked-LM
+pretraining, `--lemvec-dep` and the BERT-vector channel. Their controls shared the defect, so each comparison is internally
+fair, but none says what the intervention does for a parser whose inputs are right.

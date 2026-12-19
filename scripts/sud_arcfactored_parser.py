@@ -3,8 +3,8 @@
 measured all session in `train_arcfactored.py`, wrapped as an ORDINARY spaCy pipe component so a
 trained checkpoint can actually ship in a wheel, rather than only being runnable as a standalone
 research script via `analyse_arcfactored.py`. First release target: Sanskrit
-(`sa_arcfactored_full`, +6.26 LAS over the shipped transition arm's own official release figure --
-see CLAUDE.md/docs/sanskrit.md for the comparison this replaces).
+(`docs/sanskrit.md`, "Which parser", has the comparison with the transition arm; the figure that
+stood here was measured on starved inputs and is withdrawn).
 
 WHY A NEW COMPONENT, NOT A DROP-IN REPLACEMENT OF `spacy.TransitionBasedParser.v2`. This decoder's
 forward pass (JointBiaffine) and its decode step (`sud_cle.mst`, Chu-Liu/Edmonds over the WHOLE
@@ -40,14 +40,35 @@ import sys
 
 import numpy as np
 from spacy.language import Language
+from spacy.pipeline.dep_parser import parser_score
 from spacy.tokens import Doc, Token
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sud_cle import mst  # noqa: E402
 from sud_joint_biaffine import JointBiaffine  # noqa: E402
+from sud_morph_pair import MorphPair  # noqa: E402
 import train_arcfactored as _tr  # noqa: E402
 
 NEG = -1e4
+
+# The decoder scores every (head, dependent, label) triple of what it is given, so memory and time are
+# QUADRATIC in its length: one 12 000-character sa call took 7.5 GB and a minute (2026-12-20; CLAUDE.md
+# hazard 10). Longer docs are decoded in consecutive spans of at most this many tokens. Training items
+# are single sentences far shorter than this, so nothing the model was trained to read is affected.
+MAX_SPAN = 300
+
+
+def _spans(doc, limit=MAX_SPAN):
+    """Consecutive (start, end) covering `doc`, each <= limit tokens, cut after punctuation where the
+    second half of the window has any and at the limit where it does not."""
+    out, a, n = [], 0, len(doc)
+    while n - a > limit:
+        cut = next((i + 1 for i in range(a + limit - 1, a + limit // 2, -1)
+                    if not any(c.isalnum() for c in doc[i].text) and doc[i].text != "_"), a + limit)
+        out.append((a, cut))
+        a = cut
+    out.append((a, n))
+    return out
 
 if not Token.has_extension("parse_conf"):
     # dict, defaulting to None — a caller can always ask; None means "not computed" (e.g. an
@@ -85,6 +106,11 @@ class ArcFactoredParser:
         self.P = None
         self.encoder = None
         self.upstream = None
+        self.morph_pair = None          # optional second scorer; None on checkpoints without one
+
+    def score(self, examples, **kwargs):
+        """spaCy's own parser scorer. Without this `nlp.evaluate` omitted dep_uas/dep_las silently."""
+        return parser_score(examples, **kwargs)
 
     def __call__(self, doc):
         if self.meta is None:
@@ -95,8 +121,21 @@ class ArcFactoredParser:
         if n == 0:
             return doc
         X = self.encoder.predict([doc])[0]
-        heads, labels, conf = self._decode(X, doc)
-        doc._.arc_scores = self._last_arc_scores
+        spans = _spans(doc)
+        if len(spans) == 1:
+            heads, labels, conf = self._decode(X, doc)
+            doc._.arc_scores = self._last_arc_scores
+        else:                               # arc_scores stays None: there is no whole-doc matrix
+            heads, labels, conf = [], [], []
+            for a, b in spans:
+                h, lab, c = self._decode(X[a:b], doc[a:b])
+                heads += [0 if x == 0 else int(x) + a for x in h]
+                labels += lab
+                for e in c:                 # alternative heads are doc indices, like the heads
+                    for alt in e["alt_heads"]:
+                        if alt["head"] != "ROOT":
+                            alt["head"] += a
+                conf += c
         for i, t in enumerate(doc):
             t.head = doc[i] if heads[i] == 0 else doc[heads[i] - 1]
             t.dep_ = labels[i]
@@ -105,7 +144,7 @@ class ArcFactoredParser:
 
     def _decode(self, X, doc):
         """The JointBiaffine forward pass + CLE decode, reimplemented against the loaded weight
-        dict -- MUST STAY IN SYNC with `sud_joint_biaffine.JointBiaffine.forward`/`decode_scores`
+        dict (`doc` may be a Span: only iteration and len are used) -- MUST STAY IN SYNC with `sud_joint_biaffine.JointBiaffine.forward`/`decode_scores`
         and with `analyse_arcfactored.py`'s `predict_from_X_joint_label`, which this mirrors."""
         meta, P = self.meta, self.P
         n = X.shape[0]
@@ -154,6 +193,8 @@ class ArcFactoredParser:
         if meta.get("lemvec_dep") and "lemvec_dep" in P:
             lvd = self._lemma_vecs_dep(doc)
             combined = combined + (lvd @ P["lemvec_dep"].T)[None, :, :]
+        if self.morph_pair is not None and self.morph_pair.scale:
+            combined = combined + self.morph_pair.scale * self.morph_pair.logits(doc, meta["window"])
         mask = _window_mask(n, meta["window"]).T
         combined = np.where(mask[:, :, None], combined, NEG)
         S, chosen = combined.max(-1), combined.argmax(-1)
@@ -265,6 +306,8 @@ class ArcFactoredParser:
                 keys[i] = k
             np.savez_compressed(out / "bertvec.npz", keys=np.array(keys, dtype=object),
                                  vectors=self._bertvec_V)
+        if self.morph_pair is not None:
+            self.morph_pair.to_disk(out / "morph_pair.npz")
 
     def from_disk(self, path, exclude=()):
         inp = pathlib.Path(path)
@@ -301,6 +344,13 @@ class ArcFactoredParser:
             self._bertvec_V = d["vectors"].astype("float32")
         else:
             self._bertvec_idx = self._bertvec_V = None
+        # The meta says whether there must be one, so a lost file cannot pass as a model without it.
+        mp_path = inp / "morph_pair.npz"
+        self.morph_pair = MorphPair.from_disk(mp_path) if mp_path.exists() else None
+        if self.meta.get("morph_pair") and self.morph_pair is None:
+            raise ValueError(f"{self.name}: meta.json names a morph_pair scorer but {mp_path} is missing")
+        if self.morph_pair is not None and self.morph_pair.labels != self.meta["labels"]:
+            raise ValueError(f"{self.name}: morph_pair label order differs from that of the parser")
         return self
 
 

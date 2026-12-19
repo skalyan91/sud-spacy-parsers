@@ -22,6 +22,13 @@ gh release view v0.3.0 --json assets -q '.assets[] | "\(.name)  \(.updatedAt)"'
 ⚠ **Re-derive this page rather than trusting it.** It goes stale faster than anything else in the
 repo — sa shipped 0.3.0 within a day of it last being written.
 
+## Built, not released
+
+**`sa` 0.5.0** (local build, 2026-12-20): the arc-factored parser retrained on the tokeniser's NORM and `Compound` and on the current
+label set, with a morphology-pair scorer. Raw-text LAS 51.73 → 54.60 (this seed), and the eleven subtypes that 0.4.0-0.4.2 lost
+(`mod@instr`, `comp:obl@goal`, …) are back. Also fixes `clause_parser` skipping the lemmatiser and the 7.5 GB long-call peak, both
+present in 0.4.2. `tok2vec`, `tagger`, `morphologizer` and `lemmatizer` are unchanged. See `sanskrit.md`, "Which parser".
+
 ## Current state
 
 | release | wheels |

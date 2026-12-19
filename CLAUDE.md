@@ -146,13 +146,14 @@ top of the distance prior: Case/Number/Gender agreement, head-precedes/follows d
 UPOS, dep UPOS) compatibility, a head static-lemma-vector readout, and one independent bias per
 morphological feature (Case, Number, Gender, Person). Measured through the FULL deployed pipeline (`sa_compound`,
 `clause_parser`, `sa_deva`, `sud_reported_rule`, `sud_idiom` all included, not just the bare parser):
-LAS 52.99 against the RETIRED transition arm's 44.69 on the SAME test set, gap **+8.30** — the
-DECISIVE result across three languages this decoder was tried on (`docs/sanskrit.md` has the
-comparison against la and lzh, where it did NOT yet beat the transition parser and so was not
-shipped). One measured, disclosed cost: `clause_parser`'s post-parse per-clause re-parse costs the
-new arm MORE than the old one (LAS 54.80 -> 52.99, -1.81) where the transition arm barely moved
-(44.55 -> 44.69, +0.14) — a real asymmetry, not yet root-caused, that does not change the shipping
-decision but is worth a follow-up look. `sud_arcfactored_parser.py` is a new spaCy pipe wrapper
+⚠ **the "+8.30 LAS over the transition arm" this paragraph used to claim is WITHDRAWN (2026-12-20)**: both
+parsers were scored on docs built from bare words, without the NORM and `Compound` the tokeniser
+supplies, and the new arm was trained that way on a SUPERSEDED label set (so 0.4.0–0.4.2 also lack eleven
+subtypes such as `mod@instr`). Equalised, end to end from raw text, the released 0.4.2 is
+BEHIND the transition arm (51.7 against 53.3). The arm that replaces it, BUILT AND NOT RELEASED, is retrained
+on the right inputs with a morphology-pair scorer: **54.7**, three seeds each, every seed above every
+transition seed (`docs/sanskrit.md`, "Which parser"). The -1.81 that `clause_parser` cost the new arm was its
+re-parse skipping the LEMMATISER; fixed, and it now costs 0.00. `sud_arcfactored_parser.py` is a new spaCy pipe wrapper
 (the decoder's forward/decode pass is hand-rolled numpy, not a thinc `Model`), sealing every weight
 it reads — including the lemma-vector table, a repo-relative path at build time — into its own
 `to_disk`/`from_disk` bytes (CLAUDE.md hazard 4), verified by installing the wheel into a clean venv
@@ -499,6 +500,12 @@ value**, not as missing — writing `_` for tokens with no gold taught the sandh
    one style is sampled per document for the whole run and the run looks normal. Use `-1`, add
    `shuffle = true` to the reader (the loop stops shuffling), and collect labels with
    `init_aug_labels.py` — a missing edit-tree label does not raise, it teaches label 0.
+12. **`Doc(vocab, words=...)` DELETES WHAT THE TOKENISER SUPPLIES, and every number still prints.** For sa
+    that is NORM (the analyser's lookup key), `Compound`, and `doc._.compound_flags`. Found 2026-12-20 in the
+    arc-factored trainer, its analyser, two MISC evaluators and the full-pipeline scorers, where it trained a
+    released parser on degraded tags, faked an 8-point win and then faked a 20-point `Reported` regression. Use
+    `sud.NormCorpus.v1`, `train_arcfactored.input_doc` or `sa_eval_inputs.stamp`. The check that catches it:
+    compare the UPSTREAM tag accuracy of the harness with the documented one before reading its LAS.
 10. **A per-sentence metric cannot see a cost that is linear in the length of the CALL.** Every
     number in this repo is computed sentence by sentence, so a tokeniser that batched its whole
     input into one `predict` looked healthy for four languages while costing 10-14 kB per character

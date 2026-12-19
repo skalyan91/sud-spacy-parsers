@@ -467,11 +467,16 @@ LANGS = {
     },
     "sa": {
         "src": "training_sa_mp2_sub_s1/model-best",       # SA_BASE in package_sud.sh
+        # ⚠ THE TRANSITION ARM'S OWN CORPUS (training_sa_mp2_sub_s1/config.cfg), not `corpus_sa_mwt_rl2`,
+        # which this named until 2026-12-20 and which is wrong twice over: it predates the subtype
+        # restoration (8 249 training labels: mod@instr, comp:obl@goal, ...) and it carries no NORM.
         "corpus": {
-            "train": "corpus_sa_mwt_rl2/train.csl_mwt.spacy",
-            "dev": "corpus_sa_mwt_rl2/sa_vedic-sud-dev.relabeled_ext.csl_mwt.spacy",
-            "test": "corpus_sa_mwt_rl2/sa_vedic-sud-test.relabeled_ext.csl_mwt.spacy",
+            "train": "corpus_sa_mwt_rl2_norm_new/train.csl_mwt.spacy",
+            "dev": "corpus_sa_mwt_rl2_norm_new/sa_vedic-sud-dev.relabeled_ext.csl_mwt.spacy",
+            "test": "corpus_sa_mwt_rl2_norm_new/sa_vedic-sud-test.relabeled_ext.csl_mwt.spacy",
         },
+        # What the deployed tokeniser writes on every token BEFORE the pipeline runs. See input_doc().
+        "tokeniser_inputs": ("NORM", "Compound"),
         "window": 50,
         "lemvec_table": "scripts/sa_lemmavec_96.npz",
         # ⚠ RESEARCH-ONLY, sa's contextual-BERT-vector channel (`--bertvec`, docs/sanskrit-bert-
@@ -658,13 +663,43 @@ def batched_predict(encoder, plain_docs, batch=64):
     return out
 
 
-def make_plain(nlp, docs, upstream):
+def input_doc(nlp, gold, inputs=()):
+    """The doc the deployed TOKENISER would hand the pipeline: the gold words plus whatever else the
+    tokeniser supplies (`LANGS[lang]["tokeniser_inputs"]`).
+
+    ⚠ FOR SANSKRIT BARE WORDS ARE NOT ENOUGH, and nothing raises. `sud.AnalyserFeatsEmbed.v1` keys its
+    candidate sets on NORM (the padapatha) and the encoder reads `Compound` from MORPH; without them
+    every upstream tag degrades (Vedic test: MORPH 80.8 -> 67.5, lemma 88.5 -> 79.3). Until 2026-12-20
+    this file and analyse_arcfactored.py built bare-word docs, so the shipped sa parser was TRAINED on
+    those tags and its transition baseline was SCORED on them. MORPH is set only where there is a value:
+    an empty MORPH and an unset one are different inputs (CLAUDE.md).
+    """
+    doc = Doc(nlp.vocab, words=[t.text for t in gold])
+    if "NORM" in inputs:
+        for p, g in zip(doc, gold):
+            p.norm_ = g.norm_
+    if "Compound" in inputs:
+        for p, g in zip(doc, gold):
+            if g.morph.get("Compound"):
+                p.set_morph("Compound=Yes")
+    return doc
+
+
+def check_inputs(docs, inputs, what):
+    """Refuse a corpus that cannot supply what the tokeniser does: NORM defaults to lower(ORTH), so a
+    corpus built without it loads and trains exactly like one that has it."""
+    if "NORM" in inputs and all(t.norm_ == t.text.lower() for d in docs for t in d):
+        raise SystemExit(f"{what}: every NORM equals lower(ORTH), but this language's tokeniser supplies "
+                         f"a real one. Use a corpus built by scripts/make_norm_corpus.py.")
+
+
+def make_plain(nlp, docs, upstream, inputs=()):
     """Docs carrying the SAME upstream annotation `vectors()` relies on -- needed by --joint, whose
     fresh embed layer reads MORPH/LEMMA off these docs directly rather than through a frozen
     encoder's forward pass."""
     out = []
     for d in docs:
-        pd = Doc(nlp.vocab, words=[t.text for t in d])
+        pd = input_doc(nlp, d, inputs)
         annotate_upstream(nlp, pd, upstream)
         out.append(pd)
     return out
@@ -921,7 +956,10 @@ def main():
     li = {l: i for i, l in enumerate(labs)}
     print(f"  {len(labs)} deprel labels; window {a.window}", flush=True)
     enc = None
-    plain_tr, plain_te = make_plain(nlp, tr, upstream), make_plain(nlp, te, upstream)
+    inputs = cfg.get("tokeniser_inputs", ())
+    check_inputs(tr, inputs, "train")
+    check_inputs(te, inputs, "test")
+    plain_tr, plain_te = make_plain(nlp, tr, upstream, inputs), make_plain(nlp, te, upstream, inputs)
     if cfg.get("student"):
         # The SAME architecture the transition arm uses, rebuilt FRESH from its config: BERT frozen,
         # layer mix + scale + hash CNN trainable. Only the objective differs, which is the point.
@@ -968,12 +1006,12 @@ def main():
         w = Xtr[0].shape[1]
     dev = plain_dev = None
     if a.dev_select:
-        assert not (a.pos or a.feat or a.agreement or a.morphhash or a.lemvec or a.lemvec_dep
-                    or a.pron or a.bertvec or a.direction), "--dev-select supports the plain scorer only"
+        assert a.joint_label and enc is not None, "--dev-select needs --joint-label and a trained encoder"
         dev = load(a.lang, "dev", nlp, (a.limit // 4) if a.limit else None)
         if a.presegment:
             dev = explode_sentences(dev)
-        plain_dev = make_plain(nlp, dev, upstream)
+        check_inputs(dev, inputs, "dev")
+        plain_dev = make_plain(nlp, dev, upstream, inputs)
     if a.joint_label:
         lemvec_dim = 0
         if a.lemvec:
@@ -1076,6 +1114,19 @@ def main():
         # near the top of main()).
         bertvec_tr = [lemma_vecs(d, bertvec_table_path) for d in plain_tr]
         bertvec_te = [lemma_vecs(d, bertvec_table_path) for d in plain_te]
+    # Every per-doc bias input for dev, in decode_scores' own argument order.
+    dev_x = None
+    if a.dev_select:
+        dev_x = [(agreement_buckets(d) if a.agreement else None,
+                  pos_buckets(d) if a.pos else None,
+                  lemma_vecs(d, cfg["lemvec_table"]) if a.lemvec else None,
+                  morph_hash_buckets(d) if a.morphhash else None,
+                  ({name: feat_buckets(d, name, feat_vocab_idx[name]) for name in feat_names}
+                   if feat_names else None),
+                  preverbal_buckets(d, a.window) if a.pron else None,
+                  lemma_vecs_dep(d, cfg["lemvec_table"]) if a.lemvec_dep else None,
+                  lemma_vecs(d, bertvec_table_path) if a.bertvec else None)
+                 for d in plain_dev]
     drng = np.random.default_rng(1234 + 7919 * a.seed)
     best = (-1.0, -1)
     if a.eval_ckpt:
@@ -1209,9 +1260,9 @@ def main():
         dev_las = None
         if a.dev_select:
             du = dl = dn = 0
-            for d, pd in zip(dev, plain_dev):
+            for d, pd, dx in zip(dev, plain_dev, dev_x):
                 X = enc.predict([pd])[0]; n = X.shape[0]
-                S, chosen = m.decode_scores(X, a.window, None, None, None, None, None, None, None, None)
+                S, chosen = m.decode_scores(X, a.window, *dx)
                 Sq = np.full((n + 1, n + 1), NEG, dtype="float64"); Sq[:, 1:] = S
                 hd = mst(Sq)[1:]; pl = chosen[hd, np.arange(n)]
                 for i, t in enumerate(d):
@@ -1261,7 +1312,10 @@ def main():
                  "bertvec_table": bertvec_table_path if (a.joint_label and a.bertvec) else None,
                  "bertvec_shuffled": bool(a.joint_label and a.bertvec and a.bertvec_shuffled),
                  "joint_embed": cfg["joint_embed"] if a.joint else None,
-                 "upstream": upstream}, ensure_ascii=False, indent=1))
+                 "upstream": upstream, "tokeniser_inputs": list(inputs), "corpus": cfg["corpus"],
+                 # The whole invocation: a meta without lr/decay/batch/dropout cost four failed
+                 # reproductions once (NEGATIVE-RESULTS.md).
+                 "train_args": vars(a)}, ensure_ascii=False, indent=1))
             print(f"    saved -> {a.save} (best {'dev' if a.dev_select else 'test'} LAS "
                   f"{crit if a.dev_select else las*100/ntok:.2f}; test LAS {las*100/ntok:.2f})", flush=True)
 

@@ -7,7 +7,7 @@ registers the same factories from its package `__init__`, so importing both rais
 for 'sa_compound' already exists"). This module therefore imports ONLY the corpus reader it needs
 and lets the wheel register everything else -- which is also exactly the code path a user gets.
 
-⚠ Uses `sud.CompoundCorpus.v1`, not the stock reader. `spacy evaluate --gold-preproc` builds the
+⚠ Uses `sud.NormCorpus.v1`, not the stock reader. `spacy evaluate --gold-preproc` builds the
 predicted doc without ever running the tokeniser, so an arm that reads MORPH as an INPUT feature is
 scored with one of its inputs deleted. That is not a measurement of the model.
 
@@ -19,14 +19,14 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import spacy
-from gold_tok_corpus import CompoundCorpus  # registers sud.CompoundCorpus.v1, nothing else
+from gold_tok_corpus import NormCorpus  # registers sud.NormCorpus.v1, nothing else
 
 pkg, test = sys.argv[1], sys.argv[2]
 out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None
 
 nlp = spacy.load(pkg)
 print("%s  pipeline=%s" % (pkg, nlp.pipe_names))
-examples = list(CompoundCorpus(test, gold_preproc=True)(nlp))
+examples = list(NormCorpus(test, gold_preproc=True)(nlp))
 scores = nlp.evaluate(examples)
 for k in ("tag_acc", "pos_acc", "morph_acc", "lemma_acc", "sents_f"):
     v = scores.get(k)

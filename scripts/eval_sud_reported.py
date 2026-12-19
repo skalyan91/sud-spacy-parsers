@@ -22,6 +22,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import spacy  # noqa: E402
 from spacy.tokens import Doc  # noqa: E402
 
+import sa_eval_inputs  # noqa: E402
 import stamp_ja_inflection  # noqa: E402,F401
 import seg_code  # noqa: E402,F401
 import sud_reported_rule  # noqa: E402,F401
@@ -99,6 +100,8 @@ def _gold_doc(nlp, rows):
     chan = _channel_nlp(nlp)
     if chan is not None:
         stamp_ja_inflection.apply_channels(doc, chan)
+    if sa_eval_inputs.supplies(nlp):                # sa: NORM + Compound, the same trap
+        sa_eval_inputs.stamp(nlp, doc, ["Compound=Yes" in f[5].split("|") for f in rows])
     return doc
 
 

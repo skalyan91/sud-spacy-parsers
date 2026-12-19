@@ -107,6 +107,7 @@ def main():
         # Registers the custom tokenisers (ar/yue/lzh/sa) and clause_parser, exactly as
         # `spacy train --code scripts/seg_code.py` does; without it ar/lzh/sa fail with E893.
         import seg_code  # noqa: F401
+        import sa_eval_inputs  # noqa: E402
         import stamp_ja_inflection
         nlp = spacy.load(args.model)
         if "sud_idiom" not in nlp.pipe_names:
@@ -145,6 +146,8 @@ def main():
             # would at inference. No-op for every arm whose tokeniser supplies nothing.
             if _chan_nlp is not None:
                 stamp_ja_inflection.apply_channels(doc, _chan_nlp)
+            if sa_eval_inputs.supplies(nlp):        # sa: NORM + Compound, the same trap
+                sa_eval_inputs.stamp(nlp, doc, ["Compound=Yes" in f[5].split("|") for f in rows])
             doc = nlp(doc)
             if len(doc) != len(rows):
                 skipped += 1

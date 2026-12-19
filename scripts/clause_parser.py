@@ -215,10 +215,15 @@ class ClauseParser:
         and equally silent. Derived from `nlp.pipe_names` so it follows the arm instead of being
         remembered: lzh and the old joint sa arm run the morphologiser AFTER the parser, so it is
         excluded there exactly as before.
+
+        ⚠ AND SO DOES THE LEMMATISER, same condition. sa's arc-factored parser reads a LEMMA vector on
+        every candidate head; without the lemmatiser the re-parse looked it up by surface form. That,
+        not the decoder, was why clause_parser cost that arm more than the transition one (found
+        2026-12-20). The order is the pipeline's own, so the lemmatiser still follows the morphologiser.
         """
         if self._pipes is None:
             names = list(self.nlp.pipe_names)
-            wanted = ["tok2vec", "tagger", "morphologizer", "parser"]
+            wanted = ["tok2vec", "tagger", "morphologizer", "lemmatizer", "parser"]
             pi = names.index("parser") if "parser" in names else len(names)
             self._pipes = [self.nlp.get_pipe(n) for n in names
                            if n in wanted and (n == "parser" or names.index(n) < pi)]

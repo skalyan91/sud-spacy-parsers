@@ -342,3 +342,46 @@ under Sm, so it comes back False.
 learns where a sentence STARTS — and must therefore be evaluated WITHOUT `--gold-preproc`, which
 would hand it the boundaries for free. If it works it removes `clause_parser`'s reason to exist for
 sa: that component splits on daṇḍas and strips them precisely because the parser had never seen one.
+
+## Which parser: transition or arc-factored (2026-12-20)
+
+**Arc-factored, retrained, with the morphology-pair scorer.** Not the arc-factored arm that 0.4.x ships.
+Vedic test, three seeds each, epoch and scorer weight chosen on dev, identical upstream components:
+
+| | gold tokens UAS / LAS | gold CSL LAS | raw text LAS | UFAL LAS (494 tokens) |
+|---|---|---|---|---|
+| released 0.4.2 (one seed, old labels) | 69.19 / 55.86 | 56.31 | 51.73 | 46.76 |
+| transition (`mp2_sub_s0-2`) | 70.65 / 57.46 | 57.74 | 53.28 | 46.63 |
+| arc-factored, right inputs and labels | 70.77 / 58.37 | | | |
+| **+ morphology-pair scorer** | **71.93 / 59.31** | **59.43** | **54.68** | **51.21** |
+
+Raw is `eval_sa_raw.py` on `test_iast_spaced.jsonl` (2 545 sentences) through the whole pipeline; UFAL is also whole-pipeline.
+The decoder alone is worth +0.9 LAS and its UAS is level; it is clearly better on crossing arcs (+7.4 LAS, seed 0) and
+sentence roots (+4.8) and slightly worse on ordinary short projective arcs. The scorer is what makes every seed beat
+every transition seed. Costs: 46 MB against 36 MB on disk, 5.2 against 3.3 ms per sentence. MISC rules, mean of
+three seeds (arc / transition / 0.4.2): Reported F 67.1 / 70.5 / 60.6, Idiom 62.3 / 63.5 / 60.7, InIdiom 67.3 / 68.9 / 65.5
+— the transition arm is slightly ahead there.
+
+**What was wrong before.** (1) `make_plain` built docs from bare words, so the parser trained on tags 8-13 points
+below what the tokeniser's NORM and `Compound` give. (2) `LANGS["sa"]` named `corpus_sa_mwt_rl2`, which predates the
+subtype restoration. (3) The transition baseline was scored on bare words too: 44.55 where it does 57.80. (4) `clause_parser`
+re-parsed without the lemmatiser, which the lemma-vector bias reads. (5) `sa_compound` overrode the reader on
+gold-token docs, so every recorded full-pipeline figure was low; the readers now set `compound_flags`.
+(6) A long call was scored as one dense matrix: 12 000 characters took 7.5 GB and about a minute. Decoding now runs in spans of
+at most 300 tokens (1.55 GB, 3.3 s); output on the test set is byte-identical.
+
+**The morphology-pair scorer** (`sud_morph_pair.py`, `train_morph_pair.py`): a small MLP over the FEATS of the
+dependent, the FEATS of the head, their agreement, distance and the finite verbs between them, added to the biaffine scores.
++0.94 LAS mean (+1.11 / +0.83 / +0.87); a control that sees only UPOS and distance gets +0.28. Rebuild:
+
+    python scripts/train_arcfactored.py --lang sa --joint --bilstm --presegment --joint-label --agreement \
+        --direction --pos --lemvec --feat --batch 32 --dropout 0.2 --decay 0.95 --epochs 10 --dev-select \
+        --seed 0 --save training_sa_arcfactored_norm_s0
+    python scripts/train_morph_pair.py fit  --lang sa --like training_sa_arcfactored_norm_s0 --out models/sa_morph_pair/s0.npz
+    python scripts/train_morph_pair.py tune --lang sa --ckpt training_sa_arcfactored_norm_s0 \
+        --scorer models/sa_morph_pair/s0.npz --out models/sa_morph_pair/s0_tuned.npz
+    python scripts/seal_sa_arcfactored.py --checkpoint training_sa_arcfactored_norm_s0 \
+        --morph-pair models/sa_morph_pair/s0_tuned.npz --out training_sa_arcfactored_morphpair_s0_graft
+
+**The next lead is the tagger.** The correct reading is in the top five of the morphologiser far more often than it is first,
+and gold FEATS are worth about 3 LAS even to a parser that never trained on them. Choosing reading and tree jointly is untried.

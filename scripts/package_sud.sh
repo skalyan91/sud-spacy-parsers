@@ -386,7 +386,13 @@ for lang in "$@"; do
     # training_sa_mp2_s1, verified out of the DOWNLOADED wheel), so a bare `package_sud.sh sa` built
     # a different model from the released one — the same class of defect as lzh's and yue's defaults.
     # SA_MULTITASK is the escape hatch for the superseded joint arm.
-    sa)           base="${SA_BASE:-training_sa_mp2_sub_s1/model-best}" ;;
+    # ⚠ AND THEN IT WENT STALE AGAIN (hazard 2): from 0.4.0 the wheel shipped the arc-factored decoder
+    # while this still named the transition arm. Since 2026-12-20 it names the arc-factored arm trained on
+    # the tokeniser's NORM and the CURRENT labels, with the morphology-pair scorer sealed in:
+    #   scripts/seal_sa_arcfactored.py --checkpoint training_sa_arcfactored_norm_s0 \
+    #     --morph-pair models/sa_morph_pair/s0_tuned.npz --out training_sa_arcfactored_morphpair_s0_graft
+    # SA_BASE=training_sa_mp2_sub_s1/model-best rebuilds the transition arm.
+    sa)           base="${SA_BASE:-training_sa_arcfactored_morphpair_s0_graft}" ;;
     # ko ships the EOJEOL arm, trained on the ORIGINAL SUD_Korean-GSD with spaCy's rule tokeniser
     # instead of mecab morphemes. The point is tokenisation fidelity: against that treebank the
     # shipped tokeniser now scores TOK 99.77, where the morpheme arm scored 0.3070 (strict span
@@ -934,7 +940,7 @@ PKUSEG
        # above, since the alternative is an E893 the missing---code guard exists specifically to
        # catch before it reaches a user.
        pkg sa  "$work" sud_vedic_ufal_dcs \
-            "$CODE_REP,scripts/sa_tokenizer.py,scripts/clause_parser.py,scripts/sa_presegment.py,scripts/sud_unsandhi.py,scripts/sud_affix_embed.py,scripts/sa_devanagari.py,scripts/sud_analyser_embed.py,scripts/sud_arcfactored_parser.py,scripts/sud_joint_biaffine.py,scripts/train_arcfactored.py,scripts/sud_cle.py" ;;
+            "$CODE_REP,scripts/sa_tokenizer.py,scripts/clause_parser.py,scripts/sa_presegment.py,scripts/sud_unsandhi.py,scripts/sud_affix_embed.py,scripts/sa_devanagari.py,scripts/sud_analyser_embed.py,scripts/sud_arcfactored_parser.py,scripts/sud_joint_biaffine.py,scripts/train_arcfactored.py,scripts/sud_cle.py,scripts/sud_morph_pair.py" ;;
        # yue ships NO Shared layer: trained F 21.5 at P 27.7 on 74 test tokens, with the candidate
        # mask reaching 28.4 % of gold. The trained pipe is DROPPED rather than left in place, so
        # the wheel carries no weights it never uses -- and so `Shared` keeps coming out of the

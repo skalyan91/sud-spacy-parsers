@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, "scripts")
 import seg_code  # noqa: F401
 import spacy
+from sud_morph_pair import MorphPair
 import sud_arcfactored_parser  # noqa: F401 -- registers the "sud_arcfactored_parser" factory
 import train_arcfactored as tr
 
@@ -21,6 +22,8 @@ def main():
     ap.add_argument("--checkpoint", default="models/sa_arcfactored_full")
     ap.add_argument("--base", default="")
     ap.add_argument("--out", default="training_sa_arcfactored_graft")
+    ap.add_argument("--morph-pair", default="",
+                    help="a .npz from train_morph_pair.py (scale already tuned) to seal in as well")
     a = ap.parse_args()
     ckpt = pathlib.Path(a.checkpoint)
     meta = json.loads((ckpt / "meta.json").read_text())
@@ -46,6 +49,16 @@ def main():
         shell._lemvec_idx, shell._lemvec_V = idx, V.astype("float32")
         print(f"  sealed lemvec table: {meta['lemvec_table']} ({len(idx)} lemmas, dim {V.shape[1]})",
               flush=True)
+
+    if a.morph_pair:
+        mp = MorphPair.from_disk(a.morph_pair)
+        if mp.labels != meta["labels"]:
+            raise SystemExit("morph_pair label order differs from that of the checkpoint")
+        if not mp.scale:
+            raise SystemExit("morph_pair scale is 0: it would be sealed in and never used")
+        shell.morph_pair = mp
+        shell.meta["morph_pair"] = {"source": pathlib.Path(a.morph_pair).name, "scale": mp.scale}
+        print(f"  sealed morph_pair: {a.morph_pair} (scale {mp.scale})", flush=True)
 
     assert nlp.pipe_names == before + ["parser"] + after, \
         f"pipeline order changed unexpectedly: {nlp.pipe_names}"

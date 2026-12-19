@@ -3,10 +3,10 @@
 corpus, following `eval_sa_installed.py`'s exact recipe (read that file first -- this is its
 directory-loading counterpart, needed because an installed WHEEL bundles its own copy of every
 factory and importing `seg_code` too raises E004, while a directory-loaded arm needs `seg_code`
-imported explicitly for `sa_compound`/`sud_arcfactored_parser`/the `sud.CompoundCorpus.v1` reader to
+imported explicitly for `sa_compound`/`sud_arcfactored_parser`/the `sud.NormCorpus.v1` reader to
 exist at all).
 
-⚠ `sud.CompoundCorpus.v1`, NOT the stock DocBin/`spacy evaluate --gold-preproc` path: the arc-
+⚠ `sud.NormCorpus.v1`, NOT the stock DocBin/`spacy evaluate --gold-preproc` path: the arc-
 factored decoder's encoder (frozen OR jointly-trained-per `--joint`, see `train_arcfactored.py`)
 reads MORPH, which is `Compound=Yes` only if the tokeniser supplied it -- `spacy evaluate` builds
 the predicted doc from gold tokens with no tokeniser run at all, so a plain gold-preproc eval scores
@@ -25,9 +25,9 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import seg_code  # noqa: F401 -- registers sa_compound/sud_arcfactored_parser/sud.CompoundCorpus.v1/...
+import seg_code  # noqa: F401 -- registers sa_compound/sud_arcfactored_parser/sud.NormCorpus.v1/...
 import spacy
-from gold_tok_corpus import CompoundCorpus
+from gold_tok_corpus import NormCorpus
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
     tag = a.label or a.model
     print(f"{tag}  pipeline={nlp.pipe_names}  test={a.test}", flush=True)
 
-    examples = list(CompoundCorpus(a.test, gold_preproc=True)(nlp))
+    examples = list(NormCorpus(a.test, gold_preproc=True)(nlp))
     scores = nlp.evaluate(examples)
     out = {}
     for k in ("tag_acc", "pos_acc", "morph_acc", "lemma_acc", "sents_f"):

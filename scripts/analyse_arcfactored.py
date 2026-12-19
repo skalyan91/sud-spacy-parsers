@@ -173,7 +173,7 @@ def sentencises(nlp):
         return False
 
 
-def transition_predict(nlp, full_chain, g, whole_doc):
+def transition_predict(nlp, full_chain, g, whole_doc, inputs=()):
     """Run the ACTUAL transition pipeline and return (heads, deps) at whole-doc indices.
 
     `whole_doc=True` feeds the parser the entire multi-sentence doc, its real deployed regime for
@@ -184,14 +184,14 @@ def transition_predict(nlp, full_chain, g, whole_doc):
     """
     n = len(g)
     if whole_doc:
-        d0 = Doc(nlp.vocab, words=[t.text for t in g])
+        d0 = _tr.input_doc(nlp, g, inputs)
         for name in full_chain:
             nlp.get_pipe(name)(d0)
         return [t.head.i for t in d0], [t.dep_ for t in d0]
     heads = [0] * n; deps = ["ROOT"] * n
     for s in g.sents:
         off = s.start
-        d0 = Doc(nlp.vocab, words=[t.text for t in s])
+        d0 = _tr.input_doc(nlp, s, inputs)
         for name in full_chain:
             nlp.get_pipe(name)(d0)
         for i, t in enumerate(d0):
@@ -227,7 +227,10 @@ def main():
     parser_idx = nlp.pipe_names.index("parser")
     full_chain = nlp.pipe_names[:parser_idx + 1]     # everything up to and incl. the parser itself
     gold = _tr.load(a.lang, "test", nlp, a.limit or None)
-    probe = Doc(nlp.vocab, words=[t.text for t in gold[0]])
+    # Both parsers read what the deployed tokeniser supplies, not bare words: see _tr.input_doc().
+    inputs = _tr.LANGS[a.lang].get("tokeniser_inputs", ())
+    _tr.check_inputs(gold, inputs, "test")
+    probe = _tr.input_doc(nlp, gold[0], inputs)
     _tr.annotate_upstream(nlp, probe, upstream)
     meta, P, enc = load_arcfactored(a.model, probe)
     predict_fn = predict_from_X_joint_label if meta.get("joint_label") else predict_from_X
@@ -249,12 +252,12 @@ def main():
     tot = [0, 0, 0]
     for g in gold:
         words = [t.text for t in g]; n = len(g)
-        th_raw, td_raw = transition_predict(nlp, full_chain, g, whole_doc)
+        th_raw, td_raw = transition_predict(nlp, full_chain, g, whole_doc, inputs)
         if presegment:
             ah = [0] * n; al = ["ROOT"] * n
             for s in g.sents:
                 off = s.start
-                d1 = Doc(nlp.vocab, words=[t.text for t in s])
+                d1 = _tr.input_doc(nlp, s, inputs)
                 _tr.annotate_upstream(nlp, d1, upstream)
                 X = enc.predict([d1])[0] if enc is not None else _tr.per_doc(encoder.predict([d1]), [d1])[0]
                 ah_s, al_s = predict_fn(meta, P, X, doc=d1)
@@ -262,7 +265,7 @@ def main():
                     ah[off + i] = 0 if ah_s[i] == 0 else off + ah_s[i]
                     al[off + i] = al_s[i]
         else:
-            d1 = Doc(nlp.vocab, words=words)
+            d1 = _tr.input_doc(nlp, g, inputs)
             _tr.annotate_upstream(nlp, d1, upstream)
             if enc is not None:
                 X = enc.predict([d1])[0]
