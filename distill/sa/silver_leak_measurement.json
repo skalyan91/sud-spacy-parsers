@@ -1,0 +1,132 @@
+{
+ "dcs_sentences": 754726,
+ "occid_overlap": {
+  "any": 27241,
+  "test": 2702,
+  "dev": 2994,
+  "train": 21545
+ },
+ "share_with_danda_in_text": 0.0,
+ "per_shingle": {
+  "12": {
+   "layers": {
+    "clean": 569044,
+    "shingle": 149971,
+    "occid": 27241,
+    "exact": 8470
+   },
+   "occid_missed_by_text_layers": {
+    "test": 9,
+    "train": 81,
+    "dev": 7
+   },
+   "non_occid_dropped": 158441,
+   "non_occid_dropped_share": 0.21779280672453727
+  },
+  "16": {
+   "layers": {
+    "clean": 681088,
+    "shingle": 37777,
+    "occid": 27241,
+    "exact": 8620
+   },
+   "occid_missed_by_text_layers": {
+    "train": 192,
+    "test": 16,
+    "dev": 21
+   },
+   "non_occid_dropped": 46397,
+   "non_occid_dropped_share": 0.06377726001223392
+  },
+  "24": {
+   "layers": {
+    "clean": 708414,
+    "shingle": 10301,
+    "occid": 27241,
+    "exact": 8770
+   },
+   "occid_missed_by_text_layers": {
+    "train": 441,
+    "test": 41,
+    "dev": 48
+   },
+   "non_occid_dropped": 19071,
+   "non_occid_dropped_share": 0.026214973504608344
+  },
+  "32": {
+   "layers": {
+    "clean": 714365,
+    "occid": 27241,
+    "shingle": 4237,
+    "exact": 8883
+   },
+   "occid_missed_by_text_layers": {
+    "dev": 73,
+    "train": 646,
+    "test": 65
+   },
+   "non_occid_dropped": 13120,
+   "non_occid_dropped_share": 0.018034736111397488
+  }
+ },
+ "profile": {
+  "units": 21647,
+  "words_mean": 6.612140250381115,
+  "p01": 1,
+  "p05": 2,
+  "p50": 5,
+  "p95": 16,
+  "p99": 27,
+  "alphabet": " '-abcdeghijklmnoprstuvyñāīśūḍḥṁṃṅṇṛṝṣṭﾱ"
+ },
+ "top_works": [
+  [
+   "Mahābhārata",
+   168167
+  ],
+  [
+   "Rāmāyaṇa",
+   38004
+  ],
+  [
+   "Ṛgveda",
+   21253
+  ],
+  [
+   "Liṅgapurāṇa",
+   18462
+  ],
+  [
+   "Matsyapurāṇa",
+   17925
+  ],
+  [
+   "Skandapurāṇa (Revākhaṇḍa)",
+   16478
+  ],
+  [
+   "Suśrutasaṃhitā",
+   15906
+  ],
+  [
+   "Śatapathabrāhmaṇa",
+   15402
+  ],
+  [
+   "Kathāsaritsāgara",
+   14962
+  ],
+  [
+   "Aṣṭāṅgahṛdayasaṃhitā",
+   14944
+  ],
+  [
+   "Harivaṃśa",
+   12731
+  ],
+  [
+   "Bhāratamañjarī",
+   12546
+  ]
+ ]
+}
