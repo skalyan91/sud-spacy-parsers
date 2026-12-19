@@ -6,10 +6,10 @@ UD relations, and — the research focus of this repo — disambiguate the nonco
 adpositional and case-marked dependents into `comp:obl` (complement) vs `mod` (modifier).
 
 Models ship as installable wheels: **fourteen**, since English ships twice at two provenances. Get
-them from [Releases](https://github.com/SunflowerAI/sud-spacy-parsers/releases).
+them from [Releases](https://github.com/skalyan91/sud-spacy-parsers/releases).
 
 ```bash
-pip install https://github.com/SunflowerAI/sud-spacy-parsers/releases/download/v0.3.0/ta_sud_ttb_mwtt-0.1.0-py3-none-any.whl
+pip install https://github.com/skalyan91/sud-spacy-parsers/releases/download/v0.3.0/ta_sud_ttb_mwtt-0.1.0-py3-none-any.whl
 ```
 
 ```python

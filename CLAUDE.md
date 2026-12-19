@@ -125,15 +125,15 @@ all: use `scripts/eval_ja_infl.py --reader infltag`, or read LAS 72.06 for a mod
 
 ## The fourteen wheels
 
-**en_sud_ewt_gum is at v0.3.0** (on the shared `v0.3.0` tag, uploaded 2026-10-28; 0.2.0 stays on `v0.2.0` as the
-rollback). Its `tok2vec` is a frozen TinyBERT-4L-312D with a learned layer mix, concatenated with the previous
+**en_sud_ewt_gum 0.3.2 was UPLOADED 2026-12-19 on tag `en-v0.3.2`** (asset sha256 `eef2cd77…229290` re-verified after download; re-clobbered the same day to set the author to Siva Kalyan, metadata only; supersedes 0.3.1): the 0.3.1 parser distilled from a fine-tuned bert-base-uncased teacher over the vnrulings7 corpus (test LAS 84.10 → 87.00, three seeds each, every seed separated; wheel 81.3 MB; `docs/release-notes.md`). C4 and the teacher are attributed in `NOTICE/Distillation-NOTICE.txt`. **0.3.1 was uploaded 2026-10-29 on `en-ko-v0.3.1`** and is the rollback: same frozen TinyBERT, parser hidden layer 256 instead of 128 (raw LAS 83.28 → 83.66,
+gold-preproc 84.98 → 85.65, single seed). 0.3.0 is on the shared `v0.3.0` tag (uploaded 2026-10-28; 0.2.0 stays on `v0.2.0` as the rollback). Its `tok2vec` is a frozen TinyBERT-4L-312D with a learned layer mix, concatenated with the previous
 hash-embed CNN, and `parser` is retrained on it; the morphologiser, lemmatiser and XPOS tagger are byte-identical to
 0.2.0 (own encoders). The encoder is numpy at inference and torch only at training time
 (`scripts/sud_tinybert_embed.py` trains, `scripts/seal_tinybert_tok2vec.py` converts and refuses unless the twin
 matches). Fine-tuning the same encoder LOST to the old base, so the encoder is frozen — see `NEGATIVE-RESULTS.md`.
 Only the base arm is single-seed. `en_sud_ewt` (EWT only) is NOT updated. `docs/release-notes.md` has the table.
 
-**sa is at v0.4.2**, **lzh is at v0.3.5**, **ja, ko and la are at v0.3.0**, and **ta and te are new
+**sa is at v0.4.2**, **lzh is at v0.3.7**, **ja, ko and la are at v0.3.0** (ko 0.3.1, a frozen bert-ko-small encoder stored as float16, was uploaded 2026-10-29 on `en-ko-v0.3.1`: wheel 66 MB, peak RSS 427–469 MB, raw LAS 75.09 → 75.06 against the float32 build; `docs/release-notes.md`), and **ta and te are new
 at 0.1.0**; sa's releases are each on their own tag (`v0.4.0`, `v0.4.1`, `v0.4.2`), lzh's six releases are each on their own
 tag (`v0.3.0`, `v0.3.1`, `v0.3.2`, `v0.3.3`, `v0.3.4`, `v0.3.5`), the other five of the seven on `v0.3.0`; the other seven
 languages are at v0.2.0 on `v0.2.0`.
@@ -291,6 +291,28 @@ v0.3.4 asset, verified against the downloaded wheel; only `sent_join`'s config a
   INSIDE the second fragment). Forbidding the sentence start in the parser itself (`is_sent_start=False`,
   which spaCy honours) gives the same result as joining afterwards (LAS 69.06 vs 69.08), so the cause is
   ordinary parser error on hard text, not the decoding.
+
+**zh 0.3.0 was UPLOADED 2026-10-29 on tag `zh-v0.3.0` (0.2.0 is the rollback)** — `tok2vec` becomes a frozen minirbt-h288 (Apache-2.0, notice in `NOTICE/`) that reads
+SIMPLIFIED forms of the traditional text through a sealed one-to-one character map (the loader refuses weights whose map size differs from the config's `char_map_size`), parser
+retrained on it; the 0.2.0 encoder stays as `tok2vec_tag` for the XPOS tagger and every other component is byte-identical. gold-preproc LAS 69.01 → **70.76**, raw end-to-end
+62.33 → **65.71** (single seed, parser width 128 → 256), raw SENTS_F 97.60 → 98.11; wheel **42.1 MB** (15.1; SHIPPED float32-thinc; a 31.3 MB build with the thinc models stored as float16 behind a dtype-declaring container exists via
+`ZH_FP16_THINC=all` but was NOT shipped: its 50-document peak RSS is 558-562 MB against 493-497), peak RSS 493-497 MB over 50 test documents and 640 MB on a 12 000-character call (0.2.0: 379 / 457) and single-sentence p50 5.5 ms (2.1-2.4) — see `docs/release-notes.md`. `package_sud.sh`'s `ZH_BASE` now names the unzipped 0.2.0 asset
+(`training_zh_trad_graft_v020`), not a pre-graft arm.
+
+**lzh 0.3.7 was UPLOADED 2026-11-01 on tag `v0.3.7`** (asset sha256 `171d4095…90282` re-verified after download; supersedes 0.3.6, uploaded 2026-10-29 on `v0.3.6`). Original note: — the same frozen 4L-312D SikuBERT
+student as 0.3.6, but `parser` is trained on gold plus 76.6 k sentences of clean kanripo prose LABELLED BY A FINE-TUNED 12L SikuBERT TEACHER, over the
+pause-period-rewritten corpus (`corpus_lzh_trad_pf`: 。 that act as clause pauses became commas, so the parser breaks at every final mark itself). Bare parser,
+test LAS **77.48 → 79.50** (20 k schedule) and **77.09 → 79.55** (40 k schedule), three seeds each, every distilled seed above every baseline seed; whole installed wheel on the
+original test corpus LAS **73.50 (0.3.5) → 75.41 (0.3.6) → 77.10**, with `Idiom` F 57.03 → 52.21 as a measured cost and `Shared`'s trained-pipe row NOT re-measured.
+The shipped arm is `training_lzh_distill/dist_s2` (chosen on dev). **The student's `warmup_linear` reaches zero at `total_steps`, so a `max_steps` above it trains nothing.**
+`docs/release-notes.md` has the tables; `distill/<lang>/` holds the same recipe prepared (not run) for en, zh, ko, la and sa.
+
+**lzh 0.3.6 was UPLOADED 2026-10-29 on `v0.3.6` (superseded by 0.3.7 above)** — `tok2vec` becomes a frozen 4L-312D student
+distilled from SikuBERT beside the old hash CNN (numpy, no torch) and `parser` is retrained on it (hidden width 256):
+whole-wheel LAS 73.50 → 75.43 on gold tokens, 72.28 → 74.24 raw, single seed. Everything but `parser`, `tok2vec`, `config`,
+`meta` is byte-identical to the downloaded 0.3.5; the old encoder stays as `tok2vec_tag` for the multi-field tagger, which
+listens to it, and **the order is `[tok2vec, parser, tok2vec_tag, …]` because a listener reads whichever tok2vec ran last**
+(`scripts/swap_lzh_siku_encoder.py`; `docs/release-notes.md`). The student is stored as float16 (`LZH_FP16=all`, the default; compute stays float32) with its word-embedding matrix as int8 (`LZH_INT8_WORD=row`, the default; `off` keeps float16): **46.0 MB** against 55.9 MB float16-only and 82.1 MB float32, whole-wheel LAS within 0.02 of float16 (raw 74.25, gold-token 75.41) but not token-for-token (139 of 34 309 raw heads differ, a net-zero shuffle), peak RSS 357–362 MB on the test set but still 919–924 MB on one 12,800-character call, which no storage format fixes.
 
 The 0.2.0 set is re-clobbered in place as layers land, so `pip install -U` will NOT pull those —
 which is why the four above took a version bump instead. Most recently clobbered: **en_sud_ewt_gum at 0.2.0 on 2026-10-26 08:40 UTC** (extended `comp:obl`/`mod` rulings; `tok2vec`/`parser`/`sud_*` only, LAS +0.7 over three seeds; `docs/release-notes.md`). Before that, **sa at 0.3.0 on 2026-08-23** — the

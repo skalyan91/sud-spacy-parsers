@@ -3,7 +3,7 @@ FEATS from UPOS, feeding a dependency parser that reads UPOS, decomposed FEATS a
 per-language embedding**. You supply UPOS; the wheel supplies everything else.
 
 ```bash
-pip install --force-reinstall https://github.com/SunflowerAI/sud-spacy-parsers/releases/download/generic-v0.1.0/xx_sud_generic-0.1.0-py3-none-any.whl
+pip install --force-reinstall https://github.com/skalyan91/sud-spacy-parsers/releases/download/generic-v0.1.0/xx_sud_generic-0.1.0-py3-none-any.whl
 ```
 
 ```python
