@@ -1,0 +1,10 @@
+model=training_en_gum_sud_xw_vnrulings6  test: 3014 sentences, gold tokens, everything else predicted
+pipeline: ['tok2vec', 'parser', 'morphologizer', 'lemmatizer', 'tagger', 'sud_subject', 'sud_reported', 'sud_shared']
+  Idiom    (rule   ) gold=  120  P= 92.39 R= 70.83 F= 80.19
+  InIdiom  (rule   ) gold=  131  P= 92.93 R= 70.23 F= 80.00
+  Subject  (trained) gold=  412  P= 82.18 R= 75.00 F= 78.43
+  Reported (rule   ) gold=   42  P= 74.19 R= 54.76 F= 63.01
+  Shared   (trained) gold= 1918  P= 67.42 R= 55.89 F= 61.12
+  Subject  (rule   ) gold=  412  P= 51.79 R= 80.58 F= 63.06
+  Shared   (rule   ) gold= 1918  P= 57.64 R= 49.74 F= 53.40
+  Reported (trained) gold=   42  P= 72.22 R= 30.95 F= 43.33
