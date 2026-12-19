@@ -4,7 +4,7 @@ This repository combines components under different licences.
 
 ## Source code — MIT
 `scripts/`, `webapp/`, `configs/`, and the documentation are licensed under the MIT Licence
-(see `LICENSE`), © 2026 Sunflower AI.
+(see `LICENSE`), © 2026 Siva Kalyan.
 
 ## Treebank-derived data and released models — CC BY-SA 4.0
 
