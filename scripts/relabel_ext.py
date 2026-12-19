@@ -104,6 +104,42 @@ def ko_case_label(toks, by, t, head):
     return None                                     # bare/topic/로·으로 NOUN -> model
 
 
+# Verbs that select an oblique the subtype/case rules would otherwise call `mod` (ruled 2026-12-20, see
+# docs/sanskrit.md, "Verbs that select their oblique"): verb lemma -> (Case, the annotators' subtype).
+SA_OBLIQUE_VERBS = {"pratiṣṭhā": ("Loc", "lmod"), "muc": ("Abl", "source"), "bhī": ("Abl", "source")}
+SA_HU_TABLE = pathlib.Path(__file__).resolve().parent.parent / "gold" / "sa_hu_locatives.tsv"
+_SA_HU = None
+
+
+def sa_hu_table():
+    """{(sent_id, token id): (form, label)} for `udep`/`udep@lmod` locatives of hu, each read by hand: the subtype
+    mixes the fire offered INTO with the place and the time of the rite."""
+    global _SA_HU
+    if _SA_HU is None:
+        rows = [r.rstrip("\n").split("\t") for r in open(SA_HU_TABLE, encoding="utf-8")][1:]
+        _SA_HU = {(r[0], int(r[1])): (r[2], r[4]) for r in rows}
+    return _SA_HU
+
+
+def sa_verb_label(t, head):
+    """(decided, label) from the verb. label None with decided True = leave `udep`."""
+    case = g._feat(t.get("feats"), "Case")
+    sub = t["deprel"].partition("@")[2]
+    if head["upos"] != "VERB":
+        return False, None
+    if head["lemma"] == "hu" and case == "Loc" and sub in ("", "lmod"):
+        form, lab = sa_hu_table().get((t["sent_id"], t["id"]), (t["form"], "udep"))
+        if form != t["form"]:
+            raise SystemExit(f"{SA_HU_TABLE}: {t['sent_id']}/{t['id']} is {t['form']!r}, not {form!r}")
+        return True, {"comp:obl": "complement", "mod": "modifier", "udep": None}[lab]
+    if head["lemma"] in SA_OBLIQUE_VERBS:
+        want_case, want_sub = SA_OBLIQUE_VERBS[head["lemma"]]
+        # @source is enough without the case (`tatas`, `pāśaiḥ`); @lmod is not (`madhyāt`, `antar`)
+        if (sub == "" and case == want_case) or (sub == want_sub and (sub == "source" or case == want_case)):
+            return True, "complement"
+    return False, None
+
+
 def sa_case_label(toks, by, t, head):
     """Sanskrit: read the dependent's morphological Case (no adposition). Selecting (verb,Case)
     frame or dative -> comp; locative/ablative/etc circumstantial -> mod; Ins/Acc -> model."""
@@ -233,6 +269,9 @@ def targets(lang, toks, by):
                 continue
             yield t, head, "ko_case"
             continue
+        if lang == "sa" and sa_verb_label(t, head)[0]:     # the verb decides, participle inside or not
+            yield t, head, "sa_case"
+            continue
         if lang == "sa" and t["upos"] in SA_NOMINAL and head["upos"] == "VERB":
             if has_verb_descendant(toks, by, t):       # nominal only (skip clausal arguments)
                 continue
@@ -271,6 +310,10 @@ def rule_label(lang, toks, by, t, head, bucket):
 
     if bucket == "ko_case":
         return ko_case_label(toks, by, t, head)
+    if bucket in ("sa_case", "sa_subtype"):
+        decided, lab = sa_verb_label(t, head)
+        if decided:
+            return lab
     if bucket == "sa_case":
         return sa_case_label(toks, by, t, head)
     if bucket == "sa_subtype":
@@ -323,6 +366,9 @@ def main():
         out = []
         for si, lines in enumerate(lr.blocks(path)):
             toks, lineidx = lr.parse_block(lines)
+            sid = next((x.split("=", 1)[1].strip() for x in lines if x.startswith("# sent_id")), None)
+            for t in toks:
+                t["sent_id"] = sid
             by = {t["id"]: t for t in toks}
             for t, head, bucket in targets(lang, toks, by):
                 lab = rule_label(lang, toks, by, t, head, bucket)

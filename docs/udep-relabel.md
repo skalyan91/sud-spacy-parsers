@@ -78,8 +78,8 @@ SUD's documented default, by user decision.
   the default minc=8/thresh=0.85 yields none). The rule intercepts cases *before* the cache, so no
   re-querying is needed.
 - **Sanskrit case rule.** Recipients are **dative** (confirmed in-treebank: dā/prayam+Dat), not
-  locative — the locative-of-locus is the Vedic ritual `hu` "offer into fire-LOC", which SUD leaves
-  `udep`/mod. So Loc/Abl/Voc/Nom → mod, recipient datives → comp via (verb, Case) frames; blanket
+  locative. Loc/Abl/Voc/Nom → mod, except under verbs that select the oblique (`hu` "offer into
+  fire-LOC", pratiṣṭhā, muc, bhī; `docs/sanskrit.md`, "Verbs that select their oblique"), recipient datives → comp via (verb, Case) frames; blanket
   Dat → comp is avoided (the dative-of-purpose is adjunctival).
 
 ### `udep` beyond comp/mod: derived rules commit 10 730

@@ -1,0 +1,112 @@
+sent_id	token	form	treebank	label	reason
+70307_1	2	udvāpe	udep	comp:obl	receives the offering
+70697_1	5	prapuṭe	udep@lmod	udep	container or place?
+71487_1	3	cāre	udep	udep	sense of cāra unclear
+102846_1	4	agnau	udep	comp:obl	receives the offering
+102853_1	5	agnau	udep	comp:obl	receives the offering
+102854_1	6	agnau	udep	comp:obl	receives the offering
+389208_1	25	madhye	udep@lmod	mod	place of the rite, not what receives the offering
+389218_1	5	madhye	udep@lmod	mod	place of the rite, not what receives the offering
+424108_1	12	ardhe	udep	comp:obl	receives the offering
+424118_1	37	ardhe	udep@lmod	comp:obl	receives the offering
+424952_2	14	tvayi	udep	comp:obl	receives the offering
+424952_2	19	tvayi	udep	comp:obl	receives the offering
+424952_2	24	tvayi	udep	comp:obl	receives the offering
+429476_1	15	udīcyām	udep@lmod	udep	part of the fire or direction?
+429814_1	15	udake	udep@lmod	comp:obl	receives the offering
+429845_1	1	madhye	udep@lmod	mod	place of the rite, not what receives the offering
+430290_1	4	agnau	udep	comp:obl	receives the offering
+430290_1	10	brahmaṇi	udep@lmod	comp:obl	receives the offering
+462604_1	12	madhye	udep@lmod	comp:obl	receives the offering
+462604_1	13	sthaṇḍile	udep@lmod	comp:obl	receives the offering
+462664_1	10	agnau	udep@lmod	comp:obl	receives the offering
+463029_1	1	madhye	udep@lmod	comp:obl	receives the offering
+472177_1	3	agnau	udep@lmod	comp:obl	receives the offering
+472193_1	3	agnau	udep@lmod	comp:obl	receives the offering
+472201_1	3	agnau	udep@lmod	comp:obl	receives the offering
+472209_1	3	agnau	udep@lmod	comp:obl	receives the offering
+585599_1	51	kāre	udep	mod	head is hve/hū 'call', mislemmatised
+585607_1	6	bhare	udep@lmod	mod	head is hve/hū 'call', mislemmatised
+586764_1	15	vikṣu	udep	mod	head is hve/hū 'call', mislemmatised
+589834_1	7	vāje	udep	mod	head is hve/hū 'call', mislemmatised
+622088_1	5	devatāyām	udep@lmod	comp:obl	receives the offering
+630999_1	4	tṛtīyasavane	udep	mod	time
+631007_2	8	agnau	udep@lmod	comp:obl	receives the offering
+631051_2	3	agnau	udep	comp:obl	receives the offering
+632928_2	13	āhavanīye	udep@lmod	comp:obl	receives the offering
+639190_1	5	kasmin	udep	comp:obl	receives the offering
+639191_2	1	prāṇe	udep	comp:obl	receives the offering
+639215_1	6	teṣu	udep	comp:obl	receives the offering
+639217_1	7	yeṣu	udep	comp:obl	receives the offering
+639218_1	6	kasmin	udep@lmod	comp:obl	receives the offering
+639218_1	12	prāṇe	udep	comp:obl	receives the offering
+639218_2	4	prāṇe	udep	comp:obl	receives the offering
+639219_1	5	teṣu	udep	comp:obl	receives the offering
+639324_1	17	anyonyasmin	udep	comp:obl	receives the offering
+639325_1	6	agnau	udep	comp:obl	receives the offering
+639328_1	1	āditye	udep@lmod	comp:obl	receives the offering
+639482_1	1	prāṇe	udep@lmod	comp:obl	receives the offering
+639797_1	8	loke	udep@lmod	mod	place of the rite, not what receives the offering
+640098_1	2	avasāne	udep@lmod	mod	place of the rite, not what receives the offering
+663573_2	11	itarasmin	udep	comp:obl	receives the offering
+663576_1	2	āhavanīye	udep	comp:obl	receives the offering
+663585_1	2	āhavanīye	udep	comp:obl	receives the offering
+669432_1	6	āvraścane	udep@lmod	comp:obl	receives the offering
+674193_1	1	paripaśavye	udep	udep	recipient or accusative dual (the paripaśavya offerings)?
+674239_1	2	ante	udep	mod	time
+674247_1	2	ante	udep	mod	time
+681690_1	2	gārhapatye	udep@lmod	comp:obl	receives the offering
+681693_1	1	āgnīdhre	udep	comp:obl	receives the offering
+681695_1	1	āhavanīye	udep	comp:obl	receives the offering
+681716_1	3	āgnīdhre	udep	comp:obl	receives the offering
+681755_1	7	āvraścane	udep@lmod	comp:obl	receives the offering
+686505_1	3	āhavanīye	udep@lmod	comp:obl	receives the offering
+686508_1	4	āhavanīye	udep	comp:obl	receives the offering
+686535_1	1	āhavanīye	udep	comp:obl	receives the offering
+686583_1	1	āhavanīye	udep	comp:obl	receives the offering
+686584_1	1	sarveṣu	udep	comp:obl	receives the offering
+686676_1	6	āditye	udep	comp:obl	receives the offering
+686677_1	4	sāye	udep	mod	time
+686677_1	5	agnau	udep	comp:obl	receives the offering
+686678_1	3	ahan	udep	comp:obl	receives the offering
+686679_1	3	apāne	udep	comp:obl	receives the offering
+686680_1	6	anyonye	udep	comp:obl	receives the offering
+686709_1	1	saṃdhau	udep	mod	time
+686712_1	10	saṃdhau	udep	mod	time
+686716_1	10	saṃdhau	udep	mod	time
+686719_1	11	saṃdhau	udep	mod	time
+686721_1	12	kāle	udep	mod	time
+686721_1	31	kāle	udep	mod	time
+686721_1	58	mahārātre	udep	mod	time
+686721_1	67	mahāhne	udep	mod	time
+687613_1	9	gārhapatye	udep	comp:obl	receives the offering
+687617_1	9	anvāhāryapacane	udep@lmod	comp:obl	receives the offering
+687621_1	9	āhavanīye	udep@lmod	comp:obl	receives the offering
+687625_1	9	āhavanīye	udep	comp:obl	receives the offering
+693068_1	13	samidhi	udep@lmod	comp:obl	receives the offering
+693545_1	7	āhavanīye	udep	comp:obl	receives the offering
+709926_1	6	gṛhe	udep@lmod	mod	place of the rite, not what receives the offering
+715198_1	6	sthāne	udep	udep	'in its place': substitution or recipient?
+715945_1	7	āgnīdhrīye	udep@lmod	comp:obl	receives the offering
+719016_1	4	āhavanīye	udep	comp:obl	receives the offering
+103053_1	5	agnau	udep	comp:obl	receives the offering
+429937_1	10	ardhe	udep@lmod	comp:obl	receives the offering
+472185_1	3	agnau	udep@lmod	comp:obl	receives the offering
+492864_1	5	ukhāyām	udep	comp:obl	receives the offering
+639412_1	3	gārhapatye	udep@lmod	comp:obl	receives the offering
+639770_1	8	loke	udep@lmod	mod	place of the rite, not what receives the offering
+639776_1	8	loke	udep@lmod	mod	place of the rite, not what receives the offering
+639782_1	8	loke	udep@lmod	mod	place of the rite, not what receives the offering
+639788_1	15	loke	udep@lmod	mod	place of the rite, not what receives the offering
+673720_1	5	madhye	udep@lmod	comp:obl	receives the offering
+673843_1	2	uttarāsu	udep	udep	recipient or occasion?
+693465_1	5	stambe	udep@lmod	comp:obl	receives the offering
+693471_1	10	stambe	udep@lmod	comp:obl	receives the offering
+693482_1	2	stambe	udep@lmod	comp:obl	receives the offering
+101891_1	10	ardhe	udep@lmod	comp:obl	receives the offering
+102972_1	4	madhye	udep@lmod	comp:obl	receives the offering
+102977_1	8	ardhe	udep	comp:obl	receives the offering
+429388_1	3	agnau	udep	comp:obl	receives the offering
+630978_1	5	āsye	udep	comp:obl	receives the offering
+639321_1	1	etasmin	udep	comp:obl	receives the offering
+669519_1	33	śakale	udep	comp:obl	receives the offering

@@ -411,7 +411,7 @@ The Vedic treebank leaves 16 189 tokens as `udep`. The corpus every parser throu
 `complement` for the same reason. It then called 67 % of bare instrumentals `comp:obl`, where 96 % of the
 subtyped ones fall in classes we call `mod`. That file still has the bug, so do not benchmark Sanskrit on it.
 
-**The fix.** `corpus_sa_mwt_rl3_norm` keeps the rules that survive (10 820 tokens) and returns the other 5 369
+**The fix.** `corpus_sa_mwt_rl3_norm` keeps the rules that survive, with the verb rules below (10 882 tokens), and returns the other 5 307
 Vedic tokens and all UFAL ones to `udep`:
 
     python scripts/relabel_ext.py --lang sa --no-model --keep-subtype --out-suffix .relabeled_rules.conllu
@@ -419,6 +419,33 @@ Vedic tokens and all UFAL ones to `udep`:
 
 No parser has been trained on it yet. LAS against it is not comparable with any earlier Sanskrit figure.
 
-**Open: what the subtypes should map to.** `@goal` and `@path` always become `comp:obl` and the rest always `mod`. So hu + Loc
-splits by subtype, although the case rule in `udep-relabel.md` treats the locative of hu as an adjunct, and
-`@lmod` under pratiṣṭhā and `@source` under muc are `mod` although the verb arguably selects them.
+### Verbs that select their oblique (ruled 2026-12-20)
+
+By default `@goal` and `@path` become `comp:obl` and the other subtypes `mod`. Four verbs override that, subtyped or bare
+(`SA_OBLIQUE_VERBS` and `sa_verb_label` in `relabel_ext.py`):
+
+| verb | oblique | tokens newly `comp:obl` |
+|---|---|---|
+| pratiṣṭhā "stand firm in" | locative | 120 |
+| hu "offer into" | locative, except time and place of the rite | 79, beside 104 `@goal` |
+| muc "release from" | ablative, or anything tagged `@source` | 47 |
+| bhī "fear" | ablative, or anything tagged `@source` | 21 |
+
+**The null-instantiation check.** The question was whether an unexpressed oblique is definite (DNI: the context must supply
+the referent), indefinite (INI: just "something") or free (FNI: either, by context). Readings are one reader's, of the Vedic
+instances with no overt oblique, unclear cases left out.
+
+| verb | overt | definite | indefinite or generic | best fit |
+|---|---|---|---|---|
+| muc | 49 of 101 | 7 | 0 | DNI |
+| hu | 255 of 976 | about 30 of 45 read | 8, all generic | DNI by ritual convention (BhārŚS 1.1 states the default fire) |
+| bhī | 23 of 59 | 3 | 6 | FNI (BĀU 1.4: *saḥ abibhet*, then *kasmāt nu bibhemi*) |
+| pratiṣṭhā | 126 of 171 | 7 | 12 | FNI, or a separate sense "be stable" |
+
+Null instantiation presupposes an argument, so INI or FNI is no evidence for `mod`.
+
+**hu is decided token by token.** `gold/sa_hu_locatives.tsv` holds all 111 bare or `@lmod` locatives with a reason: 79
+`comp:obl`, 26 `mod` (12 of time, 10 of place, 4 whose verb is hve "call", mislemmatised as hu) and 6 left `udep` as unclear.
+A locative that is not in the table stays `udep`; nothing is guessed from its case.
+
+**Not covered:** prefixed verbs with their own lemma (vimuc, pramuc, pratiṣṭhāpay) and other verbs of the same classes (trā).
