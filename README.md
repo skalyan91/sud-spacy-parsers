@@ -178,8 +178,9 @@ And the Korean row is the development-time morpheme tokenisation, which the ship
 uses. The full method, the per-language prompts, the derived rules and the negative results are in
 **[`docs/udep-relabel.md`](docs/udep-relabel.md)**.
 
-Sanskrit ships the **baseline** (un-relabelled, predicting `udep`), because its `comp:obl`/`mod`
-signal is case-based and near-chance for the LLM.
+The Sanskrit wheels released so far (through 0.4.2) were trained on relabelled data that included
+about 3 700 decisions by the LLM, whose signal there is case-based and unreliable. The next parser is to be trained
+with those tokens returned to `udep` ([`docs/sanskrit.md`](docs/sanskrit.md)).
 
 ## Reproduce
 

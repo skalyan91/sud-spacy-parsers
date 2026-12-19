@@ -36,7 +36,7 @@ EXTRA_SHOTS = {"zh": zb.CONTRAST, "id": idb.CONTRAST}
 
 
 def build_prefix(lang, seed=0, shots=8):
-    gold = [json.loads(l) for l in open(f"gold_{lang}.jsonl") if l.strip()]
+    gold = [json.loads(l) for l in open(f"gold/gold_{lang}.jsonl") if l.strip()]
     rng = random.Random(seed)
     comp = [x for x in gold if x["gold"] == "complement"]; rng.shuffle(comp)
     mod = [x for x in gold if x["gold"] == "modifier"]; rng.shuffle(mod)

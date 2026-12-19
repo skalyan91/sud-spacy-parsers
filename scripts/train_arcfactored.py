@@ -470,10 +470,14 @@ LANGS = {
         # ⚠ THE TRANSITION ARM'S OWN CORPUS (training_sa_mp2_sub_s1/config.cfg), not `corpus_sa_mwt_rl2`,
         # which this named until 2026-12-20 and which is wrong twice over: it predates the subtype
         # restoration (8 249 training labels: mod@instr, comp:obl@goal, ...) and it carries no NORM.
+        # ⚠ SINCE 2026-12-20 NEITHER: `rl3` is that corpus with `udep` restored where only an LLM, or a rule
+        # since withdrawn, had chosen mod or comp:obl (build_sa_udep_corpus.py). Checkpoints trained before
+        # then (training_sa_mp2_sub_s*, training_sa_arcfactored_norm_s*) have no `udep` label, so their LAS
+        # on this corpus is not comparable with the figures recorded for them.
         "corpus": {
-            "train": "corpus_sa_mwt_rl2_norm_new/train.csl_mwt.spacy",
-            "dev": "corpus_sa_mwt_rl2_norm_new/sa_vedic-sud-dev.relabeled_ext.csl_mwt.spacy",
-            "test": "corpus_sa_mwt_rl2_norm_new/sa_vedic-sud-test.relabeled_ext.csl_mwt.spacy",
+            "train": "corpus_sa_mwt_rl3_norm/train.csl_mwt.spacy",
+            "dev": "corpus_sa_mwt_rl3_norm/sa_vedic-sud-dev.csl_mwt.spacy",
+            "test": "corpus_sa_mwt_rl3_norm/sa_vedic-sud-test.csl_mwt.spacy",
         },
         # What the deployed tokeniser writes on every token BEFORE the pipeline runs. See input_doc().
         "tokeniser_inputs": ("NORM", "Compound"),
@@ -705,6 +709,42 @@ def make_plain(nlp, docs, upstream, inputs=()):
     return out
 
 
+def jackknife_plain(nlp, docs, folds_dir, upstream, inputs=()):
+    """`make_plain` for TRAINING docs, each tagged by a model that never saw it.
+
+    The sa tagger is 88 % right on its own training sentences and 80 % on dev, so a parser trained on
+    make_plain's output learns to trust FEATS more than it can at test time. `folds_dir` holds
+    folds.json (fold of each corpus doc, in corpus order) and jk<f>/model-best. `docs` are the corpus
+    docs BEFORE explode_sentences. Annotations are copied as strings because each fold model has its own
+    vocab, and MORPH only where the fold model set it (unset and empty are different inputs).
+    """
+    folds = json.loads((pathlib.Path(folds_dir) / "folds.json").read_text())
+    if len(folds) != len(docs):
+        raise SystemExit(f"{folds_dir}: folds.json covers {len(folds)} docs, the corpus has {len(docs)}")
+    out = {}
+    for f in sorted(set(folds)):
+        tagger = spacy.load(pathlib.Path(folds_dir) / f"jk{f}" / "model-best")
+        for i, d in enumerate(docs):
+            if folds[i] == f:
+                out[i] = [copy_annotation(nlp, p, g, inputs) for g in explode_sentences([d])
+                          for p in make_plain(tagger, [g], upstream, inputs)]
+    return [p for i in range(len(docs)) for p in out[i]]
+
+
+def upos_acc(plain, gold):
+    ok = [p.pos_ == g.pos_ for a, b in zip(plain, gold) for p, g in zip(a, b)]
+    return 100 * sum(ok) / max(len(ok), 1)
+
+
+def copy_annotation(nlp, src, gold, inputs):
+    out = input_doc(nlp, gold, inputs)
+    for o, t in zip(out, src):
+        o.tag_, o.pos_, o.lemma_ = t.tag_, t.pos_, t.lemma_
+        if t.has_morph():
+            o.set_morph(str(t.morph))
+    return out
+
+
 def pred_spans(heads):
     """Sentence spans implied by a forest: a new sentence starts wherever the root of the tree
     containing the token changes. `heads` is 1-based, 0 = the virtual root."""
@@ -839,6 +879,9 @@ def main():
                     help="disable the signed-distance buckets")
     ap.add_argument("--bilstm", action="store_true",
                     help="MultiHashEmbed -> BiLSTM encoder instead of the CNN (--joint only)")
+    ap.add_argument("--jackknife", default="",
+                    help="directory of fold taggers (see jackknife_plain): tag each training sentence "
+                         "with a model that never saw it. Needs --presegment.")
     ap.add_argument("--save", default="", help="directory to write the best model into")
     ap.add_argument("--init-embed",
                     help="warm start --joint's encoder from pretrain_arcfactored_embed.py's bytes. "
@@ -947,6 +990,9 @@ def main():
     tr = load(a.lang, "train", nlp, a.limit or None)
     te = (list(DocBin().from_disk(a.test_corpus).get_docs(nlp.vocab)) if a.test_corpus
           else load(a.lang, "test", nlp, (a.limit // 4) if a.limit else None))
+    if a.jackknife and (not a.presegment or a.limit):
+        raise SystemExit("--jackknife needs --presegment and the whole training corpus")
+    tr_docs = tr
     if a.presegment:
         tr, te = explode_sentences(tr), explode_sentences(te)
         print(f"  PRESEGMENT: exploded into {len(tr)} train / {len(te)} test single-sentence items",
@@ -959,7 +1005,11 @@ def main():
     inputs = cfg.get("tokeniser_inputs", ())
     check_inputs(tr, inputs, "train")
     check_inputs(te, inputs, "test")
-    plain_tr, plain_te = make_plain(nlp, tr, upstream, inputs), make_plain(nlp, te, upstream, inputs)
+    plain_tr = (jackknife_plain(nlp, tr_docs, a.jackknife, upstream, inputs) if a.jackknife
+                else make_plain(nlp, tr, upstream, inputs))
+    plain_te = make_plain(nlp, te, upstream, inputs)
+    print(f"  training UPOS accuracy as tagged: {upos_acc(plain_tr, tr):.2f}   test: {upos_acc(plain_te, te):.2f}",
+          flush=True)
     if cfg.get("student"):
         # The SAME architecture the transition arm uses, rebuilt FRESH from its config: BERT frozen,
         # layer mix + scale + hash CNN trainable. Only the objective differs, which is the point.

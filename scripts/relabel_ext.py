@@ -61,6 +61,7 @@ ADP_HEADS = ("VERB", "NOUN", "PROPN", "ADJ")
 SA_MOD_CASES = g.SA_MOD_CASES
 SA_NOMINAL = ("NOUN", "PRON", "ADJ", "NUM")
 _SA_COMP_FRAMES = None  # lazily derived (verb, Case) complement frames
+_SA_GOAL_VERBS = None   # and the pairs the annotators give a @goal/@path dependent
 
 # English participial/complex prepositions -> circumstantial modifier (match on form).
 EN_PARTICIPIAL_MOD = {"according", "based", "following", "regarding", "concerning",
@@ -106,12 +107,15 @@ def ko_case_label(toks, by, t, head):
 def sa_case_label(toks, by, t, head):
     """Sanskrit: read the dependent's morphological Case (no adposition). Selecting (verb,Case)
     frame or dative -> comp; locative/ablative/etc circumstantial -> mod; Ins/Acc -> model."""
-    global _SA_COMP_FRAMES
+    global _SA_COMP_FRAMES, _SA_GOAL_VERBS
     if _SA_COMP_FRAMES is None:
         _SA_COMP_FRAMES = g.derive_sa_comp_frames()
+        _SA_GOAL_VERBS = g.derive_sa_goal_verbs()
     case = g._feat(t.get("feats"), "Case")
     if (head["lemma"], case) in _SA_COMP_FRAMES:    # selecting verb (incl. recipient datives)
         return "complement"
+    if (head["lemma"], case) in _SA_GOAL_VERBS:     # `dhā` + Loc: the subtype rule says comp:obl for
+        return None                                 # @goal, mod for @lmod, so case alone cannot say
     if case in SA_MOD_CASES:                        # Loc/Abl/Voc/Nom circumstantial
         return "modifier"
     return None                                     # Dat-of-purpose / Ins / Acc / Gen -> model
@@ -294,17 +298,23 @@ def main():
     ap.add_argument("--keep-subtype", action="store_true",
                     help="carry the annotators' `@subtype` onto the resolved label "
                          "(udep@tmod -> mod@tmod rather than mod)")
+    ap.add_argument("--no-model", action="store_true",
+                    help="write the output with the RULES only: what they cannot decide stays `udep`. "
+                         "Ignores the decision cache, and leaves it untouched")
+    ap.add_argument("--out-suffix", default=".relabeled_ext.conllu")
     ap.add_argument("--model-sample", type=int, default=0,
                     help="if >0, only call the model for the first N uncached targets (probe)")
     args = ap.parse_args()
     lang = args.lang
-    prefix = prefix_for(lang)
+    prefix = None if args.no_model or args.rules_only else prefix_for(lang)
 
     pathlib.Path("caches").mkdir(exist_ok=True)
     extcache_p = f"caches/relabel_cache_ext_{lang}.jsonl"
     cache = seed_cache(BASE_CACHE.get(lang))          # reuse baseline verb decisions
     cache.update(seed_cache(extcache_p))              # then any prior ext decisions
-    cfh = None if args.rules_only else open(extcache_p, "a")
+    if args.no_model:
+        cache = {}
+    cfh = None if args.rules_only or args.no_model else open(extcache_p, "a")
 
     stats = Counter()                                 # bucket/source/label tallies
     model_calls = 0
@@ -322,7 +332,7 @@ def main():
                     lab = cache.get(key)
                     src = "cache"
                     if lab is None:
-                        if args.rules_only or (args.model_sample and model_calls >= args.model_sample):
+                        if args.rules_only or args.no_model or (args.model_sample and model_calls >= args.model_sample):
                             stats[f"{bucket}|needs_model"] += 1
                             continue
                         item = {"verb": head["form"],
@@ -354,7 +364,7 @@ def main():
                     lines[li] = "\t".join(cols)
             out.append("\n".join(lines))
         if not args.rules_only:
-            outp = path.replace(".conllu", ".relabeled_ext.conllu")
+            outp = path.replace(".conllu", args.out_suffix)
             open(outp, "w", encoding="utf-8").write("\n\n".join(out) + "\n\n")
             print(f"wrote {outp}")
     if cfh:

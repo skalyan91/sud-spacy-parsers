@@ -385,3 +385,40 @@ dependent, the FEATS of the head, their agreement, distance and the finite verbs
 
 **The next lead is the tagger.** The correct reading is in the top five of the morphologiser far more often than it is first,
 and gold FEATS are worth about 3 LAS even to a parser that never trained on them. Choosing reading and tree jointly is untried.
+
+## Where `mod` and `comp:obl` come from (2026-12-20)
+
+The Vedic treebank leaves 16 189 tokens as `udep`. The corpus every parser through 0.5.0 trained and scored on
+(`corpus_sa_mwt_rl2_norm_new`) has none, and does not say who decided:
+
+| decided by | tokens (train + dev + test) |
+|---|---|
+| rules on the annotators' own subtype (`@instr`, `@goal`, …) | 9 843 |
+| rules on verb and case | 1 516 |
+| qwen3:8b | 3 718 |
+| a (subtype × Case) table fitted mostly on the qwen decisions | 1 112, plus all 125 in UFAL |
+
+**Two rules were wrong.**
+
+- **Passive agents counted as selected obliques.** `derive_sa_comp_frames` accepted `comp:obl@agent` as evidence that
+  a verb selects a case, so a bare instrumental under kṛ, dā, āp, vac or abhipad became `comp:obl` (*anayā vīryaṃ
+  karoti*), while `udep@instr` under the same verbs became `mod`. All 8 Ins, 3 Gen and 1 case-less frames rested on agents.
+- **Every bare locative became `mod`**, including those under dhā and hu, whose `@goal` locatives become `comp:obl`. On
+  held-out subtyped tokens "Loc → `mod`" is right 74.4 % of the time. It is right 90.3 % once the verbs with a `@goal`
+  or `@path` locative in train are left out, and those now stay `udep`. "Abl → `mod`" is right 98.7 % and stands.
+
+**The first bug reached the LLM.** Its few-shot examples are drawn from `gold/gold_sa.jsonl`, where every instrumental is
+`complement` for the same reason. It then called 67 % of bare instrumentals `comp:obl`, where 96 % of the
+subtyped ones fall in classes we call `mod`. That file still has the bug, so do not benchmark Sanskrit on it.
+
+**The fix.** `corpus_sa_mwt_rl3_norm` keeps the rules that survive (10 820 tokens) and returns the other 5 369
+Vedic tokens and all UFAL ones to `udep`:
+
+    python scripts/relabel_ext.py --lang sa --no-model --keep-subtype --out-suffix .relabeled_rules.conllu
+    python scripts/build_sa_udep_corpus.py
+
+No parser has been trained on it yet. LAS against it is not comparable with any earlier Sanskrit figure.
+
+**Open: what the subtypes should map to.** `@goal` and `@path` always become `comp:obl` and the rest always `mod`. So hu + Loc
+splits by subtype, although the case rule in `udep-relabel.md` treats the locative of hu as an adjunct, and
+`@lmod` under pratiṣṭhā and `@source` under muc are `mod` although the verb arguably selects them.

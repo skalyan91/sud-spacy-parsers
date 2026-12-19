@@ -43,7 +43,7 @@ SUD's documented default, by user decision.
 | en | — | 0.740 | 0.730 | large well-disambiguated verb set already |
 | zh | 0.190 | 0.307 | 0.356 | |
 | ko | 0.169 | 0.247 | 0.386 | at eojeol tokenisation this result is not yet reproduced |
-| sa | 0.404 | — | 0.352 | case-based; stays un-relabelled |
+| sa | 0.404 | — | 0.352 | case-based; relabelled in every wheel through 0.4.2, withdrawn 2026-12-20 (`sanskrit.md`) |
 | yue | 0.308 | 0.261 | 0.348 | |
 
 **Findings.**

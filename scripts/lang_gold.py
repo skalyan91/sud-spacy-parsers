@@ -189,7 +189,14 @@ def _derive_comp_frames(lang, thresh=0.85, minc=8):
 
 
 def derive_sa_comp_frames(thresh=0.85, minc=4):
-    """Sanskrit (verb-lemma, Case) complement frames from committed VERB<-nominal deps."""
+    """Sanskrit (verb-lemma, Case) complement frames from committed VERB<-nominal deps.
+
+    ⚠ `comp:obl@agent` IS NOT EVIDENCE OF A FRAME (fixed 2026-12-20). It marks the agent of a passive, which
+    any transitive verb allows, and counting it made every instrumental under kṛ, dā, āp, vac and abhipad a
+    selected complement (92 tokens, `anayā vīryam karoti` among them) while the annotators' own
+    `udep@instr` under the same verbs went to `mod`. All eight Ins frames, all three Gen frames and the
+    case-less one rested on it, and so did every Ins item in gold/gold_sa.jsonl.
+    """
     fr, seen = Counter(), Counter()
     for sid, toks in d.parse_conllu(FILES["sa"][0]):
         by = {t["id"]: t for t in toks}
@@ -198,11 +205,29 @@ def derive_sa_comp_frames(thresh=0.85, minc=4):
             if not h or h["upos"] != "VERB" or t["upos"] not in ("NOUN", "PRON", "ADJ", "NUM"):
                 continue
             key = (h["lemma"], _feat(t.get("feats"), "Case"))
+            if t["deprel"] == "comp:obl@agent":
+                continue
             if t["deprel"].startswith("comp:obl"):
                 fr[key] += 1; seen[key] += 1
             elif t["deprel"].split(":")[0].split("@")[0] == "mod":
                 seen[key] += 1
     return {k for k, c in fr.items() if c >= minc and c / seen[k] >= thresh}
+
+
+def derive_sa_goal_verbs():
+    """(verb lemma, Case) pairs the annotators give a `@goal`/`@path` dependent, from train.
+
+    `relabel_ext.py` resolves those to comp:obl, so a BARE dependent of the same verb in the same case is
+    ambiguous and must not be called `mod` from its case alone. On held-out subtyped tokens "Loc -> mod"
+    is right 74 % of the time, and 90 % once these pairs are left out.
+    """
+    out = set()
+    for sid, toks in d.parse_conllu(FILES["sa"][0]):
+        by = {t["id"]: t for t in toks}
+        for t in toks:
+            if t["deprel"] in ("udep@goal", "udep@path") and by.get(t["head"]):
+                out.add((by[t["head"]]["lemma"], _feat(t.get("feats"), "Case")))
+    return out
 
 
 for _l in ("fa", "ar", "la"):
