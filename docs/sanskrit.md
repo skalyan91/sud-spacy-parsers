@@ -552,6 +552,36 @@ the rest again (`scripts/sa_joint/oracles.py`):
 - **Consistency of the treebank**: 40 dev sentences of 6+ words also occur in train; the two annotations agree on 88.9 % of head+label pairs (95.1 % of heads).
   The parser scores 76.2 on them. Small sample, and copied annotation would raise it.
 
+### The editorial marks, read rather than cut at (2026-12-20)
+
+The treebank records the punctuation of its source editions in MISC (`Punctuation=fullStop|comma`), which `spacy convert`
+drops, so no parser here had seen it. `scripts/build_sa_marks.py` writes it beside each corpus (`*.marks.json`). In the
+training set 90 % of sentences end in a full stop, and 14 % have one INSIDE (often between a verb and the mantra it quotes). So a
+full stop is strong evidence of a boundary and not a rule, and cutting at each one, as `clause_parser` did, destroys those trees.
+
+The marks are a channel, not tokens: each token sees the marks beside it, and each candidate arc the marks it crosses
+(`scripts/sa_clause_cues.py`). A quarter of training items have them hidden, and joined items run to 2-5 sentences. A parser
+that reads marks (`meta["marks"]`) is handed the WHOLE text by `clause_parser` and decides where sentences end.
+Built by `scripts/sa_joint/chain5.sh`; root penalty 1.0, chosen on dev. Test LAS, mean of three seeds:
+
+| | before | reads marks |
+|---|---|---|
+| gold tokens, single sentences | 60.10 | **61.03** |
+| gold tokens, pairs | 57.55 | **59.73** |
+| gold tokens, runs of 5 (before: whole / cut at full stops) | 55.17 / 56.84 | **58.87** |
+| gold tokens, runs of 5, marks removed | 55.17 | 54.82 |
+| raw text with dandas, single (assembled pipeline) | 52.43 | **56.16** |
+| raw text with dandas, runs of 5 | 52.17 | **54.12** |
+| raw text without dandas, single | **55.36** | 54.90 |
+| raw text without dandas, runs of 5 | **50.67** | 50.21 |
+| UFAL (494 tokens) | 49.26 | 49.80 |
+
+The raw rows are `scripts/sa_joint/eval_marks_raw.py`. The 55.36 usually quoted for raw text was measured WITHOUT dandas; with them the
+old pipeline did 52.43. Text with no marks costs the new parser about 0.4. `Reported` F 85.9 -> 87.3 on test (dev 80.3 -> 79.8);
+`Idiom` F 61.9 -> 61.3.
+
+**Explicit clause cues added nothing** (`--cues`; `NEGATIVE-RESULTS.md`).
+
 ### The same, for the joint model without verb evidence
 
 26.6 % of tokens have the wrong head and 12.8 % the right head with the wrong label; 31 % are wrong for all three parser seeds. LAS is 48.0 on the

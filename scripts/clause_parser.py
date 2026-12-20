@@ -315,6 +315,20 @@ class ClauseParser:
             sentences.append(cur)
 
         n = len(doc)
+        # A parser that READS the marks gets the text whole: where a sentence ends is its decision (a full stop can
+        # stand between a verb and the mantra it quotes, and a sentence can end without one). `marks` tells it what
+        # follows each content token; the marks themselves are attached below, once the trees are known.
+        marks = None
+        if self.sent_scheme == "danda" and any(getattr(p, "reads_marks", False) for p in self._subpipes()):
+            content, marks, whole = [], [], []
+            for t in doc:
+                if not self._is_punct(t):
+                    content.append(t.i); marks.append(0); whole.append(("content", t.i))
+                    continue
+                whole.append(("mark", t.i))
+                if marks and not _is_closer(t.text):
+                    marks[-1] = max(marks[-1], 2 if sent_final(t) else 1)
+            sentences, boundary_puncts = ([whole] if content else []), []
         heads = list(range(n))          # default: self-head
         deps = ["dep"] * n
         tags = [doc[i].tag_ for i in range(n)]
@@ -375,6 +389,8 @@ class ClauseParser:
             # into a wrong one (`śriyaṃ`). `Doc()` takes no `norms` argument, hence the loop.
             for j, i in enumerate(content):
                 sub[j].norm_ = doc[i].norm_
+            if marks is not None:
+                sub.user_data["sa_marks"] = marks
             for p in pipes:
                 sub = p(sub)
             # EVERY root the sub-parse produced is kept, not just the first. spaCy derives
@@ -402,6 +418,34 @@ class ClauseParser:
             # Under `keep_marks` the parser has already attached them, so only the punctuation
             # morphology is imposed — a mark must never carry a content category either way.
             left_unit = []
+            if marks is not None:       # on the root of a tree that ends here, else on the head of the unit it closes
+                def top(i):
+                    while heads[i] != i:
+                        i = heads[i]
+                    return i
+                after = {}
+                nxt = None
+                for kind, i in reversed(items):
+                    if kind == "content":
+                        nxt = i
+                    after[i] = nxt
+                prev = None
+                for kind, i in items:
+                    if kind == "content":
+                        if prev is not None and prev != i - 1:
+                            left_unit = []
+                        left_unit.append(i)
+                        prev = i
+                        continue
+                    tags[i], poss[i] = self.punct_tag or punct_tag(doc[i].text), "PUNCT"
+                    if prev is None:    # an opening mark: to the tree that follows
+                        anchor = top(after[i])
+                    elif after[i] is None or top(after[i]) != top(prev):
+                        anchor = top(prev)
+                    else:
+                        anchor = self._unit_head(left_unit, heads)
+                    heads[i], deps[i] = anchor, "punct"
+                items = []
             for kind, i in items:
                 if kind == "content":
                     left_unit.append(i)

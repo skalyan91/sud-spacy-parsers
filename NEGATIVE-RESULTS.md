@@ -1735,3 +1735,18 @@ Dev, three seeds. Two ways of acting on the weakest construction, neither adopte
   glues them. The single-sentence test set cannot see that cost.
 - **A predicate picker for verbless sentences** (word class, neighbouring particles, position), added to the root scores: root right 55.3 -> 71.7 %
   in those with `hi` or `vai`, 57.2 -> 64.4 % in the others, LAS 61.14 -> 61.16. It does what it was built for; only 547 of 2 996 sentences are verbless.
+
+## sa: explicit cues to verbless, wh- and gapped clauses add nothing to the marks (2026-12-20)
+
+`train_arcfactored.py --marks --cues` tells the encoder, per stretch between two marks: whether it has a main verb, only a
+subordinate one, a participle or none; a wh-word; *na*; whether the stretch before had a main verb; and per token whether it
+stands before *hi*/*vai*, its place among the nominatives and whether another agrees with it, and whether it repeats the case
+sequence of the stretch before (gapping). The cues do correlate with a nominal root in the treebank: 27 % of all sentences have
+one, 50 % with *vai*, 51 % with a wh-word first, 46 % with an `orphan`.
+
+Dev, three seeds, against marks alone: LAS 61.82 / 61.90 (single), 59.71 / 59.53 (runs of 5). Root right: verbless 58.6 / 57.7,
+gapped and verbless 40.4 / 38.3, *hi*/*vai* verbless 60.9 / 56.6, wh-word 62.6 / 71.5 (82 sentences). `parataxis` F falls 23.2 to 20.3.
+A likely reason, not tested: the encoder already reads every word, lemma and case these are computed from.
+
+NB marks alone do NOT help the root of a sentence with no verb at all: 67.3 before, 63.5 with marks (562 sentences, dev), though
+the two arms also differ in root penalty and in the length of joined items. Verbless predicates remain the open problem.

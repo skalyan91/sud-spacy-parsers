@@ -612,6 +612,27 @@ def explode_sentences(docs):
     return out
 
 
+def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0):
+    """Give the docs the parser reads their editorial marks (and clause cues) -- see sa_clause_cues.py. `items` are the
+    gold docs: single sentences in corpus order, then joined_chunks (which record where they came from)."""
+    import sa_clause_cues as cc
+    M = json.loads(pathlib.Path(corpus_path(lang, split).replace(".spacy", ".marks.json")).read_text())
+    rng, k, a, out = np.random.default_rng(seed + 31), 0, 0, []
+    for g, p in zip(items, plain):
+        if "span" in g.user_data:
+            dk, x, y = g.user_data["span"]
+        else:
+            if a == len(M[k]):
+                k, a = k + 1, 0
+            dk, x, y = k, a, a + len(g); a = y
+        m = M[dk][x:y]
+        assert len(m) == len(g) == len(p)
+        p.user_data["sa_marks"] = [0] * len(m) if drop and rng.random() < drop else m
+        cc.stamp(p, cues)
+        out.append(cc.pair_buckets(cc.marks_of(p)))
+    return out
+
+
 def joined_chunks(docs, seed, sizes=(2, 2, 3)):
     """[(corpus doc index, 2-3 consecutive sentences of it as ONE item with one root per sentence)].
 
@@ -622,7 +643,9 @@ def joined_chunks(docs, seed, sizes=(2, 2, 3)):
         ss = list(d.sents); i = 0
         while i < len(ss) - 1:
             n = min(int(rng.choice(sizes)), len(ss) - i)
-            out.append((k, d[ss[i].start:ss[i + n - 1].end].as_doc())); i += n
+            x, y = ss[i].start, ss[i + n - 1].end
+            g = d[x:y].as_doc(); g.user_data["span"] = (k, x, y)
+            out.append((k, g)); i += n
     return out
 
 
@@ -979,6 +1002,10 @@ def main():
                     help="with --presegment: in each epoch a corpus doc is seen with this probability as runs of 2-3 "
                          "consecutive sentences instead of single ones (joined_chunks). --dev-select then "
                          "selects on single and joined dev sentences together")
+    ap.add_argument("--join-sizes", default="2,2,3", help="how many sentences a joined item may have")
+    ap.add_argument("--marks", action="store_true", help="sa: read the editorial marks (sa_clause_cues.py, <corpus>.marks.json)")
+    ap.add_argument("--cues", action="store_true", help="with --marks: the clause cues as well")
+    ap.add_argument("--marks-drop", type=float, default=0.25, help="share of training items shown without their marks")
     ap.add_argument("--barrier", action="store_true",
                     help="at EVAL, forbid arcs that cross a sentence-final mark (barrier_segments)")
     ap.add_argument("--test-corpus", default=None, help="score on this .spacy file instead of LANGS[lang]'s test")
@@ -1020,7 +1047,7 @@ def main():
     n_single, owner = len(tr), None
     if a.join:
         owner = [k for k, d in enumerate(tr_docs) for _ in d.sents]
-        ch = joined_chunks(tr_docs, a.seed)
+        ch = joined_chunks(tr_docs, a.seed, [int(x) for x in a.join_sizes.split(",")])
         tr = tr + [d for _, d in ch]; owner = np.array(owner + [k for k, _ in ch])
         print(f"  JOIN: {len(ch)} joined items; each doc joined with probability {a.join} per epoch", flush=True)
     print(f"  train {len(tr)} docs, test {len(te)}", flush=True)
@@ -1034,6 +1061,16 @@ def main():
     plain_tr = (jackknife_plain(nlp, tr_docs, a.jackknife, upstream, inputs) if a.jackknife
                 else make_plain(nlp, tr, upstream, inputs))
     plain_te = make_plain(nlp, te, upstream, inputs)
+    pair_tr = pair_te = None
+    if a.marks:
+        if a.pron or not (a.presegment and a.joint_label and a.joint) or a.jackknife or a.limit:
+            raise SystemExit("--marks needs --presegment --joint --joint-label, and not --pron, --jackknife or --limit")
+        pair_tr = stamp_marks(a.lang, "train", tr, plain_tr, a.cues, a.marks_drop, a.seed)
+        pair_te = stamp_marks(a.lang, "test", te, plain_te, a.cues)
+        cfg = json.loads(json.dumps(cfg)); kw = cfg["joint_embed"]["kwargs"]
+        extra = ["DEP"] + (["ENT_ID", "ENT_KB_ID"] if a.cues else [])
+        kw["attrs"] += extra; kw["rows"] += [32, 64, 256][:len(extra)]
+        print(f"  MARKS: channels {extra}", flush=True)
     print(f"  training UPOS accuracy as tagged: {upos_acc(plain_tr, tr):.2f}   test: {upos_acc(plain_te, te):.2f}",
           flush=True)
     if cfg.get("student"):
@@ -1090,6 +1127,7 @@ def main():
             n_dev_single = len(dev); dev = dev + dj
         check_inputs(dev, inputs, "dev")
         plain_dev = make_plain(nlp, dev, upstream, inputs)
+        pair_dev = stamp_marks(a.lang, "dev", dev, plain_dev, a.cues) if a.marks else None
     if a.joint_label:
         lemvec_dim = 0
         if a.lemvec:
@@ -1121,7 +1159,7 @@ def main():
                            n_lemvec_dim=lemvec_dim,
                            n_morphhash_bins=(N_MORPHHASH_BINS if a.morphhash else 0),
                            feat_bins=(feat_bins if feat_names else None),
-                           n_pron_bins=(N_PRON_BINS if a.pron else 0),
+                           n_pron_bins=(N_PRON_BINS if a.pron else 13 if a.marks else 0),
                            n_lemvec_dep_dim=lemvec_dep_dim,
                            n_bertvec_dim=bertvec_dim)
         # ⚠ sud_joint_biaffine.py deliberately keeps float64 (precision for its OWN gradient
@@ -1181,6 +1219,8 @@ def main():
     if a.joint_label and a.pron:
         pron_tr = [preverbal_buckets(d, a.window) for d in plain_tr]
         pron_te = [preverbal_buckets(d, a.window) for d in plain_te]
+    if a.marks:                     # the (head, dependent) scatter term `pron` is the same shape
+        pron_tr, pron_te = pair_tr, pair_te
     lemvec_dep_tr = lemvec_dep_te = None
     if a.joint_label and a.lemvec_dep:
         lemvec_dep_tr = [lemma_vecs_dep(d, cfg["lemvec_table"]) for d in plain_tr]
@@ -1201,10 +1241,10 @@ def main():
                   morph_hash_buckets(d) if a.morphhash else None,
                   ({name: feat_buckets(d, name, feat_vocab_idx[name]) for name in feat_names}
                    if feat_names else None),
-                  preverbal_buckets(d, a.window) if a.pron else None,
+                  preverbal_buckets(d, a.window) if a.pron else pair_dev[k] if a.marks else None,
                   lemma_vecs_dep(d, cfg["lemvec_table"]) if a.lemvec_dep else None,
                   lemma_vecs(d, bertvec_table_path) if a.bertvec else None)
-                 for d in plain_dev]
+                 for k, d in enumerate(plain_dev)]
     drng = np.random.default_rng(1234 + 7919 * a.seed)
     best = (-1.0, -1)
     if a.eval_ckpt:
@@ -1391,6 +1431,7 @@ def main():
                  "feat_vocab": ({name: [list(v) for v in feat_vocabs[name]] for name in feat_names}
                                 if (a.joint_label and feat_names) else None),
                  "pron": bool(a.joint_label and a.pron),
+                 "marks": bool(a.marks), "cues": bool(a.cues),
                  "lemvec_dep": bool(a.joint_label and a.lemvec_dep),
                  "bertvec": bool(a.joint_label and a.bertvec),
                  # ⚠ the ACTUAL path read (real or the '_shuf' shuffled-control filename), not just

@@ -394,7 +394,7 @@ for lang in "$@"; do
     # SA_BASE=training_sa_mp2_sub_s1/model-best rebuilds the transition arm.
     # SUPERSEDED the same day, unreleased: that arm was trained on mod/comp:obl labels an LLM had decided.
     # The default is now the joint reading + tree model on the corrected labels (docs/sanskrit.md has the build).
-    sa)           base="${SA_BASE:-training_sa_rl4j_ev_s0_graft}" ;;
+    sa)           base="${SA_BASE:-training_sa_rl4m_ev_s0_graft}" ;;
     # ko ships the EOJEOL arm, trained on the ORIGINAL SUD_Korean-GSD with spaCy's rule tokeniser
     # instead of mecab morphemes. The point is tokenisation fidelity: against that treebank the
     # shipped tokeniser now scores TOK 99.77, where the morpheme arm scored 0.3070 (strict span
@@ -942,7 +942,7 @@ PKUSEG
        # above, since the alternative is an E893 the missing---code guard exists specifically to
        # catch before it reaches a user.
        pkg sa  "$work" sud_vedic_ufal_dcs \
-            "$CODE_REP,scripts/sa_tokenizer.py,scripts/clause_parser.py,scripts/sa_presegment.py,scripts/sud_unsandhi.py,scripts/sud_affix_embed.py,scripts/sa_devanagari.py,scripts/sud_analyser_embed.py,scripts/sud_arcfactored_parser.py,scripts/sud_joint_biaffine.py,scripts/train_arcfactored.py,scripts/sud_cle.py,scripts/sud_morph_pair.py,scripts/sud_joint_reading.py" ;;
+            "$CODE_REP,scripts/sa_tokenizer.py,scripts/clause_parser.py,scripts/sa_presegment.py,scripts/sud_unsandhi.py,scripts/sud_affix_embed.py,scripts/sa_devanagari.py,scripts/sud_analyser_embed.py,scripts/sud_arcfactored_parser.py,scripts/sud_joint_biaffine.py,scripts/train_arcfactored.py,scripts/sud_cle.py,scripts/sud_morph_pair.py,scripts/sud_joint_reading.py,scripts/sa_clause_cues.py" ;;
        # yue ships NO Shared layer: trained F 21.5 at P 27.7 on 74 test tokens, with the candidate
        # mask reaching 28.4 % of gold. The trained pipe is DROPPED rather than left in place, so
        # the wheel carries no weights it never uses -- and so `Shared` keeps coming out of the

@@ -48,6 +48,7 @@ from sud_cle import mst  # noqa: E402
 from sud_joint_biaffine import JointBiaffine  # noqa: E402
 from sud_joint_reading import JointReading  # noqa: E402
 from sud_morph_pair import MorphPair  # noqa: E402
+import sa_clause_cues as _cc  # noqa: E402
 import train_arcfactored as _tr  # noqa: E402
 
 NEG = -1e4
@@ -59,13 +60,14 @@ NEG = -1e4
 MAX_SPAN = 300
 
 
-def _spans(doc, limit=MAX_SPAN):
+def _spans(doc, limit=MAX_SPAN, marks=None):
     """Consecutive (start, end) covering `doc`, each <= limit tokens, cut after punctuation where the
     second half of the window has any and at the limit where it does not."""
     out, a, n = [], 0, len(doc)
     while n - a > limit:
         cut = next((i + 1 for i in range(a + limit - 1, a + limit // 2, -1)
-                    if not any(c.isalnum() for c in doc[i].text) and doc[i].text != "_"), a + limit)
+                    if (marks[i] == 2 if marks else
+                        not any(c.isalnum() for c in doc[i].text) and doc[i].text != "_")), a + limit)
         out.append((a, cut))
         a = cut
     out.append((a, n))
@@ -116,6 +118,11 @@ class ArcFactoredParser:
         """clause_parser asks this: the parse may have changed POS and FEATS, so a re-parse must carry them."""
         return self.joint is not None
 
+    @property
+    def reads_marks(self):
+        """clause_parser asks this: hand over the whole text with its marks instead of cutting at them."""
+        return bool(self.meta and self.meta.get("marks"))
+
     def score(self, examples, **kwargs):
         """spaCy's own parser scorer. Without this `nlp.evaluate` omitted dep_uas/dep_las silently."""
         return parser_score(examples, **kwargs)
@@ -128,19 +135,28 @@ class ArcFactoredParser:
         n = len(doc)
         if n == 0:
             return doc
-        X = self.encoder.predict([doc])[0]
-        spans = _spans(doc)
+        marks = None
+        if self.meta.get("marks"):          # sa: editorial marks and clause cues, on a private copy
+            marks = _cc.marks_of(doc)
+            seen = doc.copy()
+            seen.user_data["sa_marks"] = marks
+            _cc.stamp(seen, self.meta.get("cues"))
+            X = self.encoder.predict([seen])[0]
+        else:
+            X = self.encoder.predict([doc])[0]
+        spans = _spans(doc, marks=marks)
         cand, picks = None, []
         if self.joint is not None:
             mo = self.nlp.get_pipe("morphologizer")
             cand = self.joint.candidates(doc, mo)
         if len(spans) == 1:
-            heads, labels, conf = self._decode(X, doc, cand, picks)
+            heads, labels, conf = self._decode(X, doc, cand, picks, marks)
             doc._.arc_scores = self._last_arc_scores
         else:                               # arc_scores stays None: there is no whole-doc matrix
             heads, labels, conf = [], [], []
             for a, b in spans:
-                h, lab, c = self._decode(X[a:b], doc[a:b], cand and tuple(x[a:b] for x in cand), picks)
+                h, lab, c = self._decode(X[a:b], doc[a:b], cand and tuple(x[a:b] for x in cand), picks,
+                                         marks and marks[a:b])
                 heads += [0 if x == 0 else int(x) + a for x in h]
                 labels += lab
                 for e in c:                 # alternative heads are doc indices, like the heads
@@ -160,7 +176,7 @@ class ArcFactoredParser:
                 t.set_morph(mo.cfg["labels_morph"].get(lab, "") or "")
         return doc
 
-    def _decode(self, X, doc, cand=None, picks=None):
+    def _decode(self, X, doc, cand=None, picks=None, marks=None):
         """The JointBiaffine forward pass + CLE decode, reimplemented against the loaded weight
         dict (`doc` may be a Span: only iteration and len are used) -- MUST STAY IN SYNC with `sud_joint_biaffine.JointBiaffine.forward`/`decode_scores`
         and with `analyse_arcfactored.py`'s `predict_from_X_joint_label`, which this mirrors."""
@@ -206,6 +222,8 @@ class ArcFactoredParser:
                 combined = combined + P[key].T[fb][None, :, :]
         if meta.get("direction") and "direction" in P:
             combined = combined + P["direction"].T[_tr.direction_buckets(n, meta["window"])]
+        if meta.get("marks"):               # same scatter term as `pron`, over the marks an arc crosses
+            combined = combined + P["pron"].T[_cc.pair_buckets(marks if marks is not None else _cc.marks_of(doc))]
         if meta.get("pron") and "pron" in P:
             combined = combined + P["pron"].T[_tr.preverbal_buckets(doc, meta["window"])]
         if meta.get("lemvec_dep") and "lemvec_dep" in P:
