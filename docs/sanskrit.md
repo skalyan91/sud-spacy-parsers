@@ -411,7 +411,7 @@ The Vedic treebank leaves 16 189 tokens as `udep`. The corpus every parser throu
 `complement` for the same reason. It then called 67 % of bare instrumentals `comp:obl`, where 96 % of the
 subtyped ones fall in classes we call `mod`. That file still has the bug, so do not benchmark Sanskrit on it.
 
-**The fix.** `corpus_sa_mwt_rl3_norm` keeps the rules that survive, with the verb rules below (10 881 tokens), and returns the other 5 308
+**The fix.** `corpus_sa_mwt_rl3_norm` keeps the rules that survive, with the verb rules below (10 888 tokens), and returns the other 5 301
 Vedic tokens and all UFAL ones to `udep`:
 
     python scripts/relabel_ext.py --lang sa --no-model --keep-subtype --out-suffix .relabeled_rules.conllu
@@ -421,14 +421,14 @@ No parser has been trained on it yet. LAS against it is not comparable with any 
 
 ### Verbs that select their oblique (ruled 2026-12-20)
 
-By default `@goal` and `@path` become `comp:obl` and the other subtypes `mod`. Four verbs override that, subtyped or bare
+By default `@goal` and `@path` become `comp:obl` and the other subtypes `mod`. Four verbs override that, subtyped or bare, also under a preverb
 (`SA_OBLIQUE_VERBS` and `sa_verb_label` in `relabel_ext.py`):
 
 | verb | oblique | tokens newly `comp:obl` |
 |---|---|---|
-| pratiṣṭhā "stand firm in" | locative | 120 |
+| pratiṣṭhā "stand firm in", pratiṣṭhāpay "establish in" | locative | 120 + 26 |
 | hu "offer into" | locative, except time and place of the rite | 79, beside 104 `@goal` |
-| muc "release from" | ablative, or anything tagged `@source` | 47 |
+| muc "release from", and pra-, vi-, vipra-, nir-, sampra-muc | ablative, or anything tagged `@source` | 47 + 25 |
 | bhī "fear" | ablative, or anything tagged `@source` | 20 |
 
 **The null-instantiation check.** The question was whether an unexpressed oblique is definite (DNI: the context must supply
@@ -453,4 +453,4 @@ source or the thing feared in every Rigvedic token the rule relabels but one: *s
 fear"), so it stays `udep` (`SA_VERB_EXCEPTIONS`). They also read *juhvé* at 4.37.3 as hu "offer", not hve. Thomson's *Ancient
 Sanskrit Online* (with Slocum) says √bhī "takes the ablative" (lesson 8, on 8.47.18). The sūtras and Brāhmaṇas are unchecked.
 
-**Not covered:** prefixed verbs with their own lemma (vimuc, pramuc, pratiṣṭhāpay) and other verbs of the same classes (trā).
+**Not covered:** other verbs of the same classes (trā, 4 tokens) and prefixed hu (prahu, āhu, 2 tokens).

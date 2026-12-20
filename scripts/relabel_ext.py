@@ -107,6 +107,9 @@ def ko_case_label(toks, by, t, head):
 # Verbs that select an oblique the subtype/case rules would otherwise call `mod` (ruled 2026-12-20, see
 # docs/sanskrit.md, "Verbs that select their oblique"): verb lemma -> (Case, the annotators' subtype).
 SA_OBLIQUE_VERBS = {"pratiṣṭhā": ("Loc", "lmod"), "muc": ("Abl", "source"), "bhī": ("Abl", "source")}
+# the same roots under a preverb, or as the causative "establish in"
+SA_OBLIQUE_VERBS |= {"pratiṣṭhāpay": ("Loc", "lmod")}
+SA_OBLIQUE_VERBS |= dict.fromkeys(("pramuc", "vimuc", "vipramuc", "nirmuc", "sampramuc"), ("Abl", "source"))
 # ṚV 1.58.5 sthātuḥ: tagged Abl under bhī, but it is the subject ("the still and the moving fear", Jamison & Brereton)
 SA_VERB_EXCEPTIONS = {("581141_1", 1)}
 SA_HU_TABLE = pathlib.Path(__file__).resolve().parent.parent / "gold" / "sa_hu_locatives.tsv"
