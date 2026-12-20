@@ -1726,3 +1726,12 @@ fair, but none says what the intervention does for a parser whose inputs are rig
   and +0.02 LAS.
 
 What did help, at no training cost, was evidence about the VERB: label counts by head lemma and case, +0.49 LAS (`docs/sanskrit.md`).
+
+## sa: fixing the root of verbless sentences barely moves LAS (2026-12-20)
+
+Dev, three seeds. Two ways of acting on the weakest construction, neither adopted:
+
+- **Penalising extra roots**: root set right 75.2 -> 84.5 %, LAS 61.14 -> 61.29; but on joined pairs of sentences LAS 56.76 -> 54.62, because it
+  glues them. The single-sentence test set cannot see that cost.
+- **A predicate picker for verbless sentences** (word class, neighbouring particles, position), added to the root scores: root right 55.3 -> 71.7 %
+  in those with `hi` or `vai`, 57.2 -> 64.4 % in the others, LAS 61.14 -> 61.16. It does what it was built for; only 547 of 2 996 sentences are verbless.

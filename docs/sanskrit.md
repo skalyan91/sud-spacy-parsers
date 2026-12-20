@@ -491,6 +491,21 @@ The root decides much of the rest: LAS is 67.8 in sentences whose root is right 
 picks the wrong one (10.9 %). 31.0 % of tokens are wrong for all three seeds, and in two thirds of those the three make the SAME mistake.
 2.6 points are the right head and relation with only the `@subtype` wrong. Raw text loses 4.6 points to segmentation.
 
+### `iti`, `hi`, and joined sentences (2026-12-20)
+
+**Where `iti` attaches is a rule of the annotation.** Its complement is the last UNIT of the quotation, not the quotation. Where the quotation has
+several units, `iti` takes the place of the last one in their chain, with the relation that unit would have had: `flat` in a quoted mantra (48 % of training `iti`;
+complement the previous word and head the word before that, 100 % of 2 229), `parataxis` between clauses (10 %), `cc` or `conj:coord`
+(4 %). The FIRST unit, not `iti`, then attaches to the verb. Only for a quotation of one unit does `iti` itself attach to the verb of saying.
+Dev UAS on `iti`: flat chain 88.2, directly to the left 67.1, to the right 65.2, parataxis chain 34.5 (there the parser mostly picks the verb of saying).
+
+**`hi` and `vai` say which side the predicate is on**, more than that there is no verb (36 % and 53 % of their clauses are verbless, against 26 %).
+In verbless training sentences the word before the particle is the predicate if it is an adjective (101 of 111) or a noun followed by a pronoun (48 of 57),
+and usually if it is a noun followed by a noun (231 of 302); after a pronoun the predicate follows (132 of 153).
+
+**Two sentences parsed as one** cost 4.4 LAS here, 4.0-4.6 with the scorer and 7.0-7.6 with the transition parser: every parser trains on single sentences.
+No standard metric shows it. `scripts/sa_joint/joined.py`.
+
 ### The same, for the joint model without verb evidence
 
 26.6 % of tokens have the wrong head and 12.8 % the right head with the wrong label; 31 % are wrong for all three parser seeds. LAS is 48.0 on the
