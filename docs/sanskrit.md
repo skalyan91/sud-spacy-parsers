@@ -655,3 +655,23 @@ Three parser seeds, one tagger seed, gold tokens, root penalty 1.0 chosen before
 - Still to do before it can ship: a torch-free runtime, wheel size, peak memory on a long call, raw text,
   `Reported` and `Idiom`. `seal_sa_arcfactored.py` refuses this joint model beside the old morphologizer, rightly;
   `eval6.py` attaches it for research only.
+
+### Third error analysis: the new tagger and the retrained parser (dev, three seeds, 2026-12-21)
+
+`scripts/sa_joint/dump7.py` parses dev twice, with predicted readings and with gold readings given; `errors7.py` compares.
+LAS 62.4: 12.6 % of tokens have the right head and the wrong relation, 25.0 % the wrong head. Gold readings give 66.7, but they
+remove only **12 % of the head errors**; the rest of their gain is in relations (subject/object/`det`/vocative/dative).
+The head errors are structural:
+
+- **One level too high (23 % of head errors)**: a nominal modifier goes to the verb instead of its noun (gold noun, chosen
+  verb in 45 % of them): `mod` NOUN/ADJ, `det` PRON, `conj:coord`. Agreeing case does not stop it (*suhṛde brāhmaṇāya
+  prayacchati*: *suhṛde* to the verb).
+- **One level too low (20 %)**: a particle or adverb (`discourse`, `mod` ADV) goes to a noun instead of the verb.
+- **Roots (20 %)**: 77 % of sentences have the right root set; an extra root (12.5 % of sentences, LAS 55) or the wrong
+  word (10.3 %, LAS 34) take the rest, mostly between nouns in verbless sentences.
+- In another clause 14 %, arc reversed 11 %. UAS falls with gold arc length: 82 (adjacent), 67, 60, 44 (8+ words).
+
+Relations: `mod` is 32 % of all errors; `udep` (the tokens returned to `udep` by ruling) scores 13.8 because the parser
+calls them `mod`, 5.7 % of errors; then `comp:obl` against `comp:obj`/`mod`, `comp:pred` (LAS 38) against subject/object.
+Against the second analysis (same constructions, same counts): subject of a verb 74.2 -> 77.3, of a nominal predicate
+39.5 -> 46.4, participles 43.5 -> 48.4. 29 % of tokens are wrong for all three seeds, 63 % of those the same way.
