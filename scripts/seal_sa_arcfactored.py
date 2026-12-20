@@ -76,6 +76,13 @@ def main():
     assert nlp.pipe_names == before + ["parser"] + after, \
         f"pipeline order changed unexpectedly: {nlp.pipe_names}"
 
+    # The base brings its own scores; the parse ones, and with a joint model POS and FEATS too, are not ours.
+    from gold_tok_corpus import NormCorpus
+    ex = list(NormCorpus(meta["corpus"]["dev"], gold_preproc=True)(nlp))
+    scores = nlp.evaluate(ex)
+    nlp.meta["performance"] = {k: v for k, v in scores.items() if k != "speed" and not k.startswith(("token_", "sents_"))}
+    print("  dev, sealed pipeline: UAS %.2f LAS %.2f" % (100 * scores["dep_uas"], 100 * scores["dep_las"]), flush=True)
+
     out = pathlib.Path(a.out)
     nlp.to_disk(out)
     print(f"  saved -> {out}  pipe_names={nlp.pipe_names}", flush=True)

@@ -431,6 +431,8 @@ class ClauseParser:
                 heads[pi] = anchor
                 deps[pi] = "punct"
 
+        if self.sent_scheme == "danda":     # sa: the whole-doc pass reads a double danda as a neuter accusative
+            morphs = ["" if poss[i] == "PUNCT" else m for i, m in enumerate(morphs)]
         out = Doc(self.nlp.vocab, words=[t.text for t in doc],
                   spaces=[bool(t.whitespace_) for t in doc],
                   heads=heads, deps=deps, tags=tags, pos=poss,

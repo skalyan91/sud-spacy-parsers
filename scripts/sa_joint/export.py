@@ -24,7 +24,11 @@ if a.evidence:
     for d in DocBin().from_disk(a.evidence).get_docs(spacy.blank("xx").vocab):
         for t in d:
             if t.head.i != t.i and t.head.pos_ in ("VERB", "ADJ", "NOUN"):
-                k = dep_class(t.pos_, ",".join(t.morph.get("Case"))); j = li.get(t.dep_, -1); B[k][j] += 1; H[t.head.lemma_ + "\t" + k][j] += 1
+                k = dep_class(t.pos_, ",".join(t.morph.get("Case"))); j = li.get(t.dep_, -1)
+                # NOMINALS ONLY. Counting clauses, particles and auxiliaries too is worth +0.05 LAS and costs parataxis
+                # F 25.4 -> 20.9 and comp:aux 55.9 -> 37.1 (dev): iti goes to comp:obj under any verb of saying.
+                if not k.startswith("N|"): continue
+                B[k][j] += 1; H[t.head.lemma_ + "\t" + k][j] += 1
     ev = LabelEvidence({k: dict(c) for k, c in H.items()}, {k: dict(c) for k, c in B.items()}, len(labels), a.evidence_weight, a.shrink)
     print("evidence for", len(H), "lemma x case pairs")
 JointReading(MorphPair(z["voc"], labels, w, 1.0), mo.labels, a.K, a.rounds, a.unary, a.scale, evidence=ev).to_disk(a.out)

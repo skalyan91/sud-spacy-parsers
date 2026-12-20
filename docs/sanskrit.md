@@ -450,14 +450,15 @@ made on dev; raw and UFAL go through the tokeniser and `clause_parser`):
 | transition | 70.20 / 57.06 | 79.73 | | 52.75 | 45.01 |
 | arc-factored + scorer | 72.21 / 59.26 | 79.73 | 38.7 | 54.58 | 48.99 |
 | joint | 72.67 / 59.82 | 82.40 | 37.8 | 55.06 | 49.19 |
-| **joint + verb evidence** | **72.66 / 60.18** | **82.38** | **43.5** | **55.40** | 49.13 |
+| **joint + verb evidence** | **72.68 / 60.23** | **82.38** | **43.1** | **55.39** | 49.19 |
 
 **Verb evidence** (`LabelEvidence` in `sud_joint_reading.py`): training-set counts of label by (head lemma, dependent class and case), shrunk
-towards the counts for that class and case, added to the arc scores as a log ratio at weight 0.5. Nothing is refitted. Dev 60.69 -> 61.18,
-up for all nine pairings of joint fit and parser.
+towards the counts for that class and case, added to the arc scores as a log ratio at weight 0.5. Nothing is refitted. Dev 60.68 -> 61.14, up for
+all three parsers. NOMINAL dependents only: counting clauses, particles and auxiliaries as well gives 61.19 but takes parataxis F from 25.4 to
+20.9 and comp:aux from 55.9 to 37.1, since *iti* then goes to `comp:obj` under any verb of saying.
 
-**Runtime.** `scripts/sud_joint_reading.py`, numpy; identical to the torch model on all 23 862 dev tokens for three parser seeds. 6.4 ms per
-gold-token sentence against 3.9 with the scorer. One 12 000-character call takes 17 s and peaks at 1.9 GB, against 8 s and 1.5 GB. Build:
+**Runtime.** `scripts/sud_joint_reading.py`, numpy; identical to the torch model on all 23 862 dev tokens for three parser seeds. 3.9 ms per
+gold-token sentence against 2.2 with the scorer, on an idle machine. One 12 000-character call takes 8 s and peaks at 1.9 GB, against 3 s and 1.5 GB. Build:
 
     python scripts/sa_joint/export.py models/sa_joint/jn_jktrain_T3_s0.pt training_sa_mp2_sub_s1/model-best \
         training_sa_arcfactored_rl3_s0 models/sa_joint/rl3ev_s0.npz --unary .5 --scale .6 \
@@ -465,9 +466,32 @@ gold-token sentence against 3.9 with the scorer. One 12 000-character call takes
     python scripts/seal_sa_arcfactored.py --checkpoint training_sa_arcfactored_rl3_s0 \
         --joint-reading models/sa_joint/rl3ev_s0.npz --out training_sa_joint_ev_s0_graft
 
-Not released. The MISC rules (`Reported`, `Idiom`) read the parse and have NOT been re-measured on this arm.
+**Release checks (2026-12-20; wheel 0.6.0 built locally, NOT released).** MISC rules, mean F of three seeds (transition / scorer / this arm):
+Reported test 70.2 / 67.5 / 66.5 and dev 61.2 / 64.7 / 64.3, so the order is not stable; Idiom 62.9 / 62.5 / 62.4; InIdiom 67.2 / 67.2 / 67.1.
+The installed wheel, with no repo code on its path, gives the same head, label and FEATS as the repo pipeline on all 20 619 test tokens.
+Two defects found and fixed: a double daṇḍa carried `Case=Acc` (in every earlier arm too), and the wheel metadata quoted the scores of the base
+transition parser. ⚠ A full-pipeline LAS that counts the treebank's elided `_` tokens reads 1.5 low, because `clause_parser` takes `_` for punctuation.
 
-### Where the errors are (dev, joint model without verb evidence)
+### Where the errors are, by construction (dev, final model)
+
+| | tokens | UAS | LAS | share of errors |
+|---|---|---|---|---|
+| all | 23 862 | 73.5 | 61.1 | |
+| subject of a verb | 1 565 | 82.7 | 74.2 | 4.3 % |
+| subject of a nominal predicate | 800 | 53.7 | 39.5 | 5.2 % |
+| root that is a verb / is not | 2 199 / 797 | 96.4 / 69.0 | same | 0.8 / 2.7 % |
+| participle | 958 | 59.4 | 43.5 | 5.8 % |
+| `conj:coord` with no conjunction | 1 194 | 52.9 | 44.7 | 7.1 % |
+| nominative `mod` | 609 | 49.2 | 27.9 | 4.7 % |
+| locative `mod` | 376 | 68.1 | 33.7 | 2.7 % |
+| *iti* itself | 768 | 68.5 | 62.0 | 3.1 % |
+| adverbs and particles | 4 214 | 74.4 | 66.5 | 15.2 % |
+
+The root decides much of the rest: LAS is 67.8 in sentences whose root is right (75.2 %), 54.2 where the parser adds a root (13.9 %) and 32.7 where it
+picks the wrong one (10.9 %). 31.0 % of tokens are wrong for all three seeds, and in two thirds of those the three make the SAME mistake.
+2.6 points are the right head and relation with only the `@subtype` wrong. Raw text loses 4.6 points to segmentation.
+
+### The same, for the joint model without verb evidence
 
 26.6 % of tokens have the wrong head and 12.8 % the right head with the wrong label; 31 % are wrong for all three parser seeds. LAS is 48.0 on the
 Ṛgveda, 51.7 on the other mantra texts and 62-65 on prose; 38.0 on crossing arcs. Merging `udep`, `mod` and `comp:obl` would give 65.0.
