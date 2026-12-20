@@ -544,11 +544,11 @@ the rest again (`scripts/sa_joint/oracles.py`):
 - **Joined pairs**: 51 % of pairs are still connected into one tree (68 % before). LAS is 64.7 where they are kept apart and 53.8 where they are not. Two verbal
   sentences are connected 40 % of the time, pairs with a verbless one 59-69 %. The commonest false link is `mod` (41 %).
 - **`parataxis` F fell 31.8 -> 22.1, and joining caused it** (the single-sentence parser on the same labels has 31.8): two clauses side by side now look like two sentences.
-- **`iti`**: UAS 72, LAS 61. `iti` continuing an interrupted quotation (`parataxis`, 18) is never right, nor is the label on an object predicate (`comp:pred` right of `iti`, 12).
+- **`iti`**: UAS 72, LAS 61. `iti` linked by `parataxis` (18) is never right, nor is the label on an object predicate (`comp:pred` right of `iti`, 12).
 - **Quoted mantras**: a quotation is chained by `flat` or parsed, by a convention that goes mostly by TEXT (the majority for the text is right for 80 % of dev quotations).
   The parser starts one way and finishes the other in 12 % of them; those tokens score 33-40, against 87 for a mantra chained throughout.
 - **Particles**: where `vai`, `hi` or `ca` is wrong, it is mostly because the clause head is (22 of the 29 points for `vai`). `yat` is different: LAS 32, and its subtype is the annotators'
-  reading of the clause (cause, condition, time) on about half its tokens.
+  reading of the clause (cause, condition, time) on about 30 % of its tokens.
 - **Consistency of the treebank**: 40 dev sentences of 6+ words also occur in train; the two annotations agree on 88.9 % of head+label pairs (95.1 % of heads).
   The parser scores 76.2 on them. Small sample, and copied annotation would raise it.
 
