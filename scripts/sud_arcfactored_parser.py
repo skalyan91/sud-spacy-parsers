@@ -46,6 +46,7 @@ from spacy.tokens import Doc, Token
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sud_cle import mst  # noqa: E402
 from sud_joint_biaffine import JointBiaffine  # noqa: E402
+from sud_joint_reading import JointReading  # noqa: E402
 from sud_morph_pair import MorphPair  # noqa: E402
 import train_arcfactored as _tr  # noqa: E402
 
@@ -99,14 +100,21 @@ class ArcFactoredParser:
     from-scratch build during training) may raise on missing content; `__call__` on an empty shell
     is a programming error, not a runtime one worth guarding softly."""
 
-    def __init__(self, vocab, name="arcfactored_parser"):
+    def __init__(self, vocab, name="arcfactored_parser", nlp=None):
         self.vocab = vocab
+        self.nlp = nlp                  # only the joint reading model needs it: to reach the morphologizer
         self.name = name
         self.meta = None
         self.P = None
         self.encoder = None
         self.upstream = None
         self.morph_pair = None          # optional second scorer; None on checkpoints without one
+        self.joint = None               # optional joint reading + tree model, instead of morph_pair
+
+    @property
+    def writes_morph(self):
+        """clause_parser asks this: the parse may have changed POS and FEATS, so a re-parse must carry them."""
+        return self.joint is not None
 
     def score(self, examples, **kwargs):
         """spaCy's own parser scorer. Without this `nlp.evaluate` omitted dep_uas/dep_las silently."""
@@ -122,13 +130,17 @@ class ArcFactoredParser:
             return doc
         X = self.encoder.predict([doc])[0]
         spans = _spans(doc)
+        cand, picks = None, []
+        if self.joint is not None:
+            mo = self.nlp.get_pipe("morphologizer")
+            cand = self.joint.candidates(doc, mo)
         if len(spans) == 1:
-            heads, labels, conf = self._decode(X, doc)
+            heads, labels, conf = self._decode(X, doc, cand, picks)
             doc._.arc_scores = self._last_arc_scores
         else:                               # arc_scores stays None: there is no whole-doc matrix
             heads, labels, conf = [], [], []
             for a, b in spans:
-                h, lab, c = self._decode(X[a:b], doc[a:b])
+                h, lab, c = self._decode(X[a:b], doc[a:b], cand and tuple(x[a:b] for x in cand), picks)
                 heads += [0 if x == 0 else int(x) + a for x in h]
                 labels += lab
                 for e in c:                 # alternative heads are doc indices, like the heads
@@ -140,9 +152,15 @@ class ArcFactoredParser:
             t.head = doc[i] if heads[i] == 0 else doc[heads[i] - 1]
             t.dep_ = labels[i]
             t._.parse_conf = conf[i]
+        # Only now: the features above were read off the first reading of every token.
+        for t, k in zip(doc, picks):
+            if k >= 0:
+                lab = mo.labels[k]
+                t.pos = mo.cfg["labels_pos"].get(lab, 0)
+                t.set_morph(mo.cfg["labels_morph"].get(lab, "") or "")
         return doc
 
-    def _decode(self, X, doc):
+    def _decode(self, X, doc, cand=None, picks=None):
         """The JointBiaffine forward pass + CLE decode, reimplemented against the loaded weight
         dict (`doc` may be a Span: only iteration and len are used) -- MUST STAY IN SYNC with `sud_joint_biaffine.JointBiaffine.forward`/`decode_scores`
         and with `analyse_arcfactored.py`'s `predict_from_X_joint_label`, which this mirrors."""
@@ -197,6 +215,11 @@ class ArcFactoredParser:
             combined = combined + self.morph_pair.scale * self.morph_pair.logits(doc, meta["window"])
         mask = _window_mask(n, meta["window"]).T
         combined = np.where(mask[:, :, None], combined, NEG)
+        if cand is not None:
+            ids, lp, index = cand
+            combined, pick = self.joint.decode(combined, ids, lp, meta["window"])
+            # the first reading is what the token already carries
+            picks += [int(index[i, k]) if k else -1 for i, k in enumerate(pick)]
         S, chosen = combined.max(-1), combined.argmax(-1)
         Sq = np.full((n + 1, n + 1), NEG, dtype="float64")
         Sq[:, 1:] = S
@@ -308,6 +331,8 @@ class ArcFactoredParser:
                                  vectors=self._bertvec_V)
         if self.morph_pair is not None:
             self.morph_pair.to_disk(out / "morph_pair.npz")
+        if self.joint is not None:
+            self.joint.to_disk(out / "joint_reading.npz")
 
     def from_disk(self, path, exclude=()):
         inp = pathlib.Path(path)
@@ -351,9 +376,15 @@ class ArcFactoredParser:
             raise ValueError(f"{self.name}: meta.json names a morph_pair scorer but {mp_path} is missing")
         if self.morph_pair is not None and self.morph_pair.labels != self.meta["labels"]:
             raise ValueError(f"{self.name}: morph_pair label order differs from that of the parser")
+        jr_path = inp / "joint_reading.npz"
+        self.joint = JointReading.from_disk(jr_path) if jr_path.exists() else None
+        if self.meta.get("joint_reading") and self.joint is None:
+            raise ValueError(f"{self.name}: meta.json names a joint reading model but {jr_path} is missing")
+        if self.joint is not None and (self.joint.labels != self.meta["labels"] or self.morph_pair is not None):
+            raise ValueError(f"{self.name}: joint reading model has another label order, or sits beside a morph_pair")
         return self
 
 
 @Language.factory("sud_arcfactored_parser")
 def make_arcfactored_parser(nlp, name):
-    return ArcFactoredParser(nlp.vocab, name=name)
+    return ArcFactoredParser(nlp.vocab, name=name, nlp=nlp)

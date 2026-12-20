@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, "scripts")
 import seg_code  # noqa: F401
 import spacy
+from sud_joint_reading import JointReading
 from sud_morph_pair import MorphPair
 import sud_arcfactored_parser  # noqa: F401 -- registers the "sud_arcfactored_parser" factory
 import train_arcfactored as tr
@@ -24,7 +25,11 @@ def main():
     ap.add_argument("--out", default="training_sa_arcfactored_graft")
     ap.add_argument("--morph-pair", default="",
                     help="a .npz from train_morph_pair.py (scale already tuned) to seal in as well")
+    ap.add_argument("--joint-reading", default="",
+                    help="a .npz from sa_joint/export.py, sealed in INSTEAD of --morph-pair")
     a = ap.parse_args()
+    if a.joint_reading and a.morph_pair:
+        raise SystemExit("--joint-reading replaces --morph-pair; give one")
     ckpt = pathlib.Path(a.checkpoint)
     meta = json.loads((ckpt / "meta.json").read_text())
     a.base = a.base or meta["src"]
@@ -59,6 +64,14 @@ def main():
         shell.morph_pair = mp
         shell.meta["morph_pair"] = {"source": pathlib.Path(a.morph_pair).name, "scale": mp.scale}
         print(f"  sealed morph_pair: {a.morph_pair} (scale {mp.scale})", flush=True)
+
+    if a.joint_reading:
+        jr = JointReading.from_disk(a.joint_reading)
+        if jr.labels != meta["labels"] or jr.readings != list(nlp.get_pipe("morphologizer").labels):
+            raise SystemExit("joint reading model: label order differs from that of the checkpoint or the morphologizer")
+        shell.joint = jr
+        shell.meta["joint_reading"] = {"source": pathlib.Path(a.joint_reading).name}
+        print(f"  sealed joint reading model: {a.joint_reading}", flush=True)
 
     assert nlp.pipe_names == before + ["parser"] + after, \
         f"pipeline order changed unexpectedly: {nlp.pipe_names}"

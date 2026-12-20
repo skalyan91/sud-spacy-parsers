@@ -337,6 +337,7 @@ class ClauseParser:
         else:
             cflags = None
         pipes = self._subpipes()
+        rereads = any(getattr(p, "writes_morph", False) for p in pipes)
         sent_roots = []                 # doc-index root of each sentence (aligned with `sentences`)
 
         for items in sentences:
@@ -389,6 +390,10 @@ class ClauseParser:
                 deps[i] = sub[j].dep_ or "dep"
                 tags[i] = sub[j].tag_ or tags[i]
                 poss[i] = sub[j].pos_ or poss[i]
+                if rereads:             # POS and FEATS were chosen together with THIS tree
+                    morphs[i] = str(sub[j].morph)
+                    if cflags is not None:
+                        morphs[i] = _force_compound(morphs[i], cflags[i])
                 if hj == j:
                     roots.append(i)
             sent_roots.append(roots)
