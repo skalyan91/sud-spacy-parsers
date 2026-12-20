@@ -1750,3 +1750,22 @@ A likely reason, not tested: the encoder already reads every word, lemma and cas
 
 NB marks alone do NOT help the root of a sentence with no verb at all: 67.3 before, 63.5 with marks (562 sentences, dev), though
 the two arms also differ in root penalty and in the length of joined items. Verbless predicates remain the open problem.
+
+## sa: "the more given noun is the subject" holds for pronouns, not between two nouns (2026-12-20)
+
+Gold clauses with a nominative predicate and subject (train 4 213, dev 637; `scripts/sa_joint/given.py`, `given2.py`). Pronoun
+over noun over adjective names the subject 89.5 % / 88.3 % of the time where it applies (70 % of clauses). Between two nouns, the
+one mentioned in the last five sentences is the subject 72 % / 53 % (424 / 78 clauses). Reading the dev disagreements shows why:
+a clause about a topic has the given noun as subject, but a clause naming who fills a role just mentioned has it as PREDICATE
+(*tisro vai devānāṃ manotāḥ ... vāg vai devānāṃ manotā*; *yat paśupatir vāyus tena*). What helps more is how often a lemma
+predicates elsewhere, and the particle: the noun before *vai/ha/u* is the predicate 74 % / 76 %. All cues together reach 72 % on
+dev noun pairs, 73 % without givenness. The treebank is not the limit: recurring noun pairs keep one direction 88 % of the time.
+
+In the parser (`scripts/sa_joint/fit_predication.py`, dev, three seeds): a subject score, plus a bonus for predication between the
+only two nominatives of a verbless stretch (true in 88 % of such sentences), takes the root of sentences with no verb from
+63.5 to 65.5 and LAS 61.90 -> 62.03 (single), 59.53 -> 59.66 (runs of 5), every seed up. Adding givenness: +0.01. Undoing
+EVERY reversed pair would give 62.53. Not shipped, not scored on test: the gain is a tenth of a point for another component.
+
+Where the verbless root errors are (562 dev sentences, `verbless2.py`): 61 % in nominative predicate + subject clauses, mostly
+the subject taken as root (204 of 377) or the clause split in two (115). Missed predication is commoner than reversal: 24 % of
+pairs linked under another label (*iyam* as `det` of *pṛthivī*, an adjective as `mod`) against 11 % reversed.

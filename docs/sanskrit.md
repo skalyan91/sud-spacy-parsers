@@ -580,7 +580,7 @@ The raw rows are `scripts/sa_joint/eval_marks_raw.py`. The 55.36 usually quoted 
 old pipeline did 52.43. Text with no marks costs the new parser about 0.4. `Reported` F 85.9 -> 87.3 on test (dev 80.3 -> 79.8);
 `Idiom` F 61.9 -> 61.3.
 
-**Explicit clause cues added nothing** (`--cues`; `NEGATIVE-RESULTS.md`).
+**Explicit clause cues added nothing** (`--cues`; `NEGATIVE-RESULTS.md`). Nor did givenness as a cue to the subject of a verbless clause.
 
 ### The same, for the joint model without verb evidence
 
