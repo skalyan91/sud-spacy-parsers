@@ -529,6 +529,29 @@ Through the whole pipeline from raw text: 55.37 retrained, 55.36 with `--join`. 
 (66.5 on the old labels) is mostly the annotation becoming regular, since the mark is now on `iti` in 133 of 151 cases.
 `scripts/sa_joint/chain4.sh` trains all of it, `eval4.py` scores it.
 
+### Second error analysis: the joined-sentence parser (dev, three seeds, 2026-12-20)
+
+LAS 61.1 on single sentences. Of all tokens 12.5 % have the right head and the wrong label, 6.3 % the reverse, 20.1 % neither. What each part is worth, by FIXING it and decoding
+the rest again (`scripts/sa_joint/oracles.py`):
+
+| given for free | LAS | LAS on the other tokens |
+|---|---|---|
+| nothing | 61.1 | |
+| gold POS and FEATS | 65.7 | |
+| the gold root | 63.9 | 57.1 -> 58.7 |
+| gold heads of `iti` and of the quotation | 62.7 | hardly moves |
+
+- **Joined pairs**: 51 % of pairs are still connected into one tree (68 % before). LAS is 64.7 where they are kept apart and 53.8 where they are not. Two verbal
+  sentences are connected 40 % of the time, pairs with a verbless one 59-69 %. The commonest false link is `mod` (41 %).
+- **`parataxis` F fell 31.8 -> 22.1, and joining caused it** (the single-sentence parser on the same labels has 31.8): two clauses side by side now look like two sentences.
+- **`iti`**: UAS 72, LAS 61. `iti` continuing an interrupted quotation (`parataxis`, 18) is never right, nor is the label on an object predicate (`comp:pred` right of `iti`, 12).
+- **Quoted mantras**: a quotation is chained by `flat` or parsed, by a convention that goes mostly by TEXT (the majority for the text is right for 80 % of dev quotations).
+  The parser starts one way and finishes the other in 12 % of them; those tokens score 33-40, against 87 for a mantra chained throughout.
+- **Particles**: where `vai`, `hi` or `ca` is wrong, it is mostly because the clause head is (22 of the 29 points for `vai`). `yat` is different: LAS 32, and its subtype is the annotators'
+  reading of the clause (cause, condition, time) on about half its tokens.
+- **Consistency of the treebank**: 40 dev sentences of 6+ words also occur in train; the two annotations agree on 88.9 % of head+label pairs (95.1 % of heads).
+  The parser scores 76.2 on them. Small sample, and copied annotation would raise it.
+
 ### The same, for the joint model without verb evidence
 
 26.6 % of tokens have the wrong head and 12.8 % the right head with the wrong label; 31 % are wrong for all three parser seeds. LAS is 48.0 on the
