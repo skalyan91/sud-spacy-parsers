@@ -628,3 +628,30 @@ fear"), so it stays `udep` (`SA_VERB_EXCEPTIONS`). They also read *juhvé* at 4.
 Sanskrit Online* (with Slocum) says √bhī "takes the ablative" (lesson 8, on 8.47.18). The sūtras and Brāhmaṇas are unchecked.
 
 **Not covered:** other verbs of the same classes (trā, 4 tokens) and prefixed hu (prahu, āhu, 2 tokens).
+
+## A separate tagger for the joint model (measured 2026-12-21, NOT in the packaging default)
+
+`scripts/sa_joint/tagger.py` replaces the spaCy tok2vec tags the parser reads: hashed word and suffix embeddings,
+character convolution, the analyser's candidates, `Compound` and the editorial marks, into a 2-layer BiLSTM, with one
+output layer for the treebank and one for DCS (their conventions differ, and 92 % of the old tagger's training tokens
+are DCS). Lemmas come from a second head. `tagdata.py` builds the data, `foldtag.py` tags the parser's training set with
+five nets that never saw the sentence (83.7 % of full readings right there, 83.7 % on dev), `chain6.sh` runs the rest.
+
+Three parser seeds, one tagger seed, gold tokens, root penalty 1.0 chosen before test was scored:
+
+| | dev, old tags | dev, new | test, old tags | test, new |
+|---|---|---|---|---|
+| LAS, single sentences | 61.90 | 62.38 | 61.03 | **62.04** |
+| LAS, pairs | 60.61 | 61.07 | 59.73 | **60.65** |
+| LAS, runs of five | 59.53 | 59.94 | 58.87 | **59.67** |
+| LAS, runs of five, no marks | 55.66 | 56.18 | 54.82 | **55.89** |
+| full reading right (single) | 82.7 | 84.6 | 82.5 | **84.7** |
+
+- Most of the dev gain needs no retraining: the new tags in the OLD parser already give 62.23.
+- UFAL (60 sentences, 494 tokens) is inconclusive: LAS 49.80 -> 49.87, seeds -1.8, -0.2, +2.2, but UAS 68.9 -> 66.2.
+  Its tags are mixed (Case +2.5, lemma +3.2, Tense +21.6; UPOS -0.8, Gender -1.8, VerbForm -3.3).
+- Ceiling, dev: gold readings in this parser give LAS 66.70 (+4.3), gold lemmas +0.15. Readings are worth more work, lemmas not.
+- Unary weight and scale of the joint model are flat: 12 settings, seed means within about 0.35 LAS.
+- Still to do before it can ship: a torch-free runtime, wheel size, peak memory on a long call, raw text,
+  `Reported` and `Idiom`. `seal_sa_arcfactored.py` refuses this joint model beside the old morphologizer, rightly;
+  `eval6.py` attaches it for research only.

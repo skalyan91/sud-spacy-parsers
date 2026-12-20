@@ -633,6 +633,33 @@ def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0):
     return out
 
 
+def apply_tags(docs, items, plain, tags):
+    """Overwrite the upstream UPOS/FEATS/LEMMA with ready-made ones: `tags` holds one list of (pos, feats, lemma) per
+    sentence in corpus order (scripts/sa_joint/foldtag.py). Compound stays the tokeniser's. `items` as in stamp_marks."""
+    by, k = [], 0
+    for d in docs:
+        flat = []
+        for s in d.sents:
+            if len(tags[k]) != len(s):
+                raise SystemExit("--tags: sentences do not line up with the corpus")
+            flat += tags[k]; k += 1
+        by.append(flat)
+    if k != len(tags):
+        raise SystemExit("--tags: sentences do not line up with the corpus")
+    i = a = 0
+    for g, p in zip(items, plain):
+        if "span" in g.user_data:
+            dk, x, y = g.user_data["span"]
+        else:
+            if a == len(by[i]):
+                i, a = i + 1, 0
+            dk, x, y = i, a, a + len(g); a = y
+        for t, (pos, feats, lemma) in zip(p, by[dk][x:y]):
+            t.tag_ = t.pos_ = pos
+            t.set_morph(feats)
+            t.lemma_ = lemma
+
+
 def joined_chunks(docs, seed, sizes=(2, 2, 3)):
     """[(corpus doc index, 2-3 consecutive sentences of it as ONE item with one root per sentence)].
 
@@ -1005,6 +1032,7 @@ def main():
     ap.add_argument("--join-sizes", default="2,2,3", help="how many sentences a joined item may have")
     ap.add_argument("--marks", action="store_true", help="sa: read the editorial marks (sa_clause_cues.py, <corpus>.marks.json)")
     ap.add_argument("--cues", action="store_true", help="with --marks: the clause cues as well")
+    ap.add_argument("--tags", default="", help="pickle of ready-made upstream tags per split (sa_joint/foldtag.py)")
     ap.add_argument("--marks-drop", type=float, default=0.25, help="share of training items shown without their marks")
     ap.add_argument("--barrier", action="store_true",
                     help="at EVAL, forbid arcs that cross a sentence-final mark (barrier_segments)")
@@ -1061,6 +1089,11 @@ def main():
     plain_tr = (jackknife_plain(nlp, tr_docs, a.jackknife, upstream, inputs) if a.jackknife
                 else make_plain(nlp, tr, upstream, inputs))
     plain_te = make_plain(nlp, te, upstream, inputs)
+    if a.tags:
+        import pickle
+        T_ = pickle.loads(pathlib.Path(a.tags).read_bytes())
+        apply_tags(tr_docs, tr, plain_tr, T_["train"])
+        apply_tags(load(a.lang, "test", nlp), te, plain_te, T_["test"])
     pair_tr = pair_te = None
     if a.marks:
         if a.pron or not (a.presegment and a.joint_label and a.joint) or a.jackknife or a.limit:
@@ -1127,6 +1160,8 @@ def main():
             n_dev_single = len(dev); dev = dev + dj
         check_inputs(dev, inputs, "dev")
         plain_dev = make_plain(nlp, dev, upstream, inputs)
+        if a.tags:
+            apply_tags(load(a.lang, "dev", nlp), dev, plain_dev, T_["dev"])
         pair_dev = stamp_marks(a.lang, "dev", dev, plain_dev, a.cues) if a.marks else None
     if a.joint_label:
         lemvec_dim = 0
