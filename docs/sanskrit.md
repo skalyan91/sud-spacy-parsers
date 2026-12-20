@@ -384,7 +384,8 @@ dependent, the FEATS of the head, their agreement, distance and the finite verbs
         --morph-pair models/sa_morph_pair/s0_tuned.npz --out training_sa_arcfactored_morphpair_s0_graft
 
 **The next lead is the tagger.** The correct reading is in the top five of the morphologiser far more often than it is first,
-and gold FEATS are worth about 3 LAS even to a parser that never trained on them. Choosing reading and tree jointly is untried.
+and gold FEATS are worth about 3 LAS even to a parser that never trained on them. Choosing reading and tree jointly has since been tried: see "Parsers trained on these labels" below, which also
+repeats this comparison on the corrected labels.
 
 ## Where `mod` and `comp:obl` come from (2026-12-20)
 
@@ -417,7 +418,32 @@ Vedic tokens and all UFAL ones to `udep`:
     python scripts/relabel_ext.py --lang sa --no-model --keep-subtype --out-suffix .relabeled_rules.conllu
     python scripts/build_sa_udep_corpus.py
 
-No parser has been trained on it yet. LAS against it is not comparable with any earlier Sanskrit figure.
+LAS against it is not comparable with any earlier Sanskrit figure.
+
+### Parsers trained on these labels, and the joint model (2026-12-20)
+
+Vedic test, GOLD TOKENS, predicted morphology, mean of three parser seeds (the joint rows also average three joint-model seeds):
+
+| | UAS | LAS | range of LAS | dev LAS |
+|---|---|---|---|---|
+| transition | 70.20 | 57.06 | 56.89-57.18 | 57.44 |
+| arc-factored | 71.29 | 58.52 | 58.15-58.81 | 59.00 |
+| arc-factored + morphology-pair scorer | 72.21 | 59.26 | 58.94-59.58 | 60.35 |
+| **joint reading + tree** | 72.68 | **59.83** | 59.49-60.07 | **60.69** |
+| arc-factored, jackknifed tags | 71.43 | 58.72 | 58.67-58.75 | 58.21 |
+| + scorer | 72.57 | 59.68 | 59.58-59.80 | 59.64 |
+| joint reading + tree | 72.96 | 60.29 | 60.11-60.54 | 60.09 |
+
+**The joint model** gives each token a variable over the six most probable tagger readings and one over (head, label), runs three rounds of
+loopy belief propagation, and decodes the tree from the marginals. Every seed beats the same parser with the scorer alone. It is worth
++0.57 LAS, and lifts the share of tokens with the correct reading from 79.73 to 82.4. An oracle that picks the correct reading
+whenever it is in the top five reaches 62.92, so the model recovers about a sixth of that gap.
+
+**Training the PARSER on jackknifed tags is unresolved**: with the joint model on top it gains 0.46 on test and loses 0.60 on dev. Dev is what
+selects, so 59.83 is the figure to quote, not 60.29. (The joint model itself is always fitted on jackknifed readings.)
+
+Not measured: raw text, UFAL, and speed for any arc-factored row. The joint model exists only as torch research code
+(`scripts/sa_joint/`, `folds.py`, then `jk.sh`, then `chain3.sh`, each given a working directory, output in `metrics/sa/joint_rl3.txt`); nothing in a wheel can run it.
 
 ### Verbs that select their oblique (ruled 2026-12-20)
 
