@@ -411,7 +411,7 @@ The Vedic treebank leaves 16 189 tokens as `udep`. The corpus every parser throu
 `complement` for the same reason. It then called 67 % of bare instrumentals `comp:obl`, where 96 % of the
 subtyped ones fall in classes we call `mod`. That file still has the bug, so do not benchmark Sanskrit on it.
 
-**The fix.** `corpus_sa_mwt_rl3_norm` keeps the rules that survive, with the verb rules below (10 882 tokens), and returns the other 5 307
+**The fix.** `corpus_sa_mwt_rl3_norm` keeps the rules that survive, with the verb rules below (10 881 tokens), and returns the other 5 308
 Vedic tokens and all UFAL ones to `udep`:
 
     python scripts/relabel_ext.py --lang sa --no-model --keep-subtype --out-suffix .relabeled_rules.conllu
@@ -429,7 +429,7 @@ By default `@goal` and `@path` become `comp:obl` and the other subtypes `mod`. F
 | pratiṣṭhā "stand firm in" | locative | 120 |
 | hu "offer into" | locative, except time and place of the rite | 79, beside 104 `@goal` |
 | muc "release from" | ablative, or anything tagged `@source` | 47 |
-| bhī "fear" | ablative, or anything tagged `@source` | 21 |
+| bhī "fear" | ablative, or anything tagged `@source` | 20 |
 
 **The null-instantiation check.** The question was whether an unexpressed oblique is definite (DNI: the context must supply
 the referent), indefinite (INI: just "something") or free (FNI: either, by context). Readings are one reader's, of the Vedic
@@ -439,13 +439,18 @@ instances with no overt oblique, unclear cases left out.
 |---|---|---|---|---|
 | muc | 49 of 101 | 7 | 0 | DNI |
 | hu | 255 of 976 | about 30 of 45 read | 8, all generic | DNI by ritual convention (BhārŚS 1.1 states the default fire) |
-| bhī | 23 of 59 | 3 | 6 | FNI (BĀU 1.4: *saḥ abibhet*, then *kasmāt nu bibhemi*) |
+| bhī | 22 of 59 | 3 | 6 | FNI (BĀU 1.4: *saḥ abibhet*, then *kasmāt nu bibhemi*) |
 | pratiṣṭhā | 126 of 171 | 7 | 12 | FNI, or a separate sense "be stable" |
 
 Null instantiation presupposes an argument, so INI or FNI is no evidence for `mod`.
 
 **hu is decided token by token.** `gold/sa_hu_locatives.tsv` holds all 111 bare or `@lmod` locatives with a reason: 79
-`comp:obl`, 26 `mod` (12 of time, 10 of place, 4 whose verb is hve "call", mislemmatised as hu) and 6 left `udep` as unclear.
+`comp:obl`, 26 `mod` (12 of time, 11 of place, 3 whose verb is hve "call", mislemmatised as hu) and 6 left `udep` as unclear.
 A locative that is not in the table stays `udep`; nothing is guessed from its case.
+
+**Checked against published translations (Rigveda only).** Jamison and Brereton render the ablative of muc and bhī as the
+source or the thing feared in every Rigvedic token the rule relabels but one: *sthātúḥ* at 1.58.5 is the subject ("The still and the moving
+fear"), so it stays `udep` (`SA_VERB_EXCEPTIONS`). They also read *juhvé* at 4.37.3 as hu "offer", not hve. Thomson's *Ancient
+Sanskrit Online* (with Slocum) says √bhī "takes the ablative" (lesson 8, on 8.47.18). The sūtras and Brāhmaṇas are unchecked.
 
 **Not covered:** prefixed verbs with their own lemma (vimuc, pramuc, pratiṣṭhāpay) and other verbs of the same classes (trā).

@@ -27,7 +27,7 @@ sent_id	token	form	treebank	label	reason
 472209_1	3	agnau	udep@lmod	comp:obl	receives the offering
 585599_1	51	kāre	udep	mod	head is hve/hū 'call', mislemmatised
 585607_1	6	bhare	udep@lmod	mod	head is hve/hū 'call', mislemmatised
-586764_1	15	vikṣu	udep	mod	head is hve/hū 'call', mislemmatised
+586764_1	15	vikṣu	udep	mod	place of the rite, not what receives the offering ('offer the soma among the clans', Jamison & Brereton)
 589834_1	7	vāje	udep	mod	head is hve/hū 'call', mislemmatised
 622088_1	5	devatāyām	udep@lmod	comp:obl	receives the offering
 630999_1	4	tṛtīyasavane	udep	mod	time

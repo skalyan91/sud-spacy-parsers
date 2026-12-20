@@ -107,6 +107,8 @@ def ko_case_label(toks, by, t, head):
 # Verbs that select an oblique the subtype/case rules would otherwise call `mod` (ruled 2026-12-20, see
 # docs/sanskrit.md, "Verbs that select their oblique"): verb lemma -> (Case, the annotators' subtype).
 SA_OBLIQUE_VERBS = {"pratiṣṭhā": ("Loc", "lmod"), "muc": ("Abl", "source"), "bhī": ("Abl", "source")}
+# ṚV 1.58.5 sthātuḥ: tagged Abl under bhī, but it is the subject ("the still and the moving fear", Jamison & Brereton)
+SA_VERB_EXCEPTIONS = {("581141_1", 1)}
 SA_HU_TABLE = pathlib.Path(__file__).resolve().parent.parent / "gold" / "sa_hu_locatives.tsv"
 _SA_HU = None
 
@@ -127,6 +129,8 @@ def sa_verb_label(t, head):
     sub = t["deprel"].partition("@")[2]
     if head["upos"] != "VERB":
         return False, None
+    if (t["sent_id"], t["id"]) in SA_VERB_EXCEPTIONS:
+        return True, None
     if head["lemma"] == "hu" and case == "Loc" and sub in ("", "lmod"):
         form, lab = sa_hu_table().get((t["sent_id"], t["id"]), (t["form"], "udep"))
         if form != t["form"]:
