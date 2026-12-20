@@ -394,7 +394,7 @@ for lang in "$@"; do
     # SA_BASE=training_sa_mp2_sub_s1/model-best rebuilds the transition arm.
     # SUPERSEDED the same day, unreleased: that arm was trained on mod/comp:obl labels an LLM had decided.
     # The default is now the joint reading + tree model on the corrected labels (docs/sanskrit.md has the build).
-    sa)           base="${SA_BASE:-training_sa_joint_ev_s0_graft}" ;;
+    sa)           base="${SA_BASE:-training_sa_rl4j_ev_s0_graft}" ;;
     # ko ships the EOJEOL arm, trained on the ORIGINAL SUD_Korean-GSD with spaCy's rule tokeniser
     # instead of mecab morphemes. The point is tokenisation fidelity: against that treebank the
     # shipped tokeniser now scores TOK 99.77, where the morpheme arm scored 0.3070 (strict span

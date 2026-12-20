@@ -1,0 +1,40 @@
+sent_id	iti (0-based)	top unit of the quotation (-1: iti already governs all of it)	reason
+430460_1	37	31	two pratikas; the earlier ones have their own iti
+630965_1	14	-1	the first clause is the author's
+633011_2	10	6	upasasara is narrative
+633026_2	7	-1	upasasara is narrative
+633105_1	61	-1	narrative, one quoted question
+633131_1	36	-1	separate quotations
+633131_1	39	-1	separate quotations
+639727_1	14	7	ahuh is narrative
+715488_1	11	6	the instruction precedes the quoted reason
+715489_1	12	5	the instruction precedes the quoted reason
+558098_1	18	-1	iti closes the reason only
+558116_1	18	-1	iti closes the reason only
+558132_1	18	-1	iti closes the reason only
+558057_1	26	-1	iti closes the reason only
+558078_1	22	-1	iti closes the reason only
+632982_2	7	-1	only sraddha satyam tat is quoted
+630871_1	21	-1	the first three clauses are the author's
+630975_1	14	-1	the first clause is the author's
+103039_1	12	9	second of two quotations
+423435_1	9	7	second of two quotations
+429829_1	12	-1	second of two quotations
+490304_2	13	-1	second of two quotations
+553824_3	6	4	second of two quotations
+559756_1	29	-1	only the last clause is quoted
+611254_1	15	-1	separate quotations
+650254_1	5	3	second of two quotations
+673878_1	9	5	second of two quotations
+685414_1	7	-1	second of two quotations
+687572_1	6	-1	separate quotations
+492202_2	18	-1	the instruction precedes the quoted reason
+559124_1	41	35	one of a series of quotations
+559124_1	49	44	one of a series of quotations
+559124_1	58	52	one of a series of quotations
+716732_1	18	14	one of a series of quotations
+716732_1	22	20	one of a series of quotations
+716732_1	29	24	one of a series of quotations
+630907_1	15	-1	second of two quotations
+669554_1	24	19	second of two quotations
+700006_1	18	16	second of two quotations

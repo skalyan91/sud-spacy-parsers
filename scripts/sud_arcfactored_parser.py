@@ -225,6 +225,9 @@ class ArcFactoredParser:
         Sq = np.full((n + 1, n + 1), NEG, dtype="float64")
         Sq[:, 1:] = S
         self._last_arc_scores = Sq
+        if meta.get("root_penalty"):        # each root costs this much; tuned on single AND joined sentences
+            Sq = Sq.copy()
+            Sq[0, 1:] -= meta["root_penalty"]
         heads = mst(Sq)[1:]
         label_ids = chosen[heads, np.arange(n)]
         conf = self._confidence(S, combined, mask, heads, label_ids)

@@ -27,6 +27,8 @@ def main():
                     help="a .npz from train_morph_pair.py (scale already tuned) to seal in as well")
     ap.add_argument("--joint-reading", default="",
                     help="a .npz from sa_joint/export.py, sealed in INSTEAD of --morph-pair")
+    ap.add_argument("--root-penalty", type=float, default=0.0,
+                    help="cost of each root at decoding. Tune it on joined sentences too: single ones alone want it infinite")
     a = ap.parse_args()
     if a.joint_reading and a.morph_pair:
         raise SystemExit("--joint-reading replaces --morph-pair; give one")
@@ -55,6 +57,8 @@ def main():
         print(f"  sealed lemvec table: {meta['lemvec_table']} ({len(idx)} lemmas, dim {V.shape[1]})",
               flush=True)
 
+    if a.root_penalty:
+        shell.meta["root_penalty"] = a.root_penalty
     if a.morph_pair:
         mp = MorphPair.from_disk(a.morph_pair)
         if mp.labels != meta["labels"]:

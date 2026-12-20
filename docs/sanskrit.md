@@ -506,6 +506,29 @@ and usually if it is a noun followed by a noun (231 of 302); after a pronoun the
 **Two sentences parsed as one** cost 4.4 LAS here, 4.0-4.6 with the scorer and 7.0-7.6 with the transition parser: every parser trains on single sentences.
 No standard metric shows it. `scripts/sa_joint/joined.py`.
 
+### `iti` over the whole quotation, and training on joined sentences (2026-12-20)
+
+**Ruled by Siva: `iti` governs the whole quotation**, not its last unit as in the treebank (above). `scripts/sa_iti.py` is the rule,
+`build_sa_iti_corpus.py` writes `corpus_sa_mwt_rl4_norm` from `rl3`, `sa_iti_conllu.py` converts the files the evaluators read and moves
+`Reported=Yes` with the attachment. 2 645 / 382 / 363 quotations change in train / dev / test. `gold/sa_iti_roots.tsv` holds 39 chains, read one by one,
+that run on into the narrative or into an earlier quotation. `iti` closing a list as `cc` is untouched. **Scores on these labels do not compare with those above.**
+
+**Joined sentences**: `train_arcfactored.py --join 0.5` shows each document half the time as runs of 2-3 sentences with one root each. Alone it
+splits single sentences (dev root set right 74.8 -> 65.7 %); `root_penalty` 1.5 at decoding, tuned on single and joined dev sentences together, undoes that.
+
+Three seeds each, gold tokens, the first two rows with `sa_iti.py` applied to the output of parsers trained on the old labels:
+
+| test LAS | Vedic, single | Vedic, joined pairs | UFAL | UAS on `iti` |
+|---|---|---|---|---|
+| transition + rule | 56.42 | 48.16 | 45.75 | 69.1 |
+| joint + rule | 59.36 | 54.99 | 48.86 | 60.8 |
+| joint, retrained | 60.12 | 55.67 | 48.18 | 75.4 |
+| **joint, retrained, `--join`, penalty 1.5** | **60.10** | **57.55** | **49.26** | **75.9** |
+
+Through the whole pipeline from raw text: 55.37 retrained, 55.36 with `--join`. `Reported` F 85.9 on test, 80.3 on dev; `Idiom` 61.9 on test. The rise in `Reported`
+(66.5 on the old labels) is mostly the annotation becoming regular, since the mark is now on `iti` in 133 of 151 cases.
+`scripts/sa_joint/chain4.sh` trains all of it, `eval4.py` scores it.
+
 ### The same, for the joint model without verb evidence
 
 26.6 % of tokens have the wrong head and 12.8 % the right head with the wrong label; 31 % are wrong for all three parser seeds. LAS is 48.0 on the

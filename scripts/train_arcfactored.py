@@ -475,9 +475,9 @@ LANGS = {
         # then (training_sa_mp2_sub_s*, training_sa_arcfactored_norm_s*) have no `udep` label, so their LAS
         # on this corpus is not comparable with the figures recorded for them.
         "corpus": {
-            "train": "corpus_sa_mwt_rl3_norm/train.csl_mwt.spacy",
-            "dev": "corpus_sa_mwt_rl3_norm/sa_vedic-sud-dev.csl_mwt.spacy",
-            "test": "corpus_sa_mwt_rl3_norm/sa_vedic-sud-test.csl_mwt.spacy",
+            "train": "corpus_sa_mwt_rl4_norm/train.csl_mwt.spacy",
+            "dev": "corpus_sa_mwt_rl4_norm/sa_vedic-sud-dev.csl_mwt.spacy",
+            "test": "corpus_sa_mwt_rl4_norm/sa_vedic-sud-test.csl_mwt.spacy",
         },
         # What the deployed tokeniser writes on every token BEFORE the pipeline runs. See input_doc().
         "tokeniser_inputs": ("NORM", "Compound"),
@@ -609,6 +609,20 @@ def explode_sentences(docs):
     for d in docs:
         for s in d.sents:
             out.append(s.as_doc())
+    return out
+
+
+def joined_chunks(docs, seed, sizes=(2, 2, 3)):
+    """[(corpus doc index, 2-3 consecutive sentences of it as ONE item with one root per sentence)].
+
+    Every standard harness here hands the parser one gold sentence at a time, so a parser trained that way glues two
+    sentences that arrive as one (sa: -4.4 LAS on joined pairs, -7 for the transition parser) and no score says so."""
+    rng, out = np.random.default_rng(seed), []
+    for k, d in enumerate(docs):
+        ss = list(d.sents); i = 0
+        while i < len(ss) - 1:
+            n = min(int(rng.choice(sizes)), len(ss) - i)
+            out.append((k, d[ss[i].start:ss[i + n - 1].end].as_doc())); i += n
     return out
 
 
@@ -961,6 +975,10 @@ def main():
                          "encoder never carries state across a sentence boundary -- see "
                          "explode_sentences() for why (diagnose_la_longdist.py's finding). Gives up "
                          "self-discovered sentence roots: every item has exactly one root.")
+    ap.add_argument("--join", type=float, default=0.0,
+                    help="with --presegment: in each epoch a corpus doc is seen with this probability as runs of 2-3 "
+                         "consecutive sentences instead of single ones (joined_chunks). --dev-select then "
+                         "selects on single and joined dev sentences together")
     ap.add_argument("--barrier", action="store_true",
                     help="at EVAL, forbid arcs that cross a sentence-final mark (barrier_segments)")
     ap.add_argument("--test-corpus", default=None, help="score on this .spacy file instead of LANGS[lang]'s test")
@@ -990,6 +1008,8 @@ def main():
     tr = load(a.lang, "train", nlp, a.limit or None)
     te = (list(DocBin().from_disk(a.test_corpus).get_docs(nlp.vocab)) if a.test_corpus
           else load(a.lang, "test", nlp, (a.limit // 4) if a.limit else None))
+    if a.join and (not a.presegment or a.jackknife):
+        raise SystemExit("--join needs --presegment and does not combine with --jackknife")
     if a.jackknife and (not a.presegment or a.limit):
         raise SystemExit("--jackknife needs --presegment and the whole training corpus")
     tr_docs = tr
@@ -997,6 +1017,12 @@ def main():
         tr, te = explode_sentences(tr), explode_sentences(te)
         print(f"  PRESEGMENT: exploded into {len(tr)} train / {len(te)} test single-sentence items",
               flush=True)
+    n_single, owner = len(tr), None
+    if a.join:
+        owner = [k for k, d in enumerate(tr_docs) for _ in d.sents]
+        ch = joined_chunks(tr_docs, a.seed)
+        tr = tr + [d for _, d in ch]; owner = np.array(owner + [k for k, _ in ch])
+        print(f"  JOIN: {len(ch)} joined items; each doc joined with probability {a.join} per epoch", flush=True)
     print(f"  train {len(tr)} docs, test {len(te)}", flush=True)
     labs = sorted({t.dep_ for d in tr for t in d})
     li = {l: i for i, l in enumerate(labs)}
@@ -1059,7 +1085,9 @@ def main():
         assert a.joint_label and enc is not None, "--dev-select needs --joint-label and a trained encoder"
         dev = load(a.lang, "dev", nlp, (a.limit // 4) if a.limit else None)
         if a.presegment:
+            dj = [d for _, d in joined_chunks(dev, 0, (2,))] if a.join else []
             dev = explode_sentences(dev)
+            n_dev_single = len(dev); dev = dev + dj
         check_inputs(dev, inputs, "dev")
         plain_dev = make_plain(nlp, dev, upstream, inputs)
     if a.joint_label:
@@ -1188,7 +1216,11 @@ def main():
         print(f"  EVAL-ONLY: loaded {ck}; barrier={a.barrier}", flush=True)
     for ep in range(a.epochs):
         opt.learn_rate = a.lr * (a.decay ** ep)
-        order = np.random.default_rng(ep + 104729 * a.seed).permutation(len(tr))
+        erng = np.random.default_rng(ep + 104729 * a.seed)
+        order = erng.permutation(len(tr))
+        if a.join:
+            joined = erng.random(len(tr_docs)) < a.join
+            order = order[joined[owner[order]] == (order >= n_single)]
         tot = 0.0; t0 = time.time()
         bi = 0
         while bi < len(order) and not a.eval_ckpt:
@@ -1310,7 +1342,10 @@ def main():
         dev_las = None
         if a.dev_select:
             du = dl = dn = 0
-            for d, pd, dx in zip(dev, plain_dev, dev_x):
+            single = None
+            for dev_i, (d, pd, dx) in enumerate(zip(dev, plain_dev, dev_x)):
+                if a.join and dev_i == n_dev_single:
+                    single = (dl, dn)
                 X = enc.predict([pd])[0]; n = X.shape[0]
                 S, chosen = m.decode_scores(X, a.window, *dx)
                 Sq = np.full((n + 1, n + 1), NEG, dtype="float64"); Sq[:, 1:] = S
@@ -1322,7 +1357,10 @@ def main():
                         if labs[pl[i]] == t.dep_: dl += 1
             dev_las = dl * 100 / dn
             crit = dev_las
-        print(f"  epoch {ep}: loss {tot/len(tr):.4f}   UAS {uas*100/ntok:.2f}   LAS {las*100/ntok:.2f}"
+            if single:
+                print(f"  dev LAS, single {100*single[0]/single[1]:.2f}  joined pairs "
+                      f"{100*(dl-single[0])/(dn-single[1]):.2f}", flush=True)
+        print(f"  epoch {ep}: loss {tot/max(len(order), 1):.4f}   UAS {uas*100/ntok:.2f}   LAS {las*100/ntok:.2f}"
               f"   SENTS_F {sents_f:.2f}"
               + (f"   dev LAS {dev_las:.2f}" if dev_las is not None else "")
               + f"   (lr {opt.learn_rate:.2e})", flush=True)
