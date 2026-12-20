@@ -1714,3 +1714,15 @@ constraint: count how often the parser breaks the rule before building the mask.
 ⚠ **Earlier sa arc-factored results in this file ran on degraded inputs** (bare-word docs: no NORM, no `Compound`): masked-LM
 pretraining, `--lemvec-dep` and the BERT-vector channel. Their controls shared the defect, so each comparison is internally
 fair, but none says what the intervention does for a parser whose inputs are right.
+
+## sa: more candidate readings, and a lemma prior, do not help the joint model (2026-12-20)
+
+35 % of the readings the joint model still gets wrong are not among its candidates, so widening them looks obvious. Dev, three joint fits x three parsers:
+
+- **vidyut as a source of extra candidates**: gold reading present 93.92 -> 96.76 %, but at 6.9 candidates per token. Lowering the morphologiser's
+  own cut-off to p >= .001 gives the same 96.76 % at 3.5. The morphologiser already reads vidyut's sets as an input.
+- **Cut-off .01 -> .003 and refitted**: LAS 60.69 -> 60.69, readings +0.1. The added readings are ones the model rarely has reason to choose.
+- **A P(POS | lemma) prior from 1.9 M tokens** (aimed at ADJ against NOUN): morphologiser alone 79.86 -> 80.12 % of readings, joint model +0.2 of readings
+  and +0.02 LAS.
+
+What did help, at no training cost, was evidence about the VERB: label counts by head lemma and case, +0.49 LAS (`docs/sanskrit.md`).

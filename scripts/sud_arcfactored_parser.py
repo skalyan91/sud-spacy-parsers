@@ -217,7 +217,8 @@ class ArcFactoredParser:
         combined = np.where(mask[:, :, None], combined, NEG)
         if cand is not None:
             ids, lp, index = cand
-            combined, pick = self.joint.decode(combined, ids, lp, meta["window"])
+            more = self.joint.evidence_inputs(doc, index) if self.joint.evidence is not None else ()
+            combined, pick = self.joint.decode(combined, ids, lp, meta["window"], *more)
             # the first reading is what the token already carries
             picks += [int(index[i, k]) if k else -1 for i, k in enumerate(pick)]
         S, chosen = combined.max(-1), combined.argmax(-1)

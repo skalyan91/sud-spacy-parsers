@@ -12,6 +12,11 @@ WHERE THE READINGS COME FROM. spaCy keeps only the winning label, so the score t
 the morphologiser's own model. Its listener reads `doc.tensor`, so that is one linear layer, not a second
 encoder pass. Column j of that table means label j, so the label list is sealed in and compared.
 
+VERB EVIDENCE (optional, `LabelEvidence`). Which label a case-marked dependent gets depends on the head
+word: the instrumental of pṛ "fill" is not the instrumental of hu "offer". Training-set counts of label by
+(head lemma, dependent class and case), shrunk towards the counts for that class and case under any head, are
+added to the arc scores as a log ratio. It is looked up per dependent READING, so it also votes on the case.
+
 A token whose POS/FEATS are not what the morphologiser would have written was set by somebody else (a user
 correcting it); that reading is then its only candidate.
 """
@@ -40,8 +45,68 @@ def reading_values(label):
     return tuple([d.get("POS", "")] + [d.get(f, "") for f in FEATS[1:]])
 
 
+NOMINAL = ("NOUN", "PROPN", "PRON", "ADJ", "NUM")
+
+
+def dep_class(pos, case):
+    return ("N" if pos in NOMINAL else pos) + "|" + case
+
+
+class LabelEvidence:
+    """Counts {"lemma\tclass|case": {label id: n}} and {"class|case": {label id: n}}, turned into rows on demand."""
+
+    def __init__(self, heads, classes, n_labels, weight, shrink=5.0):
+        self.heads, self.classes, self.L, self.weight, self.shrink = heads, classes, n_labels, float(weight), float(shrink)
+        self._rows = {}
+
+    def _base(self, key):
+        c = np.full(self.L, 0.1)
+        total = 0.1 * self.L
+        for j, n in self.classes[key].items():
+            total += n
+            if j >= 0:
+                c[j] += n
+        return c / total
+
+    def row(self, lemma, key):
+        """Weighted log ratio per label, or None where the pair was never seen."""
+        k = lemma + "\t" + key
+        if k not in self._rows:
+            got = self.heads.get(k)
+            if got is None:
+                return None                     # not cached: the misses are unbounded
+            base = self._base(key)
+            c = np.zeros(self.L)
+            for j, n in got.items():
+                if j >= 0:
+                    c[j] = n
+            self._rows[k] = (self.weight * np.log((c + self.shrink * base) / (sum(got.values()) + self.shrink) / base)).astype("float32")
+        return self._rows[k]
+
+    def pack(self):
+        out = {}
+        for nm, tab in (("ev_heads", self.heads), ("ev_classes", self.classes)):
+            keys = sorted(tab)
+            out[nm] = np.array(keys, dtype=str).astype("U") if keys else np.array([""], dtype=str)
+            out[nm + "_n"] = np.array([(i, j, n) for i, k in enumerate(keys) for j, n in sorted(tab[k].items())], dtype="int32").reshape(-1, 3)
+        out["ev_cfg"] = np.array(json.dumps(dict(weight=self.weight, shrink=self.shrink)))
+        return out
+
+    @classmethod
+    def unpack(cls, z, n_labels):
+        tabs = []
+        for nm in ("ev_heads", "ev_classes"):
+            keys = [str(k) for k in z[nm]]
+            t = {k: {} for k in keys}
+            for i, j, n in z[nm + "_n"].tolist():
+                t[keys[i]][j] = n
+            tabs.append(t)
+        return cls(*tabs, n_labels, **json.loads(str(z["ev_cfg"])))
+
+
 class JointReading:
-    def __init__(self, pair, readings, K=6, rounds=3, unary=0.5, scale=0.6, min_p=0.01):
+    def __init__(self, pair, readings, K=6, rounds=3, unary=0.5, scale=0.6, min_p=0.01, evidence=None):
+        self.evidence = evidence
         self.pair, self.readings = pair, list(readings)
         self.K, self.rounds, self.unary, self.scale, self.min_p = int(K), int(rounds), float(unary), float(scale), float(min_p)
         self.values = [reading_values(r) for r in self.readings]
@@ -77,7 +142,14 @@ class JointReading:
         K = max(1, int(keep.sum(1).max())) if n else 1  # probabilities are sorted, so `keep` is a prefix
         return ids[:, :K], np.where(keep, lp, OFF).astype("float32")[:, :K], idx[:, :K]
 
-    def decode(self, base, ids, lp, window, chunk=32768):
+    def evidence_inputs(self, doc, index):
+        """Head lemmas, and per token the class|case of each candidate (index -1 = what the token carries)."""
+        keys = []
+        for t, row in zip(doc, index):
+            keys.append([dep_class(*(self.values[j][:2] if j >= 0 else (t.pos_, ",".join(t.morph.get("Case"))))) for j in row])
+        return [t.lemma_ for t in doc], keys
+
+    def decode(self, base, ids, lp, window, lemmas=None, keys=None, chunk=32768):
         """`base` (n+1, n, L) biaffine scores -> (n+1, n, L) log marginals (OFF outside the window) and
         the index of the chosen reading per token."""
         n, K = lp.shape
@@ -106,6 +178,19 @@ class JointReading:
             x = np.maximum(x, 0) @ w["W2"].T + w["b2"]
             Z[i:i + chunk] = self.scale * (np.maximum(x, 0) @ w["W3"].T + w["b3"]) + base[hh, dd]
         hq, dq = h[pi], d[pi]
+        if self.evidence is not None:
+            rows, at, where = [np.zeros(L, "float32")], {}, np.zeros((n + 1, n, K), "int64")
+            for i in range(n):
+                for k in np.flatnonzero(keep[i]):
+                    for g in range(max(0, i - window), min(n, i + window + 1)):
+                        p = (lemmas[g], keys[i][k])
+                        if p not in at:
+                            v = self.evidence.row(*p)
+                            at[p] = 0 if v is None else len(rows)
+                            if v is not None:
+                                rows.append(v)
+                        where[g + 1, i, k] = at[p]
+            Z += np.stack(rows)[where[hq, dq, qd]]
         A = np.full((n + 1, n, K, K), OFF, "float32")   # head, dep, dep reading, head reading
         A[hq, dq, qd, qh] = _lse(Z, 1)
         u0 = np.full((n + 1, K), OFF, "float32")
@@ -143,11 +228,17 @@ class JointReading:
     def to_disk(self, path):
         self.pair.to_disk(path)
         z = dict(np.load(path))
-        z["joint"] = np.array(json.dumps(dict(K=self.K, rounds=self.rounds, unary=self.unary, scale=self.scale, min_p=self.min_p)))
+        z["joint"] = np.array(json.dumps(dict(K=self.K, rounds=self.rounds, unary=self.unary, scale=self.scale, min_p=self.min_p, has_evidence=self.evidence is not None)))
+        if self.evidence is not None:
+            z.update(self.evidence.pack())
         z["readings"] = np.array(self.readings, dtype=str)
         np.savez_compressed(path, **z)
 
     @classmethod
     def from_disk(cls, path):
         z = np.load(path)
-        return cls(MorphPair.from_disk(path), [str(r) for r in z["readings"]], **json.loads(str(z["joint"])))
+        pair, cfg = MorphPair.from_disk(path), json.loads(str(z["joint"]))
+        if cfg.pop("has_evidence", False) != ("ev_cfg" in z.files):
+            raise ValueError(f"{path}: the verb evidence this model was saved with is missing")
+        ev = LabelEvidence.unpack(z, len(pair.labels)) if "ev_cfg" in z.files else None
+        return cls(pair, [str(r) for r in z["readings"]], evidence=ev, **cfg)

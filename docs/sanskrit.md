@@ -442,8 +442,41 @@ whenever it is in the top five reaches 62.92, so the model recovers about a sixt
 **Training the PARSER on jackknifed tags is unresolved**: with the joint model on top it gains 0.46 on test and loses 0.60 on dev. Dev is what
 selects, so 59.83 is the figure to quote, not 60.29. (The joint model itself is always fitted on jackknifed readings.)
 
-Not measured: raw text, UFAL, and speed for any arc-factored row. The joint model exists only as torch research code
-(`scripts/sa_joint/`, `folds.py`, then `jk.sh`, then `chain3.sh`, each given a working directory, output in `metrics/sa/joint_rl3.txt`); nothing in a wheel can run it.
+**With verb evidence, on all three conditions** (2026-12-20, three parser seeds, one joint fit, test scored once after every choice was
+made on dev; raw and UFAL go through the tokeniser and `clause_parser`):
+
+| | gold tokens UAS / LAS | readings correct | `comp:obl` F | raw text LAS | UFAL LAS (494 tokens) |
+|---|---|---|---|---|---|
+| transition | 70.20 / 57.06 | 79.73 | | 52.75 | 45.01 |
+| arc-factored + scorer | 72.21 / 59.26 | 79.73 | 38.7 | 54.58 | 48.99 |
+| joint | 72.67 / 59.82 | 82.40 | 37.8 | 55.06 | 49.19 |
+| **joint + verb evidence** | **72.66 / 60.18** | **82.38** | **43.5** | **55.40** | 49.13 |
+
+**Verb evidence** (`LabelEvidence` in `sud_joint_reading.py`): training-set counts of label by (head lemma, dependent class and case), shrunk
+towards the counts for that class and case, added to the arc scores as a log ratio at weight 0.5. Nothing is refitted. Dev 60.69 -> 61.18,
+up for all nine pairings of joint fit and parser.
+
+**Runtime.** `scripts/sud_joint_reading.py`, numpy; identical to the torch model on all 23 862 dev tokens for three parser seeds. 6.4 ms per
+gold-token sentence against 3.9 with the scorer. One 12 000-character call takes 17 s and peaks at 1.9 GB, against 8 s and 1.5 GB. Build:
+
+    python scripts/sa_joint/export.py models/sa_joint/jn_jktrain_T3_s0.pt training_sa_mp2_sub_s1/model-best \
+        training_sa_arcfactored_rl3_s0 models/sa_joint/rl3ev_s0.npz --unary .5 --scale .6 \
+        --evidence corpus_sa_mwt_rl3_norm/train.csl_mwt.spacy
+    python scripts/seal_sa_arcfactored.py --checkpoint training_sa_arcfactored_rl3_s0 \
+        --joint-reading models/sa_joint/rl3ev_s0.npz --out training_sa_joint_ev_s0_graft
+
+Not released. The MISC rules (`Reported`, `Idiom`) read the parse and have NOT been re-measured on this arm.
+
+### Where the errors are (dev, joint model without verb evidence)
+
+26.6 % of tokens have the wrong head and 12.8 % the right head with the wrong label; 31 % are wrong for all three parser seeds. LAS is 48.0 on the
+Ṛgveda, 51.7 on the other mantra texts and 62-65 on prose; 38.0 on crossing arcs. Merging `udep`, `mod` and `comp:obl` would give 65.0.
+LAS is 68.5 where a word and its head are both read correctly and 41.2 where only the word is misread. Of the 4 204 readings
+still wrong, 35 % were not among the candidates. ADJ against NOUN (751) is the largest confusion, and only a fifth of it is on lemmas the treebank tags both ways.
+
+**Bare instrumental `udep` is not an unmarked `mod@instr`.** The two are about as frequent (2 045 and 2 354), which looks like inconsistent
+annotation. But of 45 bare ones read by hand, more than a third are not instruments: agents (*brahmaṇā abhipannam*), companions
+(*ādityena … samabhavat*), selected complements (*paśubhiḥ* under pṛ, *medhena* under samardhay) and times. They stay `udep`.
 
 ### Verbs that select their oblique (ruled 2026-12-20)
 

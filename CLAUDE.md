@@ -152,7 +152,8 @@ supplies, and the new arm was trained that way on a SUPERSEDED label set (so 0.4
 subtypes such as `mod@instr`). Equalised, end to end from raw text, the released 0.4.2 is
 BEHIND the transition arm (51.7 against 53.3). The arm that replaces it, BUILT AND NOT RELEASED, is retrained
 on the right inputs with a morphology-pair scorer: **54.7**, three seeds each, every seed above every
-transition seed (`docs/sanskrit.md`, "Which parser"). The -1.81 that `clause_parser` cost the new arm was its
+transition seed (`docs/sanskrit.md`, "Which parser"). ⚠ That arm (0.5.0) is itself SUPERSEDED, unreleased: its `mod`/`comp:obl` labels were partly an LLM's. On the
+corrected labels, a joint reading + tree model does raw 55.4 against 52.8 for the transition parser; it is the packaging default, NOT released. The -1.81 that `clause_parser` cost the new arm was its
 re-parse skipping the LEMMATISER; fixed, and it now costs 0.00. `sud_arcfactored_parser.py` is a new spaCy pipe wrapper
 (the decoder's forward/decode pass is hand-rolled numpy, not a thinc `Model`), sealing every weight
 it reads — including the lemma-vector table, a repo-relative path at build time — into its own
