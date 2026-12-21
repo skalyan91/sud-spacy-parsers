@@ -747,3 +747,13 @@ released 0.4.2 UAS 65.26 / LAS 51.20 on the CURRENT labels (it was trained on th
 table above has 69.19 / 55.86); new tagger + competing heads + valency, three seeds: UAS 74.92 / LAS 62.53.
 0.4.2 cannot be compared on joined sentences in this harness (it reads no marks; the shipped pipeline splits at them).
 Raw text through the whole pipeline is not measured for the new setup: its tagger has no torch-free runtime yet.
+
+### Sentence-root errors, by kind (dev, current best, three seeds, 2026-12-21)
+
+Extra roots, 429 sentences per seed: a clause inside a quotation 13.5 % of the extra roots, a second main clause with no
+conjunction 12.2 %, `parataxis` 10.7 %, a subordinate verb (`mod`) 10.1 %, a gapped second conjunct with no verb 9.4 %
+(*sapta vīrāso 'dharād ud āyan aṣṭa uttarāttāt*), the subject of a verbless predicate 8.9 % (*ākāśo hy eva ebhyo
+jyāyān*), other nominals and particles the rest. Wrong root word, 298 sentences per seed: verbless sentences where the
+parser picks the wrong nominal 55 %; a verb root lost to a non-verb 15 %; and 10 % where gold promotes a nominal over an
+OVERT verb, which becomes `orphan` or `conj:coord` (*śunaṃ vāhāḥ śunaṃ naraḥ śunaṃ kṛṣatu lāṅgalam*: root *vāhāḥ*;
+*upāṃśv etāni havīṃṣi bhavanti*: root *havīṃṣi*, *bhavanti* `orphan`). The last group looks like annotation to rule on.
