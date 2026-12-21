@@ -806,3 +806,22 @@ nothing changed the choice):
 
 Trained, the boundaries help only where the marks are missing (+0.56 without the charge, +0.12 with it), and the charge
 alone does as much. The current setup stays: competing heads + valency + the boundary charge at weight 2.
+
+### Where the errors of the current best setup are (2026-12-21)
+
+Competing heads + valency + boundary charge 2, dev, three seeds (`scripts/sa_joint/dump9.py`, `errors9.py`; texts and
+layers from the `# citation_text` / `# layer` comments of `sa_vedic-sud-dev.csl_mwt.conllu`, which align one to one).
+The breakdown by relation and construction on single sentences is the one above (third error analysis): this setup only
+adds the charge, which moves single sentences by 0.1.
+
+- **Verse is the weakest register.** LAS on single sentences by layer: 1-RV 50.9, 2-MA 55.0, 4-PL 63.5, 5-SU 66.8, 3-PO 67.4.
+  The Rigveda alone is 14 % of dev tokens and 19 % of the errors (LAS 51.1; then BĀU 59.5, AVŚ 59.8). Verse has the same
+  share of training tokens as of dev (1-RV 7.2 % against 7.9 %, 2-MA 18.9 % against 14.4 %), so it is harder, not rarer.
+- **Joining costs 1.5 LAS with the marks and 5.2 without.** Per seed, 942 tokens go wrong only in runs and 613 go right
+  only in runs. Of the 942, 190 take a head in another sentence, 395 a different head in their own sentence, 238 change
+  only the label, and 118 make or lose a root. Without the marks, 620 take a head in another sentence. In runs with the
+  marks, 73.9 % of gold sentences come out with one root and no arc leaving; 13.9 % have extra roots, which single
+  sentences have as often.
+- **By relation, runs with marks:** `mod` 32 % of errors, `comp:obj` 11 %, `subj` 9.5 %, `conj:coord` 8.4 %, `udep` 5.3 %
+  (a label the treebank leaves undecided; mostly predicted `mod`), `comp:obl` 5.2 %, root 4.7 % (85.6 against 90.3 on
+  single sentences). `flat` is the only relation that gains from runs (74.4 to 78.7).
