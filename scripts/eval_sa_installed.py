@@ -17,9 +17,15 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import importlib.util
+
 import spacy
-from gold_tok_corpus import NormCorpus  # registers sud.NormCorpus.v1, nothing else
+
+# ⚠ NOT via sys.path: with scripts/ on the path the wheel's own plain `import train_arcfactored` resolved to the REPO copy,
+# which registered the parser factory a second time (E004). The reader is loaded from its file and registers only itself.
+_spec = importlib.util.spec_from_file_location("gold_tok_corpus", pathlib.Path(__file__).resolve().parent / "gold_tok_corpus.py")
+_gtc = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_gtc)
+NormCorpus = _gtc.NormCorpus  # registers sud.NormCorpus.v1, nothing else
 
 pkg, test = sys.argv[1], sys.argv[2]
 out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None

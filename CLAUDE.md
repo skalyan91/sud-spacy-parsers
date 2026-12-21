@@ -133,11 +133,17 @@ hash-embed CNN, and `parser` is retrained on it; the morphologiser, lemmatiser a
 matches). Fine-tuning the same encoder LOST to the old base, so the encoder is frozen — see `NEGATIVE-RESULTS.md`.
 Only the base arm is single-seed. `en_sud_ewt` (EWT only) is NOT updated. `docs/release-notes.md` has the table.
 
-**sa is at v0.4.2**, **lzh is at v0.3.7**, **ja, ko and la are at v0.3.0** (ko 0.3.1, a frozen bert-ko-small encoder stored as float16, was uploaded 2026-10-29 on `en-ko-v0.3.1`: wheel 66 MB, peak RSS 427–469 MB, raw LAS 75.09 → 75.06 against the float32 build; `docs/release-notes.md`), and **ta and te are new
+**sa is at v0.7.0** (uploaded 2026-12-21 on `sa-v0.7.0`; see below), **lzh is at v0.3.7**, **ja, ko and la are at v0.3.0** (ko 0.3.1, a frozen bert-ko-small encoder stored as float16, was uploaded 2026-10-29 on `en-ko-v0.3.1`: wheel 66 MB, peak RSS 427–469 MB, raw LAS 75.09 → 75.06 against the float32 build; `docs/release-notes.md`), and **ta and te are new
 at 0.1.0**; sa's releases are each on their own tag (`v0.4.0`, `v0.4.1`, `v0.4.2`), lzh's six releases are each on their own
 tag (`v0.3.0`, `v0.3.1`, `v0.3.2`, `v0.3.3`, `v0.3.4`, `v0.3.5`), the other five of the seven on `v0.3.0`; the other seven
 languages are at v0.2.0 on `v0.2.0`.
 
+**sa went to 0.7.0 on 2026-12-21 (tag `sa-v0.7.0`)**, skipping the local-only 0.5.0/0.6.0: a separate BiLSTM tagger
+(`sa_tagger`) and a clause-boundary classifier (`sa_clause_bounds`), both numpy at inference (`scripts/sa_tagger.py`, sealed by
+`seal_sa_tagger.py`), before the arc-factored parser retrained on the current labels, joined sentences and the dandas, with
+competing heads, valency and the boundary charge sealed into its meta. Vedic raw-text LAS 50.18 -> 57.33 against 0.6.0, but
+classical prose (UFAL, 1 843 tokens) 52.41 -> 51.49 — released anyway by user decision; wheel 74 MB, long texts ~4x slower
+(`docs/sanskrit.md`, "Packaging the current best"; `docs/release-notes.md`). The history below is kept for the 0.4.x arms.
 **sa went to 0.4.0 on 2026-09-05** — `parser` is no longer `spacy.TransitionBasedParser.v2`. It is
 now an ARC-FACTORED (graph-based) decoder: a biaffine scorer over EVERY candidate (head, dependent,
 label) triple jointly (`sud_joint_biaffine.JointBiaffine`), decoded by Chu-Liu/Edmonds MST rather

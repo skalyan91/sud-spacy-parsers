@@ -825,3 +825,40 @@ adds the charge, which moves single sentences by 0.1.
 - **By relation, runs with marks:** `mod` 32 % of errors, `comp:obj` 11 %, `subj` 9.5 %, `conj:coord` 8.4 %, `udep` 5.3 %
   (a label the treebank leaves undecided; mostly predicted `mod`), `comp:obl` 5.2 %, root 4.7 % (85.6 against 90.3 on
   single sentences). `flat` is the only relation that gains from runs (74.4 to 78.7).
+
+### Packaging the current best: 0.7.0 (2026-12-21, RELEASED on `sa-v0.7.0`)
+
+The arm is competing heads + valency (keeper by tree) + the boundary charge (weight 2) + the correlative codes, parser seed 0
+(the best seed on dev in every condition). Two networks that only ran under torch now run in numpy (`scripts/sa_tagger.py`):
+the BiLSTM tagger as `sa_tagger` and the clause-boundary classifier as `sa_clause_bounds`, both before the parser, weights
+stored as float16 (`scripts/seal_sa_tagger.py` refuses unless the twin matches torch: same reading on 3 252 of 3 252 dev
+tokens, lemma script on all but one). The parser reads its readings from `meta["reading_pipe"]`; `seal_sa_arcfactored.py
+--tagger --clause-bounds --cb-alpha 2 --valency` builds `training_sa_rl4tkr_release_s0`, and `package_sud.sh sa` now
+defaults to it. The sealed arm alone reproduces the harness: dev 63.23 / 61.80 / 58.27 against 63.22 / 61.81 / 58.27.
+`tok2vec`, `morphologizer` and `lemmatizer` still run; `sa_tagger` overwrites what the last two write.
+
+Whole wheel against the local 0.6.0, test (raw rows `eval_marks_raw.py`; the rest gold tokens):
+
+| | 0.6.0 | 0.7.0 |
+|---|---|---|
+| raw text with dandas, single sentences | 50.18 | **57.33** |
+| raw text without dandas, single | 52.23 | **56.24** |
+| raw text with dandas, runs of 5 | 49.74 | **56.06** |
+| raw text without dandas, runs of 5 | 44.88 | **52.49** |
+| gold tokens, whole pipeline | 55.63 | **59.71** |
+| `Reported` F (gold of the *iti* generation; dev) | 65.0 (64.4) | **85.3** (79.9) |
+| `Idiom` F | 63.1 | **76.4** |
+| UFAL, 1 843 tokens (the README set): LAS / UAS | **52.41 / 68.04** | 51.49 / 66.36 |
+| UFAL, of which the 494-token holdout | 48.18 | **50.61** |
+| UFAL, the other 1 349 tokens | **53.96** | 51.81 |
+| UFAL UPOS / lemma | **74.6 / 70.1** | 70.9 / 66.3 |
+
+**Classical prose got worse, and tagging is why.** The tagger was trained on the Vedic treebank and DCS and every choice
+was made on Vedic dev; the 494-token holdout checked along the way is the part of UFAL where the new arm does better.
+Released anyway by user decision (2026-12-21). Weighting classical text in the tagger is the obvious next step.
+
+Costs: wheel 33 -> 74 MB; peak RSS about +90 MB (562 MB after one short parse; 1.47 GB on a 3 000-token call); long texts
+about 4x slower (3 000 tokens in 27 s), almost all of it the valency step re-decoding the whole text once per conflicting
+slot. Found while packaging: the tagger had loaded a second copy of the analyser module and with it a second vidyut
+dictionary (+236 MB), and its first pass gave dandas lemmas such as `s`; both fixed before the build. The Devanagari
+rendering of *īḷe* as ईऌए is unchanged from 0.6.0.

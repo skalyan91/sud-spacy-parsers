@@ -24,10 +24,8 @@ repo — sa shipped 0.3.0 within a day of it last being written.
 
 ## Built, not released
 
-**`sa` 0.5.0** (local build, 2026-12-20): the arc-factored parser retrained on the tokeniser's NORM and `Compound` and on the current
-label set, with a morphology-pair scorer. Raw-text LAS 51.73 → 54.60 (this seed), and the eleven subtypes that 0.4.0-0.4.2 lost
-(`mod@instr`, `comp:obl@goal`, …) are back. Also fixes `clause_parser` skipping the lemmatiser and the 7.5 GB long-call peak, both
-present in 0.4.2. `tok2vec`, `tagger`, `morphologizer` and `lemmatizer` are unchanged. See `sanskrit.md`, "Which parser".
+**`sa` 0.5.0 and 0.6.0** (local builds, 2026-12-20) were never released; 0.7.0 below supersedes both. The 0.6.0 wheel is kept at
+`build_sud/sa_0.6.0_local/` (`SA_BASE=training_sa_rl4m_ev_s0_graft` rebuilds it).
 
 ## Current state
 
@@ -38,6 +36,17 @@ present in 0.4.2. `tok2vec`, `tagger`, `morphologizer` and `lemmatizer` are unch
 | [`vectors-v0.1.0`](https://github.com/skalyan91/sud-spacy-parsers/releases/tag/vectors-v0.1.0) | 13 aligned cross-lingual 128d vector assets — see [`aligned-vectors.md`](aligned-vectors.md) |
 
 ## Change log
+
+### 2026-12-21 — `sa` 0.7.0 (separate BiLSTM tagger, clause-boundary classifier, competing heads + valency; the parser reads the dandas) — UPLOADED 2026-12-21 (`sa-v0.7.0`)
+
+Every component before and including `parser` except `tok2vec`, `tagger`, `morphologizer` and `lemmatizer` is new: `sa_tagger`
+and `sa_clause_bounds` (numpy, no torch; `scripts/sa_tagger.py`) and the arc-factored parser retrained on the current labels
+(`iti` over the whole quotation), joined sentences, the editorial marks and the tagger's readings. Asset sha256
+`fccbe2c4…40ac1`, 74 MB. Against the local 0.6.0 on the Vedic test: raw text with dandas LAS 50.18 -> **57.33**, without
+52.23 -> **56.24**, runs of five without dandas 44.88 -> **52.49**; `Reported` F 65.0 -> 85.3, `Idiom` F 63.1 -> 76.4.
+⚠ **Classical prose is worse:** UFAL (1 843 tokens) LAS 52.41 -> 51.49, UPOS 74.6 -> 70.9; released anyway by user decision.
+Long texts are about 4x slower and peak RSS about 90 MB higher. Details: [`sanskrit.md`](sanskrit.md), "Packaging the current best".
+
 
 ### 2026-10-29 — `zh` 0.3.0 (frozen minirbt-h288 encoder fed simplified characters; parser retrained on it) — UPLOADED 2026-10-29 (`zh-v0.3.0`)
 

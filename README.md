@@ -36,7 +36,7 @@ does not.
 | `ja_sud_gsd` | Japanese | **0.3.0** | SUD_Japanese-GSD | CC BY-SA 4.0 | `sudachipy` + `sudachidict-core` |
 | `ko_sud_gsd` | Korean | **0.3.0** | SUD_Korean-GSD | CC BY-SA 4.0 | `python-mecab-ko` § |
 | `la_sud_ittb_proiel_perseus` | Latin | **0.3.0** | SUD_Latin-ITTB + PROIEL + Perseus | CC BY-NC-SA 4.0 | — |
-| `sa_sud_vedic_ufal_dcs` | Sanskrit | **0.3.0** | SUD_Sanskrit-Vedic + UFAL + DCS | CC BY-SA 4.0 | `indic-transliteration` |
+| `sa_sud_vedic_ufal_dcs` | Sanskrit | **0.7.0** | SUD_Sanskrit-Vedic + UFAL + DCS | CC BY-SA 4.0 | `indic-transliteration` + `vidyut` (+ its data) |
 | `lzh_sud_kyoto` | Classical Chinese | 0.2.0 | SUD_Classical_Chinese-Kyoto (+ kanripo punctuation) | CC BY-SA 4.0 | — |
 | `ar_sud_padt` | Arabic | 0.2.0 | SUD_Arabic-PADT | CC BY-NC-SA 4.0 | `camel-tools` + data ‡ |
 | `fa_sud_perdt` | Persian | 0.2.0 | SUD_Persian-PerDT | CC BY-SA 4.0 | — |
@@ -178,9 +178,9 @@ And the Korean row is the development-time morpheme tokenisation, which the ship
 uses. The full method, the per-language prompts, the derived rules and the negative results are in
 **[`docs/udep-relabel.md`](docs/udep-relabel.md)**.
 
-The Sanskrit wheels released so far (through 0.4.2) were trained on relabelled data that included
-about 3 700 decisions by the LLM, whose signal there is case-based and unreliable. The next parser is to be trained
-with those tokens returned to `udep` ([`docs/sanskrit.md`](docs/sanskrit.md)).
+The Sanskrit wheels through 0.4.2 were trained on relabelled data that included about 3 700 decisions by the LLM, whose
+signal there is case-based and unreliable. **0.7.0 is trained with those tokens returned to `udep`** and is much better on
+Vedic text, but about 1 LAS worse on classical prose ([`docs/sanskrit.md`](docs/sanskrit.md)).
 
 ## Reproduce
 
