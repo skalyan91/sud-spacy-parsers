@@ -1778,3 +1778,14 @@ agreement (12 -> 15 %), and on dev raised joined sentences on every seed (+0.3 p
 sentences rose on one seed of three, and on test it costs 0.3 LAS, with or without the valency step. Agreement was
 never the limit: in the modifier-to-verb errors 53 % of the dependents already agree fully with the right noun. The
 verb wins because an arc-factored score cannot see that an agreeing noun is available (`docs/sanskrit.md`).
+
+## sa: clause boundaries inside the parser add nothing to charging sentence boundaries at decode (2026-12-21)
+
+The clause-boundary classifier beats the parser at finding clause (73.6 against 67-70 F) and sentence boundaries, and
+charging predicted SENTENCE boundaries at decode is worth +0.8 LAS on runs of sentences. Two ways of giving the parser
+the CLAUSE boundaries too both fail on dev, three seeds: a per-label clause-crossing score added at decode costs
+0.1-0.3 on single sentences and leaves runs flat; training the parser with the predicted boundaries as an input (held-out
+predictions for the training set, bucketed with the marks) gives 62.81 / 60.64 / 57.12 against 62.91 / 60.63 / 56.56
+(single / runs / runs without marks), and with the decode charge on top 62.65 / 61.30 / 57.83 against 62.80 / 61.43 /
+57.71. The only gain is where the marks are missing, and the charge alone already gets most of it. What the parser lacks
+is not where clauses are but which word heads each one (`docs/sanskrit.md`).

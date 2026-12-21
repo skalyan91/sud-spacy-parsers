@@ -81,7 +81,7 @@ def stamp(doc, cues=True):
     return doc
 
 
-def pair_buckets(marks):
+def pair_buckets(marks, cbp=None):
     """(n+1, n): which marks lie between head and dependent. 0 = the root row; else 1 + min(full stops, 2)*2 + any comma, and
     the same again when the head follows."""
     n = len(marks); B = np.zeros((n + 1, n), dtype=np.int64)
@@ -89,4 +89,17 @@ def pair_buckets(marks):
     i = np.arange(n); h, d = i[:, None], i[None, :]; lo, hi = np.minimum(h, d), np.maximum(h, d)
     f, c = full[hi] - full[lo], com[hi] - com[lo]                # marks AFTER lo..hi-1
     B[1:] = 1 + np.minimum(f, 2) * 2 + (c > 0) + 6 * (h > d)
-    return B
+    if cbp is None:
+        return B
+    # PREDICTED boundaries (scripts/sa_joint/cbclf.py): per gap P(clause), P(sentence); the arc's expected number of each it
+    # crosses, rounded (clause 0-3, sentence 0-2), multiplies the mark bucket: N_MARK_BINS * N_CB_CODES bins in all.
+    cbp = np.asarray(cbp, dtype="float64").reshape(-1, 2) if len(cbp) == max(n - 1, 0) and n > 1 else np.zeros((max(n - 1, 0), 2))
+    c1 = np.concatenate([[0.0], np.cumsum(cbp[:, 0])]); c2 = np.concatenate([[0.0], np.cumsum(cbp[:, 1])])
+    k1 = np.minimum(np.rint(c1[hi] - c1[lo]), 3).astype(np.int64); k2 = np.minimum(np.rint(c2[hi] - c2[lo]), 2).astype(np.int64)
+    out = np.zeros_like(B)
+    out[1:] = B[1:] * N_CB_CODES + k1 * 3 + k2
+    return out
+
+
+N_MARK_BINS = 13
+N_CB_CODES = 12

@@ -702,7 +702,7 @@ def explode_sentences(docs):
     return out
 
 
-def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0):
+def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0, cbp=None):
     """Give the docs the parser reads their editorial marks (and clause cues) -- see sa_clause_cues.py. `items` are the
     gold docs: single sentences in corpus order, then joined_chunks (which record where they came from)."""
     import sa_clause_cues as cc
@@ -717,9 +717,12 @@ def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0):
             dk, x, y = k, a, a + len(g); a = y
         m = M[dk][x:y]
         assert len(m) == len(g) == len(p)
-        p.user_data["sa_marks"] = [0] * len(m) if drop and rng.random() < drop else m
+        dropped = bool(drop and rng.random() < drop)
+        p.user_data["sa_marks"] = [0] * len(m) if dropped else m
         cc.stamp(p, cues)
-        out.append(cc.pair_buckets(cc.marks_of(p)))
+        if cbp is not None:                  # predicted (P(clause), P(sentence)) per gap, from the doc-level run with or without marks
+            p.user_data["sa_cbp"] = [tuple(r) for r in cbp[split][dk][1 if dropped else 0][x:y - 1]]
+        out.append(cc.pair_buckets(cc.marks_of(p), p.user_data.get("sa_cbp", [] if cbp is not None else None)))
     return out
 
 
@@ -1124,6 +1127,7 @@ def main():
     ap.add_argument("--join-sizes", default="2,2,3", help="how many sentences a joined item may have")
     ap.add_argument("--marks", action="store_true", help="sa: read the editorial marks (sa_clause_cues.py, <corpus>.marks.json)")
     ap.add_argument("--cues", action="store_true", help="with --marks: the clause cues as well")
+    ap.add_argument("--cbp", default="", help="with --marks: predicted clause/sentence boundaries per doc (sa_joint/cbpred.py) in the mark buckets")
     ap.add_argument("--competition", action="store_true",
                     help="with --agreement: the agreement bias also sees the other candidate heads (competition_buckets)")
     ap.add_argument("--tags", default="", help="pickle of ready-made upstream tags per split (sa_joint/foldtag.py)")
@@ -1196,8 +1200,10 @@ def main():
     if a.marks:
         if a.pron or not (a.presegment and a.joint_label and a.joint) or a.jackknife or a.limit:
             raise SystemExit("--marks needs --presegment --joint --joint-label, and not --pron, --jackknife or --limit")
-        pair_tr = stamp_marks(a.lang, "train", tr, plain_tr, a.cues, a.marks_drop, a.seed)
-        pair_te = stamp_marks(a.lang, "test", te, plain_te, a.cues)
+        import pickle
+        CBP = pickle.loads(pathlib.Path(a.cbp).read_bytes()) if a.cbp else None
+        pair_tr = stamp_marks(a.lang, "train", tr, plain_tr, a.cues, a.marks_drop, a.seed, CBP)
+        pair_te = stamp_marks(a.lang, "test", te, plain_te, a.cues, cbp=CBP)
         cfg = json.loads(json.dumps(cfg)); kw = cfg["joint_embed"]["kwargs"]
         extra = ["DEP"] + (["ENT_ID", "ENT_KB_ID"] if a.cues else [])
         kw["attrs"] += extra; kw["rows"] += [32, 64, 256][:len(extra)]
@@ -1260,7 +1266,7 @@ def main():
         plain_dev = make_plain(nlp, dev, upstream, inputs)
         if a.tags:
             apply_tags(load(a.lang, "dev", nlp), dev, plain_dev, T_["dev"])
-        pair_dev = stamp_marks(a.lang, "dev", dev, plain_dev, a.cues) if a.marks else None
+        pair_dev = stamp_marks(a.lang, "dev", dev, plain_dev, a.cues, cbp=CBP) if a.marks else None
     if a.joint_label:
         lemvec_dim = 0
         if a.lemvec:
@@ -1292,7 +1298,7 @@ def main():
                            n_lemvec_dim=lemvec_dim,
                            n_morphhash_bins=(N_MORPHHASH_BINS if a.morphhash else 0),
                            feat_bins=(feat_bins if feat_names else None),
-                           n_pron_bins=(N_PRON_BINS if a.pron else 13 if a.marks else 0),
+                           n_pron_bins=(N_PRON_BINS if a.pron else (13 * 12 if a.cbp else 13) if a.marks else 0),
                            n_lemvec_dep_dim=lemvec_dep_dim,
                            n_bertvec_dim=bertvec_dim)
         # ⚠ sud_joint_biaffine.py deliberately keeps float64 (precision for its OWN gradient
@@ -1551,6 +1557,7 @@ def main():
                  "joint_label": bool(a.joint_label),
                  "agreement": bool(a.joint_label and a.agreement),
                  "competition": bool(a.joint_label and a.agreement and a.competition),
+                 "clb": bool(a.marks and a.cbp),
                  "direction": bool(a.joint_label and a.direction),
                  "pos": bool(a.joint_label and a.pos),
                  "lemvec": bool(a.joint_label and a.lemvec),

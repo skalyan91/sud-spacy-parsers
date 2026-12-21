@@ -223,7 +223,11 @@ class ArcFactoredParser:
         if meta.get("direction") and "direction" in P:
             combined = combined + P["direction"].T[_tr.direction_buckets(n, meta["window"])]
         if meta.get("marks"):               # same scatter term as `pron`, over the marks an arc crosses
-            combined = combined + P["pron"].T[_cc.pair_buckets(marks if marks is not None else _cc.marks_of(doc))]
+            cbp = None
+            if meta.get("clb"):             # predicted boundaries (cbclf.py) in doc.user_data["sa_cbp"]; none given = none predicted
+                cbp = _tr.agree_cands_like(doc, "sa_cbp")
+                cbp = cbp if cbp is not None and len(cbp) == n - 1 else []
+            combined = combined + P["pron"].T[_cc.pair_buckets(marks if marks is not None else _cc.marks_of(doc), cbp)]
         if meta.get("pron") and "pron" in P:
             combined = combined + P["pron"].T[_tr.preverbal_buckets(doc, meta["window"])]
         if meta.get("lemvec_dep") and "lemvec_dep" in P:
@@ -242,6 +246,19 @@ class ArcFactoredParser:
                 cross = cum[hi] - cum[lo]                 # [head token, dependent]
                 combined = combined.copy()
                 combined[1:] -= meta["cb_alpha"] * cross[:, :, None]
+        if meta.get("cl_lambda") and getattr(self, "cl_table", None) is not None:
+            # predicted CLAUSE boundaries (cbclf.py): each label scores the number of them its arc crosses,
+            # log P(0/1/2/3+ | label) from train gold (scripts/sa_joint/cltable.py). Research only: not sealed.
+            clb = _tr.agree_cands_like(doc, "sa_clb")
+            if clb is not None and len(clb) == n - 1:
+                cum = np.concatenate([[0.0], np.cumsum(np.asarray(clb, dtype="float64"))])
+                a_ = np.arange(n)
+                lo = np.minimum(a_[:, None], a_[None, :]); hi = np.maximum(a_[:, None], a_[None, :])
+                x = np.minimum(cum[hi] - cum[lo], 3.0)                       # expected crossings [head token, dependent]
+                k0 = np.floor(x).astype(int); fr = (x - k0)[:, :, None]; k1 = np.minimum(k0 + 1, 3)
+                tab = self.cl_table.T                                         # (4, labels)
+                combined = combined.copy()
+                combined[1:] += meta["cl_lambda"] * ((1 - fr) * tab[k0] + fr * tab[k1])
         mask = _window_mask(n, meta["window"]).T
         combined = np.where(mask[:, :, None], combined, NEG)
         if cand is not None:

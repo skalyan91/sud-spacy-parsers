@@ -1,11 +1,11 @@
-"""cbclf.py JOINTDIR OUT.pt [--epochs E --seed S] : clause-boundary classifier for sa. For each gap between two tokens of a run of
+"""cbclf.py JOINTDIR OUT.pt [--epochs E --seed S --fold F --folds JSON] : clause-boundary classifier for sa. For each gap between two tokens of a run of
 1-5 consecutive sentences: 0 none, 1 clause boundary inside a sentence, 2 sentence boundary. Inputs: hashed NORM and lemma,
 the tagger's reading (held-out fold tags for train: nt.tags.pkl), Compound, marks (dropped on a share of training runs).
 Scored on dev: single sentences, and runs of 5 with and without marks."""
 import sys,pickle,argparse,random,zlib,numpy as np,torch,torch.nn as nn; sys.path[:0]=["scripts","scripts/sa_joint"]
 import seg_code,spacy,train_arcfactored as tr,clauses as CL
 a=argparse.ArgumentParser(); a.add_argument("J"); a.add_argument("out"); a.add_argument("--epochs",type=int,default=8); a.add_argument("--seed",type=int,default=0)
-a.add_argument("--hidden",type=int,default=256); a.add_argument("--drop-marks",type=float,default=0.3); a.add_argument("--tags",default="nt.tags.pkl"); a=a.parse_args()
+a.add_argument("--hidden",type=int,default=256); a.add_argument("--drop-marks",type=float,default=0.3); a.add_argument("--tags",default="nt.tags.pkl"); a.add_argument("--fold",type=int,default=-1); a.add_argument("--folds",default=""); a=a.parse_args()
 random.seed(a.seed); torch.manual_seed(a.seed); np.random.seed(a.seed)
 D=pickle.load(open(f"{a.J}/tag.pkl","rb")); T=pickle.load(open(f"{a.J}/{a.tags}","rb")); nlp=spacy.blank("xx")
 def gold(sp):
@@ -16,6 +16,8 @@ def gold(sp):
         out.append(dict(doc=x["doc"],norm=x["norm"],lem=[l for _,_,l in t],read=[p+"|"+f if f else p for p,f,_ in t],cpd=x["cpd"],marks=x["marks"],b=CL.boundaries(H,L,R,Lm)))
     return out
 G={sp:gold(sp) for sp in("train","dev","test")}
+if a.fold>=0:                                  # hold out the train documents of one fold (folds.json: fold per train doc)
+    import json; F=json.load(open(a.folds)); n0=len(G["train"]); G["train"]=[s for s in G["train"] if F[s["doc"]]!=a.fold]; print("fold",a.fold,"train sentences",len(G["train"]),"of",n0,flush=True)
 from cbmodel import NB,hid,Net
 RV={r:i+1 for i,r in enumerate(sorted({r for s in G["train"] for r in s["read"]}))}
 def run(sents,marks=True):

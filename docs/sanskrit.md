@@ -784,3 +784,25 @@ a floor never removed the cost on single sentences). LAS, three seeds:
 
 Runs gain on every seed of dev and test; single sentences lose about 0.1, from false boundaries the classifier is sure of.
 Raw text arrives as runs, so the gain is the one that matters; it still has to be measured end to end.
+
+Two ways of feeding the classifier into the parser itself, neither better (dev, three seeds; test not scored, since
+nothing changed the choice):
+
+- **A clause-crossing score at decode** (`meta["cl_lambda"]`, table from `scripts/sa_joint/cltable.py`): each arc adds
+  lambda times the log-odds, per label, of crossing as many predicted clause boundaries as it does, on top of the
+  boundary charge. Single sentences 62.73 / 62.62 / 62.47 at lambda 0.1 / 0.25 / 0.5 against 62.80; runs flat. The
+  parser already places clauses about as well as a fixed per-label table can, and the table only competes with it.
+- **Predicted boundaries as a trained input** (`train_arcfactored.py --cbp`, `meta["clb"]`): each arc bucket of the
+  marks channel is split by the number of likely clause boundaries (0-3) and sentence boundaries (0-2) it crosses
+  (13 x 12 bins). Training documents get predictions from five classifiers each trained without their fold
+  (`cbclf.py --fold`, `cbpred.py`), so training sees boundaries as noisy as test will.
+
+| dev LAS | single | runs of 5 | runs, no marks |
+|---|---|---|---|
+| competing heads + valency | 62.91 | 60.63 | 56.56 |
+| + boundary charge (current) | 62.80 | **61.43** | 57.71 |
+| trained on predicted boundaries | 62.81 | 60.64 | 57.12 |
+| trained on predicted boundaries + charge | 62.65 | 61.30 | **57.83** |
+
+Trained, the boundaries help only where the marks are missing (+0.56 without the charge, +0.12 with it), and the charge
+alone does as much. The current setup stays: competing heads + valency + the boundary charge at weight 2.
