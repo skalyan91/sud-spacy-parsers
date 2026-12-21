@@ -146,6 +146,9 @@ for _f in ("vocal_augment.py", "ar_vocalise.py", "fa_vocalise.py", "fa_align.py"
            # `sys.path` (already includes this directory, line 15), so neither needs its own entry
            # here -- only the factory registration itself does.
            "sud_arcfactored_parser.py",
+           # registers sa_tagger / sa_clause_bounds -- the torch-free tagger and clause-boundary classifier that sit before
+           # the sa parser since the 2026-12-21 arm; every later packaging step has to be able to load a model carrying them.
+           "sa_tagger.py",
            # registers sud.TinyBertTok2Vec.v1 / sud.TinyBertPlusHash.v1 (TRAINING; needs torch +
            # transformers, so an environment without them skips it with a message) and
            # sud.TinyBertNumpy.v1 / sud.TinyBertPlusHashNumpy.v1 (the numpy INFERENCE encoder the

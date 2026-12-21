@@ -29,7 +29,15 @@ def main():
                     help="a .npz from sa_joint/export.py, sealed in INSTEAD of --morph-pair")
     ap.add_argument("--root-penalty", type=float, default=0.0,
                     help="cost of each root at decoding. Tune it on joined sentences too: single ones alone want it infinite")
+    ap.add_argument("--tagger", default="",
+                    help="a sealed sa_tagger dir (seal_sa_tagger.py): inserted before the parser, and the joint reading model reads it")
+    ap.add_argument("--clause-bounds", default="",
+                    help="a sealed sa_clause_bounds dir (seal_sa_tagger.py): inserted after the tagger; the parser reads its boundaries")
+    ap.add_argument("--cb-alpha", type=float, default=0.0, help="charge per expected sentence boundary an arc crosses (needs --clause-bounds)")
+    ap.add_argument("--valency", action="store_true", help="one subj/comp:obj/comp:pred/comp:aux per head, comp:obl once per case; keeper by tree")
     a = ap.parse_args()
+    if (a.cb_alpha) and not a.clause_bounds:
+        raise SystemExit("--cb-alpha needs --clause-bounds")
     if a.joint_reading and a.morph_pair:
         raise SystemExit("--joint-reading replaces --morph-pair; give one")
     ckpt = pathlib.Path(a.checkpoint)
@@ -69,10 +77,29 @@ def main():
         shell.meta["morph_pair"] = {"source": pathlib.Path(a.morph_pair).name, "scale": mp.scale}
         print(f"  sealed morph_pair: {a.morph_pair} (scale {mp.scale})", flush=True)
 
+    if a.tagger:
+        import sa_tagger  # noqa: F401 -- registers sa_tagger / sa_clause_bounds
+        nlp.add_pipe("sa_tagger", before="parser").from_disk(a.tagger)
+        shell.meta["reading_pipe"] = "sa_tagger"
+        before = before + ["sa_tagger"]
+        print(f"  sa_tagger from {a.tagger} ({len(nlp.get_pipe('sa_tagger').labels)} readings)", flush=True)
+    if a.clause_bounds:
+        import sa_tagger  # noqa: F401
+        nlp.add_pipe("sa_clause_bounds", before="parser").from_disk(a.clause_bounds)
+        before = before + ["sa_clause_bounds"]
+        if not (meta.get("corr") or meta.get("clb")) and not a.cb_alpha:
+            raise SystemExit("--clause-bounds with nothing that reads it")
+    if a.cb_alpha:
+        shell.meta["cb_alpha"], shell.meta["cb_floor"] = a.cb_alpha, 0.0
+    if (meta.get("corr") or meta.get("clb")) and not a.clause_bounds:
+        raise SystemExit("this checkpoint reads predicted clause boundaries (meta corr/clb): give --clause-bounds")
+    if a.valency:
+        shell.meta["valency"] = {"penalty": None, "rounds": 5, "choose": "tree"}
+    rp = shell.meta.get("reading_pipe", "morphologizer")
     if a.joint_reading:
         jr = JointReading.from_disk(a.joint_reading)
-        if jr.labels != meta["labels"] or jr.readings != list(nlp.get_pipe("morphologizer").labels):
-            raise SystemExit("joint reading model: label order differs from that of the checkpoint or the morphologizer")
+        if jr.labels != meta["labels"] or jr.readings != list(nlp.get_pipe(rp).labels):
+            raise SystemExit(f"joint reading model: label order differs from that of the checkpoint or of {rp}")
         shell.joint = jr
         shell.meta["joint_reading"] = {"source": pathlib.Path(a.joint_reading).name}
         print(f"  sealed joint reading model: {a.joint_reading}", flush=True)

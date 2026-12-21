@@ -223,7 +223,7 @@ class ClauseParser:
         """
         if self._pipes is None:
             names = list(self.nlp.pipe_names)
-            wanted = ["tok2vec", "tagger", "morphologizer", "lemmatizer", "parser"]
+            wanted = ["tok2vec", "tagger", "morphologizer", "lemmatizer", "sa_tagger", "sa_clause_bounds", "parser"]
             pi = names.index("parser") if "parser" in names else len(names)
             self._pipes = [self.nlp.get_pipe(n) for n in names
                            if n in wanted and (n == "parser" or names.index(n) < pi)]
@@ -391,6 +391,9 @@ class ClauseParser:
                 sub[j].norm_ = doc[i].norm_
             if marks is not None:
                 sub.user_data["sa_marks"] = marks
+            # sa_tagger reads the tokeniser's Compound flags (the morphologiser before it overwrites MORPH)
+            if cflags is not None and Doc.has_extension("compound_flags"):
+                sub._.compound_flags = [bool(cflags[i]) for i in content]
             for p in pipes:
                 sub = p(sub)
             # EVERY root the sub-parse produced is kept, not just the first. spaCy derives

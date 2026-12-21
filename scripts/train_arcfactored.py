@@ -702,7 +702,7 @@ def explode_sentences(docs):
     return out
 
 
-def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0, cbp=None):
+def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0, cbp=None, corr=False, cb_codes=True):
     """Give the docs the parser reads their editorial marks (and clause cues) -- see sa_clause_cues.py. `items` are the
     gold docs: single sentences in corpus order, then joined_chunks (which record where they came from)."""
     import sa_clause_cues as cc
@@ -722,7 +722,8 @@ def stamp_marks(lang, split, items, plain, cues, drop=0.0, seed=0, cbp=None):
         cc.stamp(p, cues)
         if cbp is not None:                  # predicted (P(clause), P(sentence)) per gap, from the doc-level run with or without marks
             p.user_data["sa_cbp"] = [tuple(r) for r in cbp[split][dk][1 if dropped else 0][x:y - 1]]
-        out.append(cc.pair_buckets(cc.marks_of(p), p.user_data.get("sa_cbp", [] if cbp is not None else None)))
+        out.append(cc.pair_buckets(cc.marks_of(p), p.user_data.get("sa_cbp", [] if cbp is not None else None),
+                                   [t.lemma_ for t in p] if corr else None, cb_codes))
     return out
 
 
@@ -1127,6 +1128,8 @@ def main():
     ap.add_argument("--join-sizes", default="2,2,3", help="how many sentences a joined item may have")
     ap.add_argument("--marks", action="store_true", help="sa: read the editorial marks (sa_clause_cues.py, <corpus>.marks.json)")
     ap.add_argument("--cues", action="store_true", help="with --marks: the clause cues as well")
+    ap.add_argument("--corr", action="store_true", help="with --marks --cbp: relative word in the dependent's clause / correlative head codes in the mark buckets")
+    ap.add_argument("--no-cb-codes", action="store_true", help="with --cbp: use the predicted boundaries only for --corr, not as bucket codes")
     ap.add_argument("--cbp", default="", help="with --marks: predicted clause/sentence boundaries per doc (sa_joint/cbpred.py) in the mark buckets")
     ap.add_argument("--competition", action="store_true",
                     help="with --agreement: the agreement bias also sees the other candidate heads (competition_buckets)")
@@ -1201,9 +1204,11 @@ def main():
         if a.pron or not (a.presegment and a.joint_label and a.joint) or a.jackknife or a.limit:
             raise SystemExit("--marks needs --presegment --joint --joint-label, and not --pron, --jackknife or --limit")
         import pickle
+        if a.corr and not a.cbp:
+            raise SystemExit("--corr needs --cbp (the clauses come from the predicted boundaries)")
         CBP = pickle.loads(pathlib.Path(a.cbp).read_bytes()) if a.cbp else None
-        pair_tr = stamp_marks(a.lang, "train", tr, plain_tr, a.cues, a.marks_drop, a.seed, CBP)
-        pair_te = stamp_marks(a.lang, "test", te, plain_te, a.cues, cbp=CBP)
+        pair_tr = stamp_marks(a.lang, "train", tr, plain_tr, a.cues, a.marks_drop, a.seed, CBP, a.corr, not a.no_cb_codes)
+        pair_te = stamp_marks(a.lang, "test", te, plain_te, a.cues, cbp=CBP, corr=a.corr, cb_codes=not a.no_cb_codes)
         cfg = json.loads(json.dumps(cfg)); kw = cfg["joint_embed"]["kwargs"]
         extra = ["DEP"] + (["ENT_ID", "ENT_KB_ID"] if a.cues else [])
         kw["attrs"] += extra; kw["rows"] += [32, 64, 256][:len(extra)]
@@ -1266,7 +1271,7 @@ def main():
         plain_dev = make_plain(nlp, dev, upstream, inputs)
         if a.tags:
             apply_tags(load(a.lang, "dev", nlp), dev, plain_dev, T_["dev"])
-        pair_dev = stamp_marks(a.lang, "dev", dev, plain_dev, a.cues, cbp=CBP) if a.marks else None
+        pair_dev = stamp_marks(a.lang, "dev", dev, plain_dev, a.cues, cbp=CBP, corr=a.corr, cb_codes=not a.no_cb_codes) if a.marks else None
     if a.joint_label:
         lemvec_dim = 0
         if a.lemvec:
@@ -1298,7 +1303,7 @@ def main():
                            n_lemvec_dim=lemvec_dim,
                            n_morphhash_bins=(N_MORPHHASH_BINS if a.morphhash else 0),
                            feat_bins=(feat_bins if feat_names else None),
-                           n_pron_bins=(N_PRON_BINS if a.pron else (13 * 12 if a.cbp else 13) if a.marks else 0),
+                           n_pron_bins=(N_PRON_BINS if a.pron else 13 * (12 if a.cbp and not a.no_cb_codes else 1) * (8 if a.corr else 1) if a.marks else 0),
                            n_lemvec_dep_dim=lemvec_dep_dim,
                            n_bertvec_dim=bertvec_dim)
         # ⚠ sud_joint_biaffine.py deliberately keeps float64 (precision for its OWN gradient
@@ -1557,7 +1562,7 @@ def main():
                  "joint_label": bool(a.joint_label),
                  "agreement": bool(a.joint_label and a.agreement),
                  "competition": bool(a.joint_label and a.agreement and a.competition),
-                 "clb": bool(a.marks and a.cbp),
+                 "clb": bool(a.marks and a.cbp and not a.no_cb_codes), "corr": bool(a.marks and a.corr),
                  "direction": bool(a.joint_label and a.direction),
                  "pos": bool(a.joint_label and a.pos),
                  "lemvec": bool(a.joint_label and a.lemvec),

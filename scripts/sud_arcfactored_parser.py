@@ -147,7 +147,7 @@ class ArcFactoredParser:
         spans = _spans(doc, marks=marks)
         cand, picks = None, []
         if self.joint is not None:
-            mo = self.nlp.get_pipe("morphologizer")
+            mo = self.nlp.get_pipe(self.meta.get("reading_pipe", "morphologizer"))
             cand = self.joint.candidates(doc, mo)
         if len(spans) == 1:
             heads, labels, conf = self._decode(X, doc, cand, picks, marks)
@@ -224,10 +224,12 @@ class ArcFactoredParser:
             combined = combined + P["direction"].T[_tr.direction_buckets(n, meta["window"])]
         if meta.get("marks"):               # same scatter term as `pron`, over the marks an arc crosses
             cbp = None
-            if meta.get("clb"):             # predicted boundaries (cbclf.py) in doc.user_data["sa_cbp"]; none given = none predicted
+            if meta.get("clb") or meta.get("corr"):   # predicted boundaries (cbclf.py) in doc.user_data["sa_cbp"]; none given = none predicted
                 cbp = _tr.agree_cands_like(doc, "sa_cbp")
                 cbp = cbp if cbp is not None and len(cbp) == n - 1 else []
-            combined = combined + P["pron"].T[_cc.pair_buckets(marks if marks is not None else _cc.marks_of(doc), cbp)]
+            combined = combined + P["pron"].T[_cc.pair_buckets(marks if marks is not None else _cc.marks_of(doc), cbp,
+                                                               [t.lemma_ for t in doc] if meta.get("corr") else None,
+                                                               bool(meta.get("clb")))]
         if meta.get("pron") and "pron" in P:
             combined = combined + P["pron"].T[_tr.preverbal_buckets(doc, meta["window"])]
         if meta.get("lemvec_dep") and "lemvec_dep" in P:

@@ -81,7 +81,7 @@ def stamp(doc, cues=True):
     return doc
 
 
-def pair_buckets(marks, cbp=None):
+def pair_buckets(marks, cbp=None, lemmas=None, cb_codes=True):
     """(n+1, n): which marks lie between head and dependent. 0 = the root row; else 1 + min(full stops, 2)*2 + any comma, and
     the same again when the head follows."""
     n = len(marks); B = np.zeros((n + 1, n), dtype=np.int64)
@@ -90,16 +90,42 @@ def pair_buckets(marks, cbp=None):
     f, c = full[hi] - full[lo], com[hi] - com[lo]                # marks AFTER lo..hi-1
     B[1:] = 1 + np.minimum(f, 2) * 2 + (c > 0) + 6 * (h > d)
     if cbp is None:
-        return B
+        return B if lemmas is None else B * N_CORR_CODES + _corr_codes(lemmas, np.zeros((max(n - 1, 0), 2)), h, d)
     # PREDICTED boundaries (scripts/sa_joint/cbclf.py): per gap P(clause), P(sentence); the arc's expected number of each it
     # crosses, rounded (clause 0-3, sentence 0-2), multiplies the mark bucket: N_MARK_BINS * N_CB_CODES bins in all.
     cbp = np.asarray(cbp, dtype="float64").reshape(-1, 2) if len(cbp) == max(n - 1, 0) and n > 1 else np.zeros((max(n - 1, 0), 2))
     c1 = np.concatenate([[0.0], np.cumsum(cbp[:, 0])]); c2 = np.concatenate([[0.0], np.cumsum(cbp[:, 1])])
     k1 = np.minimum(np.rint(c1[hi] - c1[lo]), 3).astype(np.int64); k2 = np.minimum(np.rint(c2[hi] - c2[lo]), 2).astype(np.int64)
-    out = np.zeros_like(B)
-    out[1:] = B[1:] * N_CB_CODES + k1 * 3 + k2
+    out = B.copy()
+    if cb_codes:
+        out[1:] = B[1:] * N_CB_CODES + k1 * 3 + k2
+    if lemmas is not None:
+        out = out * N_CORR_CODES + _corr_codes(lemmas, cbp, h, d)
+    return out
+
+
+# Relative clauses: the relative word (yad, ...) sits inside the clause and the clause hangs on a correlative in the
+# main clause (tad, ...): 1 219 of 1 620 training mod@relcl arcs have one of CORR as head, 1 481 have yad inside.
+REL = frozenset({"yad", "yatra", "yatas", "yarhi", "yasmāt", "yāvat"})
+CORR = frozenset({"tad", "etad", "idam", "enad", "adas", "tāvat", "tatas", "tatra"})
+
+
+def _corr_codes(lemmas, cbp, h, d):
+    """(n+1, n) codes 0-7, root row 0: head is a correlative (4) / a relative word lies in the dependent's clause (2) / the
+    head lies outside the dependent's clause (1); clauses from the expected number of predicted boundaries (P(clause) +
+    P(sentence) per gap; under 0.5 between two words = same clause)."""
+    n = len(lemmas); out = np.zeros((n + 1, n), dtype=np.int64)
+    if n == 0:
+        return out
+    cbp = np.asarray(cbp, dtype="float64").reshape(-1, 2) if len(cbp) == n - 1 else np.zeros((n - 1, 2))
+    c = np.concatenate([[0.0], np.cumsum(cbp.sum(1))])
+    rel = np.array([l in REL for l in lemmas]); hc = np.array([l in CORR for l in lemmas])
+    same = np.abs(c[:, None] - c[None, :]) < 0.5
+    dy = (same & rel[None, :]).any(1)
+    out[1:] = hc[h] * 4 + dy[d] * 2 + (~same[h, d])
     return out
 
 
 N_MARK_BINS = 13
 N_CB_CODES = 12
+N_CORR_CODES = 8
