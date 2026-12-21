@@ -1769,3 +1769,12 @@ EVERY reversed pair would give 62.53. Not shipped, not scored on test: the gain 
 Where the verbless root errors are (562 dev sentences, `verbless2.py`): 61 % in nominative predicate + subject clauses, mostly
 the subject taken as root (204 of 377) or the clause split in two (115). Missed predication is commoner than reversal: 24 % of
 pairs linked under another label (*iyam* as `det` of *pṛthivī*, an adjective as `mod`) against 11 % reversed.
+
+## sa: syncretism-aware agreement does not survive test (2026-12-21)
+
+Letting the parser's agreement bias match on ANY plausible (Case, Number, Gender) of each token (the tagger's readings at
+p >= 0.1; 19 % of tokens have more than one) found more true agreement (40 -> 46 % of true heads) for little more chance
+agreement (12 -> 15 %), and on dev raised joined sentences on every seed (+0.3 pairs, +0.5 runs of five). Single
+sentences rose on one seed of three, and on test it costs 0.3 LAS, with or without the valency step. Agreement was
+never the limit: in the modifier-to-verb errors 53 % of the dependents already agree fully with the right noun. The
+verb wins because an arc-factored score cannot see that an agreeing noun is available (`docs/sanskrit.md`).

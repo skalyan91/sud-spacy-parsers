@@ -7,7 +7,7 @@ class Tagger:
         s.nets=[]; G.dev_="cpu"
         for p in paths if isinstance(paths,(list,tuple)) else [paths]:
             z=torch.load(p,map_location="cpu",weights_only=False); sd=z["sd"]; n=G.Net(z["cfg"]["nch"],sd["F"],**{k:v for k,v in z["cfg"].items() if k!="nch"}); n.load_state_dict(sd); n.eval(); s.nets.append((n,G.Words(z["chars"]),z))
-        s.labs,s.scr=s.nets[0][2]["labs"],s.nets[0][2]["scr"]; assert all(x[2]["labs"]==s.labs and x[2]["scr"]==s.scr for x in s.nets)
+        s.cand_p=0.0; s.labs,s.scr=s.nets[0][2]["labs"],s.nets[0][2]["scr"]; assert all(x[2]["labs"]==s.labs and x[2]["scr"]==s.scr for x in s.nets)
     def probs(s,form,norm,cpd,marks):
         k=(tuple(form),tuple(norm),tuple(cpd),tuple(marks)); s.c=getattr(s,"c",{})
         if k not in s.c: s.c[k]=s._probs(form,norm,cpd,marks)
@@ -19,6 +19,18 @@ class Tagger:
             with torch.no_grad(): r,l=n(*T,None,torch.tensor([[int(c) for c in cpd]]),torch.tensor([G.mkid(marks)]),torch.tensor([L]),0)
             out.append((r[0].softmax(-1).numpy(),l[0].softmax(-1).numpy()))
         return np.mean([o[0] for o in out],0),np.mean([o[1] for o in out],0)
+CAND_FEATS=("Case","Number","Gender")
+def triple(l): d=dict(x.split("=",1) for x in l.split("|")[1:] if "=" in x); return tuple(d.get(f,"") for f in CAND_FEATS)
+def cands(labs,p,thr):
+    """per token: the distinct (Case, Number, Gender) of the best reading and of every reading with probability >= thr"""
+    out=[]
+    for r in p:
+        ks=[int(r.argmax())]+[int(k) for k in (r>=thr).nonzero()[0]]; seen=[]
+        for k in ks:
+            t=triple(labs[k])
+            if t not in seen: seen.append(t)
+        out.append(seen)
+    return out
 def spell(l): p,*f=l.split("|"); return "|".join(["POS="+p]+[x for x in f if x])      # as a spaCy morphologizer spells a label
 class FakeMorph:
     """what JointReading and the parser read off a morphologizer"""
@@ -30,6 +42,7 @@ class FakeMorph:
 def set_tags(doc,T,lemma=True):
     """overwrite UPOS, FEATS (and lemma) with the net's"""
     cpd=["Compound=Yes" in str(t.morph) for t in doc] if "cpd" not in doc.user_data else doc.user_data["cpd"]; m=doc.user_data.get("sa_marks",[0]*len(doc)); p,q=T.probs([t.text for t in doc],[t.norm_ for t in doc],cpd,m); doc.user_data["sa_probs"]=p
+    if T.cand_p: doc.user_data["agree_cands"]=cands(T.labs,p,T.cand_p)
     for t,i,j in zip(doc,p.argmax(1),q.argmax(1)):
         a,*f=T.labs[i].split("|"); t.pos_=a; t.set_morph("|".join(x for x in f if x))
         if lemma: t.lemma_=G.apply_script(t.norm_,T.scr[j]) or t.norm_

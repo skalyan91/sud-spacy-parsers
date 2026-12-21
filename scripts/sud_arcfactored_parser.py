@@ -248,8 +248,74 @@ class ArcFactoredParser:
             Sq[0, 1:] -= meta["root_penalty"]
         heads = mst(Sq)[1:]
         label_ids = chosen[heads, np.arange(n)]
+        if meta.get("valency"):
+            heads, label_ids, chosen = self._fill_slots(doc, combined, Sq, heads, label_ids, meta["valency"])
         conf = self._confidence(S, combined, mask, heads, label_ids)
         return heads, [meta["labels"][i] for i in label_ids], conf
+
+    def _fill_slots(self, doc, combined, Sq, heads, label_ids, cfg):
+        """Valency: a head has at most one dependent per slot -- subj, comp:obj, comp:pred, comp:aux, and comp:obl
+        once per case (in sa train 0.0-0.3 % of heads have two; the decoder gave 5 % of dev verbs two subjects).
+        Where a slot is filled twice the dependent with the higher score keeps it; the others lose that slot on
+        that head (its labels are lowered by cfg["penalty"], or forbidden if it is null) and the tree is decoded
+        again, up to cfg["rounds"] times. A displaced word may keep the head under another label or move."""
+        labels = self.meta["labels"]
+        single = cfg.get("slots", ["subj", "comp:obj", "comp:pred", "comp:aux"])
+        base = [l.split("@")[0] for l in labels]
+        cases = [",".join(t.morph.get("Case")) for t in doc]
+        pen = cfg.get("penalty")
+        combined = combined.copy()
+        for _ in range(cfg.get("rounds", 5)):
+            seen, moved = {}, False
+            for d in range(len(heads)):
+                b = base[label_ids[d]]
+                if b in single:
+                    key = (int(heads[d]), b)
+                elif b == "comp:obl" and cfg.get("obl_by_case", True):
+                    key = (int(heads[d]), b, cases[d])
+                else:
+                    continue
+                if heads[d] == 0:
+                    continue
+                seen.setdefault(key, []).append(d)
+            for key, ds in seen.items():
+                if len(ds) < 2:
+                    continue
+                h = key[0]
+                cols = [j for j, b in enumerate(base) if b == key[1]]
+
+                def without(keep, c=combined):
+                    c = c.copy()
+                    for d in ds:
+                        if d != keep:
+                            c[h, d, cols] = NEG if pen is None else c[h, d, cols] - pen
+                    return c
+                if cfg.get("choose") == "tree":     # whichever keeper gives the best whole tree
+                    best = None
+                    for keep in ds:
+                        c = without(keep)
+                        hd, _, tot = self._redecode(c, Sq)
+                        if best is None or tot > best[0]:
+                            best = (tot, c)
+                    combined = best[1]
+                else:                               # the dependent with the best score for this slot
+                    combined = without(max(ds, key=lambda d: combined[h, d, label_ids[d]]))
+                moved = True
+            if not moved:
+                break
+            heads, label_ids, _ = self._redecode(combined, Sq)
+        return heads, label_ids, combined.argmax(-1)
+
+    def _redecode(self, combined, Sq):
+        """CLE over `combined` as _decode does it: (heads, label ids, total score of the tree with its root penalties)"""
+        S, chosen = combined.max(-1), combined.argmax(-1)
+        Sq2 = np.full_like(Sq, NEG)
+        Sq2[:, 1:] = S
+        if self.meta.get("root_penalty"):
+            Sq2[0, 1:] -= self.meta["root_penalty"]
+        heads = mst(Sq2)[1:]
+        n = len(heads)
+        return heads, chosen[heads, np.arange(n)], float(Sq2[heads, np.arange(1, n + 1)].sum())
 
     def _confidence(self, S, combined, mask, heads, label_ids):
         """Purely additive, per-inference bootstrap-confidence numbers -- computed from the SAME

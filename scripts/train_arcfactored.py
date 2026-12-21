@@ -165,6 +165,9 @@ def agreement_buckets(doc):
     and checking non-empty intersection, which is a larger change than this first pass warrants.
     """
     n = len(doc)
+    cands = agree_cands(doc)
+    if cands is not None:
+        return _agreement_buckets_sets(cands)
     case = [tuple(t.morph.get("Case")) for t in doc]
     num = [tuple(t.morph.get("Number")) for t in doc]
     gen = [tuple(t.morph.get("Gender")) for t in doc]
@@ -178,6 +181,33 @@ def agreement_buckets(doc):
                 continue
             m = int(case[hi] == case[d]) + int(num[hi] == num[d]) + int(gen[hi] == gen[d])
             b[hi + 1, d] = 1 + m
+    return b
+
+
+# SYNCRETISM (--cands). One reading per token makes agreement fail wherever the form is ambiguous and the tagger picked
+# the other reading: a dative/ablative plural, a neuter nominative/accusative. With `doc.user_data["agree_cands"]` (one
+# list per token of the (Case, Number, Gender) triples of every reading the tagger gives at least a set probability,
+# scripts/sa_joint/candtags.py and newtag.set_tags) two tokens match on as many features as their BEST pair of readings.
+def agree_cands(doc):
+    """the agree_cands of `doc` (a Doc or a Span of one), or None"""
+    d = getattr(doc, "doc", doc)
+    c = d.user_data.get("agree_cands") if hasattr(d, "user_data") else None
+    if c is None:
+        return None
+    return c[doc.start:doc.end] if d is not doc else c
+
+
+def _agreement_buckets_sets(cands):
+    n = len(cands)
+    full = [[t for t in c if all(t)] for c in cands]
+    b = np.zeros((n + 1, n), dtype=np.int64)
+    for d in range(n):
+        if not full[d]:
+            continue
+        for hi in range(n):
+            if hi == d or not full[hi]:
+                continue
+            b[hi + 1, d] = 1 + max(sum(x == y for x, y in zip(p, q)) for p in full[hi] for q in full[d])
     return b
 
 
@@ -654,10 +684,12 @@ def apply_tags(docs, items, plain, tags):
             if a == len(by[i]):
                 i, a = i + 1, 0
             dk, x, y = i, a, a + len(g); a = y
-        for t, (pos, feats, lemma) in zip(p, by[dk][x:y]):
+        for t, (pos, feats, lemma, *_) in zip(p, by[dk][x:y]):
             t.tag_ = t.pos_ = pos
             t.set_morph(feats)
             t.lemma_ = lemma
+        if len(by[dk][x]) > 3:                         # syncretism: candidate (Case, Number, Gender) triples
+            p.user_data["agree_cands"] = [r[3] for r in by[dk][x:y]]
 
 
 def joined_chunks(docs, seed, sizes=(2, 2, 3)):

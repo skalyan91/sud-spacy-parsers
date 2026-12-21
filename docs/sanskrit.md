@@ -675,3 +675,27 @@ Relations: `mod` is 32 % of all errors; `udep` (the tokens returned to `udep` by
 calls them `mod`, 5.7 % of errors; then `comp:obl` against `comp:obj`/`mod`, `comp:pred` (LAS 38) against subject/object.
 Against the second analysis (same constructions, same counts): subject of a verb 74.2 -> 77.3, of a nominal predicate
 39.5 -> 46.4, participles 43.5 -> 48.4. 29 % of tokens are wrong for all three seeds, 63 % of those the same way.
+
+### Valency slots and syncretism in agreement (2026-12-21)
+
+- **Valency** (`ArcFactoredParser._fill_slots`, `meta["valency"]`, decode only): a head has at most one `subj`, `comp:obj`,
+  `comp:pred`, `comp:aux`, and one `comp:obl` per case. In train 0.0-0.3 % of heads have two (verbs and non-verbs alike);
+  the decoder gave 5.3 % of dev verbs two subjects and 5.8 % two objects. Where a slot is filled twice, every choice of
+  keeper is decoded and the best whole tree is kept (`choose: "tree"`); the others lose that slot on that head. Hard and
+  soft penalties, and keeping the best-scoring arc instead of the best tree, are all within 0.1 on dev.
+- **Syncretism** (`--tags` with a fourth field, `scripts/sa_joint/candtags.py`; `newtag.cands`): agreement counts the
+  best match over every (Case, Number, Gender) the tagger gives probability >= 0.1. 19.1 % of tokens have more than one.
+  True heads agree fully 40.1 -> 45.5 %, other nominals 12.2 -> 14.5 %. Needs retraining.
+
+LAS, gold tokens, three seeds (chosen on dev: both, keeper by tree):
+
+| | dev single | dev pairs | dev runs of 5 | test single | test pairs | test runs of 5 | UFAL single |
+|---|---|---|---|---|---|---|---|
+| new tagger | 62.38 | 61.07 | 59.94 | 62.04 | 60.65 | 59.67 | 49.87 |
+| + valency | 62.69 | 61.44 | 60.21 | **62.27** | **60.84** | **59.82** | 49.93 |
+| + syncretism | 62.57 | 61.37 | 60.46 | 61.70 | 60.44 | 59.53 | 48.99 |
+| + both | 62.77 | 61.56 | 60.69 | 61.98 | 60.82 | 59.91 | 49.26 |
+
+Valency raises every seed on dev and on test. Syncretism does not hold up: on dev single sentences only one seed of three
+rose, and on test it costs 0.3. The displaced words are the limit of valency: of 917 changed tokens (dev, seed 0, keeper
+by arc score) 275 became right and 217 became wrong, and many land on another wrong head (70 became extra roots).
