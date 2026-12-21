@@ -739,3 +739,11 @@ per seed (dev). The gain is diffuse: `udep` +29 tokens per seed (mostly the rela
 So these errors are mostly attributive-or-depictive and discontinuous-phrase decisions that the treebank makes 80/20 by
 reading; there is no clear inconsistency to correct. Only the pronoun pairs and a few names (*deva savitṛ*) would need
 a ruling.
+
+### Against the released 0.4.2 (2026-12-21)
+
+Vedic test, single sentences, gold tokens, `eval6.py` (0.4.2 at root penalty 0, as released; one seed):
+released 0.4.2 UAS 65.26 / LAS 51.20 on the CURRENT labels (it was trained on the old ones; on its own labels the
+table above has 69.19 / 55.86); new tagger + competing heads + valency, three seeds: UAS 74.92 / LAS 62.53.
+0.4.2 cannot be compared on joined sentences in this harness (it reads no marks; the shipped pipeline splits at them).
+Raw text through the whole pipeline is not measured for the new setup: its tagger has no torch-free runtime yet.
