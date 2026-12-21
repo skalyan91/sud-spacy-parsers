@@ -231,6 +231,17 @@ class ArcFactoredParser:
             combined = combined + (lvd @ P["lemvec_dep"].T)[None, :, :]
         if self.morph_pair is not None and self.morph_pair.scale:
             combined = combined + self.morph_pair.scale * self.morph_pair.logits(doc, meta["window"])
+        if meta.get("cb_alpha"):            # predicted sentence boundaries (scripts/sa_joint/cbclf.py): an arc pays for each it crosses
+            cb = _tr.agree_cands_like(doc, "sa_cb")
+            if cb is not None and len(cb) == n - 1:
+                cb = np.asarray(cb, dtype="float64")
+                cb = np.where(cb >= meta.get("cb_floor", 0.0), cb, 0.0)   # only boundaries the classifier is sure of
+                cum = np.concatenate([[0.0], np.cumsum(cb)])
+                a_ = np.arange(n)
+                lo = np.minimum(a_[:, None], a_[None, :]); hi = np.maximum(a_[:, None], a_[None, :])
+                cross = cum[hi] - cum[lo]                 # [head token, dependent]
+                combined = combined.copy()
+                combined[1:] -= meta["cb_alpha"] * cross[:, :, None]
         mask = _window_mask(n, meta["window"]).T
         combined = np.where(mask[:, :, None], combined, NEG)
         if cand is not None:

@@ -204,6 +204,15 @@ def agree_cands(doc):
     return c[doc.start:doc.end] if d is not doc else c
 
 
+def agree_cands_like(doc, key):
+    """doc.user_data[key] for a Doc, or its slice for a Span of one; for per-GAP lists the slice drops the last gap"""
+    d = getattr(doc, "doc", doc)
+    c = d.user_data.get(key) if hasattr(d, "user_data") else None
+    if c is None or d is doc:
+        return c
+    return c[doc.start:doc.end - 1]
+
+
 def _agreement_buckets_sets(cands):
     n = len(cands)
     full = [[t for t in c if all(t)] for c in cands]

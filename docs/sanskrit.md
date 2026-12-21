@@ -757,3 +757,30 @@ jyāyān*), other nominals and particles the rest. Wrong root word, 298 sentence
 parser picks the wrong nominal 55 %; a verb root lost to a non-verb 15 %; and 10 % where gold promotes a nominal over an
 OVERT verb, which becomes `orphan` or `conj:coord` (*śunaṃ vāhāḥ śunaṃ naraḥ śunaṃ kṛṣatu lāṅgalam*: root *vāhāḥ*;
 *upāṃśv etāni havīṃṣi bhavanti*: root *havīṃṣi*, *bhavanti* `orphan`). The last group looks like annotation to rule on.
+
+### A clause-boundary classifier, and sentence boundaries charged to the parser (2026-12-21)
+
+`scripts/sa_joint/clauses.py` defines clauses on any tree (a clause head is a root, a finite verb or absolutive,
+`parataxis`, a `@relcl/@tcl/@ccomp/@cond/@lcl/@crel/@concess` dependent, `conj:coord` of a clause head, or a quotation
+under *iti*); 16.9 % of dev gaps are clause boundaries. `cbclf.py` (model in `cbmodel.py`, one seed) labels each gap
+none / clause / sentence from hashed NORM and lemma, the tagger's reading (held-out tags for train), `Compound` and the
+marks, over runs of 1-5 sentences with marks hidden on 30 % of training runs. Dev, F (`cbcmp.py`, parser = competing
+heads + valency, three seeds):
+
+| | parser's own tree | classifier |
+|---|---|---|
+| clause boundaries, single sentences | 67.2-70.0 | 73.6 |
+| sentence boundaries, runs of 5 | 68.1-70.4 | 87.8 |
+| sentence boundaries, runs of 5, no marks | 45.7-47.8 | 61.3 |
+
+Used at decode only (`meta["cb_alpha"]`, `doc.user_data["sa_cb"]`): every arc pays the weight times the summed
+sentence-boundary probability of the gaps it crosses. Weight 2 chosen on dev (1, 4, and confidence floors 0.5-0.9 tried;
+a floor never removed the cost on single sentences). LAS, three seeds:
+
+| | dev single | dev runs of 5 | dev no marks | test single | test runs of 5 | test no marks | UFAL runs of 5 |
+|---|---|---|---|---|---|---|---|
+| competing heads + valency | 62.91 | 60.63 | 56.56 | 62.53 | 60.32 | 56.07 | 45.61 |
+| + boundary charge | 62.80 | 61.43 | 57.71 | 62.43 | **61.08** | **56.84** | **46.63** |
+
+Runs gain on every seed of dev and test; single sentences lose about 0.1, from false boundaries the classifier is sure of.
+Raw text arrives as runs, so the gain is the one that matters; it still has to be measured end to end.
