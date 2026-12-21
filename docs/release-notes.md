@@ -46,6 +46,9 @@ and `sa_clause_bounds` (numpy, no torch; `scripts/sa_tagger.py`) and the arc-fac
 52.23 -> **56.24**, runs of five without dandas 44.88 -> **52.49**; `Reported` F 65.0 -> 85.3, `Idiom` F 63.1 -> 76.4.
 ⚠ **Classical prose is worse:** UFAL (1 843 tokens) LAS 52.41 -> 51.49, UPOS 74.6 -> 70.9; released anyway by user decision.
 Long texts are about 4x slower and peak RSS about 90 MB higher. Details: [`sanskrit.md`](sanskrit.md), "Packaging the current best".
+Verified after upload: the downloaded asset hashes to the build (`fccbe2c4…40ac1`, 73 856 858 bytes); installed from the release URL
+into a clean venv with no torch, run from an unrelated directory; `metrics/release/metrics_release_sa.json` is that install on the
+1 843-token UFAL set (spaCy scorer: UAS 65.7, LAS 49.1, `comp:obl` F 27.3, against 68.6 / 48.5 / 24.4 for the 0.3.0 file it replaces).
 
 
 ### 2026-10-29 — `zh` 0.3.0 (frozen minirbt-h288 encoder fed simplified characters; parser retrained on it) — UPLOADED 2026-10-29 (`zh-v0.3.0`)

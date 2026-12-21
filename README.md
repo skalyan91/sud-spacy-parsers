@@ -85,7 +85,7 @@ the tokeniser is measured instead.
 | `yue_sud_hk` | Cantonese | 75.2 | 67.3 | 52.2 | 94.7 ◊ |
 | `zh_sud_gsd` | Chinese | 73.8 | 69.0 | 31.1 | 96.8 ⚑ |
 | `ta_sud_ttb_mwtt` | Tamil | 72.9 | 59.7 | 29.9 | 94.2 ※ |
-| `sa_sud_vedic_ufal_dcs` | Sanskrit (classical prose) | 68.6 | 48.5 | 24.4 | 100.0 † ∴ |
+| `sa_sud_vedic_ufal_dcs` | Sanskrit (classical prose) | 65.7 | 49.1 | 27.3 | 100.0 † ∴ |
 
 **Read a row's note before comparing it with another.** Several of these numbers do not mean what
 the column heading implies, and the differences are large:
