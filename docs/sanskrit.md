@@ -718,3 +718,24 @@ Test seeds: single 62.33 / 62.88 / 62.38 against 62.34 / 62.29 / 62.19; joined s
 sentences) falls 0.9. **It did NOT fix the error it was built for**: nominals hung on the verb above their noun, 363 -> 370
 per seed (dev). The gain is diffuse: `udep` +29 tokens per seed (mostly the relation), `flat` +24, heads of `comp:obj`
 +27 and `subj` +12; `mod` -20, `conj:coord` -12. Nominal and pronominal dependents gain, verbs and particles lose.
+
+### Is the treebank consistent about agreeing nominals? (2026-12-21)
+
+`scripts/sa_joint/agreepairs.py`, `agreepairs2.py` (train gold; dev parses of the competing-heads arm with valency).
+
+- **Word order decides, and the treebank follows it.** A nominal that agrees fully with a noun depending on a verb goes
+  to the NOUN when it stands right before it (object 94.5 %, subject 86.9 %) and to the VERB when it follows with a gap
+  (95-98 %). Where the treebank is clear the parser follows it: e.g. after a subject with a gap, 1 165 of 1 409 dev
+  tokens on the verb as in gold, 8 on the noun.
+- **The errors sit where the treebank itself is split.** Before a subject with a gap the treebank takes the noun 82.4 %;
+  the parser takes the verb for 29 of 106 such dev tokens (27 %). Before an adjacent subject (86.9 % noun) it takes the
+  verb for 18 of 119. Many are Nominative adjectives that read as either attributive or depictive (*dakṣiṇata udaṅ-mukhaḥ
+  'vatiṣṭhate*), or coordinated pronouns (*tāṃś ca ... kāmāṃś ca*).
+- **The same lemma pair** in the same case and order (3 616 pairs seen twice or more) gets the majority annotation 85.4 %
+  of the time; 31 % of such pairs are annotated more than one way. Most of the mixed ones are pronoun pairs whose
+  structure genuinely differs (correlative *yad ... tad*, *tad etad*); a few are not (*deva savitṛ* Nom: 27 not linked,
+  15 linked).
+
+So these errors are mostly attributive-or-depictive and discontinuous-phrase decisions that the treebank makes 80/20 by
+reading; there is no clear inconsistency to correct. Only the pronoun pairs and a few names (*deva savitṛ*) would need
+a ruling.
