@@ -699,3 +699,22 @@ LAS, gold tokens, three seeds (chosen on dev: both, keeper by tree):
 Valency raises every seed on dev and on test. Syncretism does not hold up: on dev single sentences only one seed of three
 rose, and on test it costs 0.3. The displaced words are the limit of valency: of 917 changed tokens (dev, seed 0, keeper
 by arc score) 275 became right and 217 became wrong, and many land on another wrong head (70 became extra roots).
+
+### Competing heads in the agreement bias (2026-12-21)
+
+`--competition` (`train_arcfactored.competition_buckets`): the agreement bucket of each (head, dependent) also says what the
+other candidates are: the class of this head (verb, nominal agreeing fully, other nominal, other), whether it is the
+nearest of its class on its side, whether a fully agreeing nominal exists elsewhere and whether nearer, and whether a verb
+is nearer. 49 codes x 5 agreement levels, per relation; checked against a plain-loop definition on 400 sentences.
+Three seeds, chosen on dev with valency (keeper by tree):
+
+| LAS | dev single | dev pairs | dev runs of 5 | test single | test pairs | test runs of 5 | UFAL single |
+|---|---|---|---|---|---|---|---|
+| new tagger + valency | 62.69 | 61.44 | 60.21 | 62.27 | 60.84 | 59.82 | 49.93 |
+| + competing heads | **62.91** | **61.71** | **60.63** | **62.53** | **61.40** | **60.32** | 49.06 |
+| (competing heads, no valency) | 62.71 | 61.46 | 60.33 | | | | |
+
+Test seeds: single 62.33 / 62.88 / 62.38 against 62.34 / 62.29 / 62.19; joined sentences up on every seed. UFAL (60
+sentences) falls 0.9. **It did NOT fix the error it was built for**: nominals hung on the verb above their noun, 363 -> 370
+per seed (dev). The gain is diffuse: `udep` +29 tokens per seed (mostly the relation), `flat` +24, heads of `comp:obj`
++27 and `subj` +12; `mod` -20, `conj:coord` -12. Nominal and pronominal dependents gain, verbs and particles lose.

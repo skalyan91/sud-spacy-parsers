@@ -150,7 +150,7 @@ AGREE_FEATS = ("Case", "Number", "Gender")
 N_AGREE_BINS = 2 + len(AGREE_FEATS)   # 0 = N/A (either side lacks a full set); 1..len+1 = match count + 1
 
 
-def agreement_buckets(doc):
+def agreement_buckets(doc, competition=None):
     """(n+1, n) int bucket ids over [virtual root | tokens] x dependents: how many of AGREE_FEATS
     match between candidate head and dependent, or 0 if either lacks the full set (the virtual
     root always does, so its whole row is 0 -- the same "no information" code a real token with
@@ -164,6 +164,13 @@ def agreement_buckets(doc):
     not a bug: getting this exactly right needs treating each feature as a set of possible readings
     and checking non-empty intersection, which is a larger change than this first pass warrants.
     """
+    if competition is None:
+        competition = COMPETITION
+    b = _agreement_buckets(doc)
+    return b * N_COMP_BINS + competition_buckets(doc, b) if competition else b
+
+
+def _agreement_buckets(doc):
     n = len(doc)
     cands = agree_cands(doc)
     if cands is not None:
@@ -209,6 +216,50 @@ def _agreement_buckets_sets(cands):
                 continue
             b[hi + 1, d] = 1 + max(sum(x == y for x, y in zip(p, q)) for p in full[hi] for q in full[d])
     return b
+
+
+# COMPETITION (--competition, sa 2026-12-21). An arc-factored score judges each candidate head alone, so it cannot see
+# that a better one is available: 53 % of the nominal modifiers it hangs on the verb agree fully with their noun, and
+# particles go to a noun with a verb nearer. This folds, into the agreement bucket of every (head, dependent), what
+# the OTHER candidates are: the class of this head (verb, nominal agreeing fully with the dependent, other nominal,
+# other), whether it is the nearest of its class on its side, whether a fully agreeing nominal exists elsewhere and
+# whether it is nearer, and whether a verb is nearer. The agreement table becomes (labels, N_AGREE_BINS * N_COMP_BINS),
+# so every caller of agreement_buckets must pass the checkpoint's meta["competition"].
+COMPETITION = False
+N_COMP_BINS = 1 + 4 * 2 * 3 * 2
+_VERB = ("VERB", "AUX")
+_NOMINAL = ("NOUN", "PROPN", "PRON", "ADJ", "DET", "NUM")
+
+
+def competition_buckets(doc, agree):
+    """(n+1, n) ids in [0, N_COMP_BINS): 0 for the virtual root, else 1 + the code described above. `agree` is
+    _agreement_buckets(doc) (4 = all three features match)."""
+    n = len(doc)
+    pos = [t.pos_ for t in doc]
+    cls0 = np.array([0 if p in _VERB else 2 if p in _NOMINAL else 3 for p in pos])
+    out = np.zeros((n + 1, n), dtype=np.int64)
+    idx = np.arange(n)
+    vd = None
+    for d in range(n):
+        full = agree[1:, d] == 4                         # nominals agreeing fully with d
+        cls = np.where(full, 1, cls0)
+        C = np.zeros((4, n + 1), dtype=np.int64)         # prefix counts per class
+        C[cls, idx + 1] = 1
+        C = C.cumsum(1)
+        lo = np.where(idx < d, idx + 1, d + 1)
+        hi = np.where(idx < d, d, idx)
+        near = (C[cls, hi] - C[cls, lo]) <= 0
+        dist = np.abs(idx - d)
+        fd = np.sort(dist[full])
+        closer_full = np.searchsorted(fd, dist, side="left")          # full tokens strictly nearer than h
+        n_other = full.sum() - full
+        ag = np.where(n_other == 0, 0, np.where(closer_full > 0, 2, 1))
+        vd = np.sort(dist[cls0 == 0])
+        vn = np.searchsorted(vd, dist, side="left") > 0
+        code = 1 + ((cls * 2 + near) * 3 + ag) * 2 + vn
+        code[d] = 0
+        out[1:, d] = code
+    return out
 
 
 # ⚠ POS-COMPATIBILITY BIAS (--joint-label --pos). Checking actual la gold counts: `subj` heads are
@@ -1064,6 +1115,8 @@ def main():
     ap.add_argument("--join-sizes", default="2,2,3", help="how many sentences a joined item may have")
     ap.add_argument("--marks", action="store_true", help="sa: read the editorial marks (sa_clause_cues.py, <corpus>.marks.json)")
     ap.add_argument("--cues", action="store_true", help="with --marks: the clause cues as well")
+    ap.add_argument("--competition", action="store_true",
+                    help="with --agreement: the agreement bias also sees the other candidate heads (competition_buckets)")
     ap.add_argument("--tags", default="", help="pickle of ready-made upstream tags per split (sa_joint/foldtag.py)")
     ap.add_argument("--marks-drop", type=float, default=0.25, help="share of training items shown without their marks")
     ap.add_argument("--barrier", action="store_true",
@@ -1073,6 +1126,10 @@ def main():
                     help="skip training: load biaffine.npz + encoder.bin from this directory and "
                          "run one evaluation pass (use with --epochs 1 and the SAME flags as the run)")
     a = ap.parse_args()
+    global COMPETITION
+    COMPETITION = bool(a.competition)
+    if a.competition and not (a.agreement and a.joint_label):
+        ap.error("--competition needs --joint-label --agreement")
     cfg = LANGS[a.lang]
     a.src = a.src or cfg["src"]
     a.window = a.window or cfg["window"]
@@ -1219,7 +1276,7 @@ def main():
         feat_bins = {name: 1 + len(v) for name, v in feat_vocabs.items()}
         m = JointBiaffine(w, a.hidden, len(labs), N_DIST_BINS, dist_buckets,
                            seed=a.seed,
-                           n_agree_bins=(N_AGREE_BINS if a.agreement else 0),
+                           n_agree_bins=(N_AGREE_BINS * (N_COMP_BINS if a.competition else 1) if a.agreement else 0),
                            n_dir_bins=(N_DIR_BINS if a.direction else 0),
                            dir_buckets_fn=(direction_buckets if a.direction else None),
                            n_pos_bins=(N_POS_BINS if a.pos else 0),
@@ -1484,6 +1541,7 @@ def main():
                  "joint": bool(a.joint), "bilstm": bool(a.bilstm), "presegment": bool(a.presegment),
                  "joint_label": bool(a.joint_label),
                  "agreement": bool(a.joint_label and a.agreement),
+                 "competition": bool(a.joint_label and a.agreement and a.competition),
                  "direction": bool(a.joint_label and a.direction),
                  "pos": bool(a.joint_label and a.pos),
                  "lemvec": bool(a.joint_label and a.lemvec),

@@ -1,8 +1,8 @@
-"""dump7.py SEED OUT.pkl : dev single sentences, retrained parser + new tagger (eval6 setup, penalty 1); per sentence gold and the
+"""dump7.py SEED OUT.pkl [ARM [VALENCY]] : ARM names training_sa_{ARM}_nojoint_s{SEED}_graft (default rl4t); VALENCY as eval7; dev single sentences, retrained parser + new tagger (eval6 setup, penalty 1); per sentence gold and the
 parse with predicted readings ("p") and with gold readings given ("g")"""
 import sys,json,pickle; sys.path[:0]=["scripts","scripts/sa_joint"]; import spacy,seg_code,train_arcfactored as tr,newtag as N,tagdata as TD; from spacy.tokens import DocBin
-s=sys.argv[1]; J="/private/tmp/claude-501/s/011787564432/scratchpad/joint"; nlp=spacy.load(f"training_sa_rl4t_nojoint_s{s}_graft"); ps=nlp.get_pipe("parser"); T=N.Tagger(f"{J}/t_big_s0.pt")
-ps.joint=N.JointReading.from_disk(f"models/sa_joint/rl4tev_s{s}.npz"); N.install(nlp,T); ps.meta["root_penalty"]=1.0; ix={l:i for i,l in enumerate(T.labs)}
+s=sys.argv[1]; J="/private/tmp/claude-501/s/011787564432/scratchpad/joint"; arm=sys.argv[3] if len(sys.argv)>3 else "rl4t"; nlp=spacy.load(f"training_sa_{arm}_nojoint_s{s}_graft"); ps=nlp.get_pipe("parser"); T=N.Tagger(f"{J}/t_big_s0.pt")
+ps.joint=N.JointReading.from_disk(f"models/sa_joint/rl4tev_s{s}.npz"); N.install(nlp,T); ps.meta["root_penalty"]=1.0; ps.meta["valency"]={"penalty":None,"rounds":5,"choose":"tree"} if len(sys.argv)>4 and sys.argv[4]=="hard:tree" else None; ix={l:i for i,l in enumerate(T.labs)}
 path=tr.corpus_path("sa","dev"); M=json.load(open(path.replace(".spacy",".marks.json"))); out=[]
 hl=lambda d:[(0 if t.head.i==t.i else t.head.i+1,t.dep_) for t in d]
 for k,d in enumerate(DocBin().from_disk(path).get_docs(nlp.vocab)):

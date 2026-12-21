@@ -123,7 +123,7 @@ def predict_from_X_joint_label(meta, P, X, doc=None):
     combined = arc_raw[:, :, None] + label_raw + dist_term
     if meta.get("agreement") and "agree" in P:
         assert doc is not None, "agreement-enabled checkpoint needs the doc to compute the bias"
-        combined = combined + P["agree"].T[_tr.agreement_buckets(doc)]
+        combined = combined + P["agree"].T[_tr.agreement_buckets(doc, competition=bool(meta.get("competition")))]
     if meta.get("direction") and "direction" in P:
         combined = combined + P["direction"].T[_tr.direction_buckets(n, meta["window"])]
     if meta.get("pos") and "pos" in P:

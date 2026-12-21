@@ -197,7 +197,7 @@ class ArcFactoredParser:
         bkt = _tr.dist_buckets(n, meta["window"])
         combined = arc_raw[:, :, None] + label_raw + P["dist"].T[bkt]
         if meta.get("agreement") and "agree" in P:
-            combined = combined + P["agree"].T[_tr.agreement_buckets(doc)]
+            combined = combined + P["agree"].T[_tr.agreement_buckets(doc, competition=bool(meta.get("competition")))]
         if meta.get("pos") and "pos" in P:
             combined = combined + P["pos"].T[_tr.pos_buckets(doc)]
         if meta.get("lemvec") and "lemvec" in P:
