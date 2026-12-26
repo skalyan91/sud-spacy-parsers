@@ -37,6 +37,15 @@ repo — sa shipped 0.3.0 within a day of it last being written.
 
 ## Change log
 
+### 2026-12-26 — `en_gum` 0.3.4 ("wanna" split as the treebanks split it) — BUILT, NOT UPLOADED
+
+`en_sud_ewt_gum-0.3.4`, 80.34 MB, sha256 `dc26033b…2dc2444`. 0.3.3 plus `scripts/add_en_reduced_forms.py`, applied by
+`package_sud.sh` (`EN_GUM_REDUCED=0` rebuilds 0.3.3): tokenizer special cases *wanna* → *wan* + *na* and an `attribute_ruler`
+`en_reduced_forms` giving *wan* the lemma *want*; no custom code, every weight unchanged. Installed wheel (clean venv, no torch):
+raw text over train/dev/test, the 48 gold *wan*/*na* tokens 0 → 48 tokenised as gold, all 48 then right on POS, XPOS, lemma, head
+and deprel; of 2 633 raw documents only the 22 containing *wanna* change; test gold-preproc identical, raw LAS 86.661 → 86.671.
+`docs/languages.md` also corrects the 0.3.3 note: *gon* is tagged right through the tokeniser, and the errors were the gold-token harness.
+
 ### 2026-12-26 — `en_gum` 0.3.3 (morphologiser listens to the frozen TinyBERT encoder) — UPLOADED 2026-12-26 (`en-v0.3.3`, asset hash re-verified after download)
 
 `en_sud_ewt_gum-0.3.3`, **80.34 MB** (0.3.2: 81.27), sha256 `3636ee27…f0e8d4e`. Same base, parser and lemmatiser as 0.3.2 (`tok2vec`, `parser`,

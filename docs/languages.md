@@ -98,8 +98,20 @@ scored once after the choice (`spacy evaluate`, rule tokeniser; `scripts/eval_en
 | Reported F (rule, n = 42) | 64.79 | 64.79 |
 
 No MISC ship decision reverses (dev agrees). Verbs tagged ADJ rise 33 → 44 while adjectives tagged VERB fall 62 → 45.
-Single chain downstream of the morphologiser (seed 0), as for 0.3.2. *gonna* still yields the token *gon*, which the
-treebank tags VERB and the model often does not; that is a tokenisation question, left open.
+Single chain downstream of the morphologiser (seed 0), as for 0.3.2.
+
+**"gonna" and "wanna" (2026-12-26, 0.3.4; built).** The *gon* errors in the gold-token counts above are the HARNESS, not the
+model: spaCy's own exception splits *gonna* into *gon* + *na* with NORM *going* / *to*, the training reader
+(`gold_preproc = false`) tokenises the raw text and so trains on that NORM, and `Doc(vocab, words=...)` drops it (standing
+hazard 12, in English). Through the tokeniser all 13 test *gon* come out VERB / VBG / *go*. The real mismatch is *wanna*:
+EWT and GUM split it into *wan* + *na* (24 in train/dev/test), spaCy has no exception for it, so it stayed one token (VERB /
+MD / *wanna*). `scripts/add_en_reduced_forms.py` adds the exception (*wanna*, *Wanna*, *WANNA*; NORM *want* / *to*, as for
+*gonna*) and a stock `attribute_ruler` (`en_reduced_forms`, after the lemmatiser) setting LEMMA *want*, since an exception
+cannot set a lemma and the edit-tree lemmatiser says *wan*. Raw text, all three splits: the 48 gold *wan*/*na* tokens go
+from 0 to 48 tokenised as gold, and all 48 then have the gold POS, XPOS, lemma, head and deprel. Only the 22 documents
+containing *wanna* change; gold-token scores are identical, raw test LAS 86.661 → 86.671. *wanna-be* stays one token.
+The other letter-only tokeniser mismatches (*its* for *it's*, *alot*, *e-mail*, abbreviations) are left: *its* is
+ambiguous with the possessive.
 
 ## Indonesian
 

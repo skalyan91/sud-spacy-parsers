@@ -546,7 +546,7 @@ case $lang in
            || { echo "  en_gum: SEAL FAILED (build_sud/en_gum_seal.log)"; continue; }
          base="$work.seal"; tb_code=",scripts/sud_tinybert_infer.py"
          if [ -z "$VERSION_USER" ]; then
-           case "$arm_dir" in *dist7tb*) VERSION=0.3.3 ;; *dist7*) VERSION=0.3.2 ;; *tinybert_h256*) VERSION=0.3.1 ;; *) VERSION=0.3.0 ;; esac
+           case "$arm_dir" in *dist7tb*) if [ "${EN_GUM_REDUCED:-1}" = 1 ]; then VERSION=0.3.4; else VERSION=0.3.3; fi ;; *dist7*) VERSION=0.3.2 ;; *tinybert_h256*) VERSION=0.3.1 ;; *) VERSION=0.3.0 ;; esac
          fi
          # Apache-2.0 attribution for the encoder weights + vocab travels INSIDE the model directory
          mkdir -p "$base/NOTICE" && cp third_party/tinybert/LICENSE "$base/NOTICE/TinyBERT-LICENSE-Apache-2.0.txt" \
@@ -557,6 +557,14 @@ case $lang in
            cp third_party/en_distill/NOTICE.txt "$base/NOTICE/Distillation-NOTICE.txt" \
              || { echo "  en_gum: distillation NOTICE missing"; continue; } ;;
          esac
+       fi
+       # 0.3.4: "wanna" -> wan + na as the treebanks split it, lemma "want" (scripts/add_en_reduced_forms.py; stock
+       # tokenizer special cases + an attribute_ruler, no custom code). EN_GUM_REDUCED=0 rebuilds 0.3.3.
+       if [ "${EN_GUM_REDUCED:-1}" = 1 ]; then
+         rm -rf "$work.red"
+         $PY scripts/add_en_reduced_forms.py "$base" "$work.red" >build_sud/en_gum_reduced.log 2>&1 \
+           || { echo "  en_gum: reduced forms FAILED (build_sud/en_gum_reduced.log)"; continue; }
+         base="$work.red"
        fi
        $PY scripts/add_sud_reported_rule.py "$base" "$work.rep" --lang en >/dev/null 2>&1
        add_idiom "$work.rep" "$work"
