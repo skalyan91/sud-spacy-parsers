@@ -261,6 +261,10 @@ combined arm's 33, and 14 of te's 29. `scripts/make_dravidian_config.py` sets it
 `en_sud_ewt_gum` is the second English wheel: it adds the ten GUM genres whose sources are not
 NonCommercial, which is +66 % training tokens and ~+0.6 LAS on EWT's own test.
 
+Its README row (UAS 91.5, LAS 88.4, `comp:obl` F 80.4, gold-preproc) is the installed 0.3.3 wheel on the vnrulings7 test. Until
+0.3.3 the row and `metrics/release/metrics_release_en_gum{,_raw}.json` still held 0.3.0 on the vnrulings6 test (88.7 / 85.0 / 74.0):
+the 0.3.2 release never updated them. The test annotation changed between the two, so the rise is not all model.
+
 It shipped **CC BY-NC-SA 4.0** at v0.2.0 because GUM's `LICENSE.txt` opens "The treebank is licensed
 under CC BY-NC-SA 4.0", which read strictly puts the *annotations* under NC whatever the document —
 and annotations are what a trained model absorbs. GUM's maintainer has since settled it: the

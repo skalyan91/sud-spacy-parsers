@@ -125,7 +125,7 @@ all: use `scripts/eval_ja_infl.py --reader infltag`, or read LAS 72.06 for a mod
 
 ## The fourteen wheels
 
-**en_sud_ewt_gum 0.3.2 was UPLOADED 2026-12-19 on tag `en-v0.3.2`** (asset sha256 `eef2cd77…229290` re-verified after download; re-clobbered the same day to set the author to Siva Kalyan, metadata only; supersedes 0.3.1): the 0.3.1 parser distilled from a fine-tuned bert-base-uncased teacher over the vnrulings7 corpus (test LAS 84.10 → 87.00, three seeds each, every seed separated; wheel 81.3 MB; `docs/release-notes.md`). C4 and the teacher are attributed in `NOTICE/Distillation-NOTICE.txt`. **0.3.1 was uploaded 2026-10-29 on `en-ko-v0.3.1`** and is the rollback: same frozen TinyBERT, parser hidden layer 256 instead of 128 (raw LAS 83.28 → 83.66,
+**en_sud_ewt_gum 0.3.3 was UPLOADED 2026-12-26 on tag `en-v0.3.3`** (asset sha256 `3636ee27…f0e8d4e` re-verified after download): the morphologiser LISTENS to the frozen TinyBERT `tok2vec` instead of its own hash CNN, and the XPOS tagger and MISC pipes were retrained on it; parse and lemmas byte-identical to 0.3.2 (test UPOS 94.68 → 96.03, verbs tagged NOUN 136 → 70; `docs/languages.md`). 0.3.2 is the rollback. **en_sud_ewt_gum 0.3.2 was UPLOADED 2026-12-19 on tag `en-v0.3.2`** (asset sha256 `eef2cd77…229290` re-verified after download; re-clobbered the same day to set the author to Siva Kalyan, metadata only; supersedes 0.3.1): the 0.3.1 parser distilled from a fine-tuned bert-base-uncased teacher over the vnrulings7 corpus (test LAS 84.10 → 87.00, three seeds each, every seed separated; wheel 81.3 MB; `docs/release-notes.md`). C4 and the teacher are attributed in `NOTICE/Distillation-NOTICE.txt`. **0.3.1 was uploaded 2026-10-29 on `en-ko-v0.3.1`** and is the rollback: same frozen TinyBERT, parser hidden layer 256 instead of 128 (raw LAS 83.28 → 83.66,
 gold-preproc 84.98 → 85.65, single seed). 0.3.0 is on the shared `v0.3.0` tag (uploaded 2026-10-28; 0.2.0 stays on `v0.2.0` as the rollback). Its `tok2vec` is a frozen TinyBERT-4L-312D with a learned layer mix, concatenated with the previous
 hash-embed CNN, and `parser` is retrained on it; the morphologiser, lemmatiser and XPOS tagger are byte-identical to
 0.2.0 (own encoders). The encoder is numpy at inference and torch only at training time
@@ -411,7 +411,9 @@ components, **freeze** them, and train ONLY the new component, giving it its **O
 immune to treebanks whose XPOS is orthogonal to UPOS (id: 33/46 XPOS values map to >1 UPOS), and
 co-training is dominated (see NEGATIVE-RESULTS). Frozen components come out **byte-identical**
 (verify per-arm with `cmp` on `*/model`), so lower-layer metrics need no re-verification. sa is the
-one exception — it now ships a **joint multi-task** arm (`docs/sanskrit.md`).
+one exception — it now ships a **joint multi-task** arm (`docs/sanskrit.md`). ⚠ Once the base `tok2vec` is a frozen PRETRAINED
+encoder, the own-CNN rule costs: en_gum's morphologiser gained 1.4 UPOS by LISTENING to the frozen TinyBERT instead (the
+parser stays byte-identical, since the encoder is frozen; `docs/languages.md`). Check any arm whose base is pretrained.
 
 **Custom readers (`scripts/gold_tok_corpus.py`, `sampling_corpus.py`).**
 `sud.GoldTokCorpus.v1` yields whole multi-sentence docs (corpora are `convert -n 10`) with **gold

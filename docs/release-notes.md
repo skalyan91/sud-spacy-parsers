@@ -37,7 +37,7 @@ repo — sa shipped 0.3.0 within a day of it last being written.
 
 ## Change log
 
-### 2026-12-26 — `en_gum` 0.3.3 (morphologiser listens to the frozen TinyBERT encoder) — BUILT, NOT UPLOADED
+### 2026-12-26 — `en_gum` 0.3.3 (morphologiser listens to the frozen TinyBERT encoder) — UPLOADED 2026-12-26 (`en-v0.3.3`, asset hash re-verified after download)
 
 `en_sud_ewt_gum-0.3.3`, **80.34 MB** (0.3.2: 81.27), sha256 `3636ee27…f0e8d4e`. Same base, parser and lemmatiser as 0.3.2 (`tok2vec`, `parser`,
 `lemmatizer` byte-identical in the arm); the morphologiser reads the frozen TinyBERT + hash `tok2vec` through a listener instead of its own
@@ -47,7 +47,10 @@ repo — sa shipped 0.3.0 within a day of it last being written.
 
 Installed wheel (clean venv, no torch, loaded by name from outside the repo), test, gold tokens, 43 403 tokens: UPOS **96.03** (0.3.2 wheel 94.68),
 XPOS 95.28, LAS 86.91 (unchanged), gold verbs tagged NOUN **70** of 4 433 (0.3.2: 136). Parity against the torch arm: **0** differences in POS, tag,
-morph, lemma, head, deprel or sentence start. Peak RSS 341 MB after one two-sentence call.
+morph, lemma, head, deprel or sentence start. Peak RSS 341 MB after one two-sentence call. After upload: the downloaded asset hashes to the same sha256, and an install from the
+public URL into a fresh venv (no torch) reproduces the figures above token for token. `metrics/release/metrics_release_en_gum{,_raw}.json`
+now hold this wheel on the vnrulings7 test (gold-preproc UAS 91.46 / LAS 88.41 / `comp:obl` F 80.36; raw 89.65 / 86.66 / 80.33);
+the parse is the 0.3.2 one, so those figures describe 0.3.2's parse too, and the files had still held 0.3.0 on the vnrulings6 test.
 
 ### 2026-12-21 — `sa` 0.7.0 (separate BiLSTM tagger, clause-boundary classifier, competing heads + valency; the parser reads the dandas) — UPLOADED 2026-12-21 (`sa-v0.7.0`)
 
