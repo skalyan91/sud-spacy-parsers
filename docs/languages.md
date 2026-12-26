@@ -61,6 +61,46 @@ base recipe were 81.71 / 81.76 / 81.91; the new arm has ONE), gold-preproc 82.90
 −1.6, raw +2.6. Fine-tuning the encoder lost (81.1–81.5) — `NEGATIVE-RESULTS.md`. Tag/POS/lemma/morph are
 unchanged to the byte. `docs/release-notes.md` has the full table, the equivalence checks and the sizing.
 
+**The morphologiser on the TinyBERT encoder (2026-12-26, `dist7tb`; built, not released).** "Unchanged to the byte"
+was the problem: through 0.3.2 the morphologiser kept the freeze recipe's own 64-wide `HashEmbedCNN`, so the encoder
+the parser reads never reached tagging. The 0.3.2 wheel tags 136 of the 4 433 gold test verbs as nouns (*will
+diplomacy* work*?*, *the foundation mainly* invests *in…*), and in 70 of them the parse already treats the word as a
+predicate. A morphologiser that LISTENS to the frozen `tok2vec` instead (`configs/config_en_gum_morph_tb_dist7.cfg`,
+`Tok2VecListener` width 408, `tok2vec` annotating, `scripts/train_en_gum_morph_tb.sh`), three seeds each on dev, gold
+tokens:
+
+| dev | released recipe, seeds 0 / 1 / 2 | listener, seeds 0 / 1 / 2 |
+|---|---|---|
+| UPOS | 94.59 / 94.66 / 94.59 | **96.05 / 96.09 / 96.04** |
+| FEATS | 89.42 / 89.57 / 89.40 | 89.80 / 89.81 / 89.79 |
+| gold verbs tagged NOUN (of 4 696) | 182 / 144 / 160 | **68 / 68 / 70** |
+| gold nouns tagged VERB (of 7 303) | 79 / 92 / 95 | 50 / 50 / 50 |
+
+Seed 0 of the released recipe reproduces the shipped morphologiser exactly. Seed 1 of the listener (best on dev) is
+`training_en_gum_morph_dist7tb`; the rest of the chain was rebuilt on it with
+`RESUME=1 CORPUS_TAG=vnrulings7 CORPUS_SUFFIX=udep_resolved.agreefix SUD_SRC=assets_en_vnrulings7r/en_ewtgum-sud-%s.reported.agreefix.conllu bash scripts/build_en_gum_chain.sh dist7tb`
+(base `training_en_gum_dist7tb` is a copy of `training_en_gum_dist7`; the script regenerates the hash-encoder morph
+config, so `configs/config_en_gum_morph_dist7tb.cfg` was rewritten afterwards to the one actually trained). `tok2vec`,
+`parser` and `lemmatizer` come out byte-identical to the 0.3.2 arm; the morphologiser, the conditioned XPOS tagger and
+the trained MISC pipes differ. Whole arm `training_en_gum_sud_xw_dist7tb` against `training_en_gum_sud_xw_dist7`, test
+scored once after the choice (`spacy evaluate`, rule tokeniser; `scripts/eval_en_gum_upos.py` for the confusions):
+
+| test | 0.3.2 arm | `dist7tb` |
+|---|---|---|
+| XPOS | 94.42 | **95.33** |
+| UPOS | 94.64 | **95.89** |
+| FEATS | 89.52 | 90.20 |
+| lemma / UAS / LAS / sentence F | 95.50 / 89.65 / 86.66 / 79.89 | identical |
+| gold verbs tagged NOUN (of 4 433, gold tokens) | 136 | **70** |
+| gold nouns tagged VERB (of 7 196) | 84 | 38 |
+| Idiom / InIdiom F (rules) | 85.05 / 84.12 | 88.29 / 87.14 |
+| Subject / Shared F (trained) | 78.25 / 64.90 | 78.43 / 65.50 |
+| Reported F (rule, n = 42) | 64.79 | 64.79 |
+
+No MISC ship decision reverses (dev agrees). Verbs tagged ADJ rise 33 → 44 while adjectives tagged VERB fall 62 → 45.
+Single chain downstream of the morphologiser (seed 0), as for 0.3.2. *gonna* still yields the token *gon*, which the
+treebank tags VERB and the model often does not; that is a tokenisation question, left open.
+
 ## Indonesian
 
 **FEATS bug (fixed).** `coarsen_id.py` hardcoded the merged token's FEATS to `_` (the same bug the
