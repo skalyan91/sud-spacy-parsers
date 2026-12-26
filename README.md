@@ -31,7 +31,7 @@ does not.
 | Model | Language | Version | Treebank | Licence | Extra dependency |
 |-------|----------|:-------:|----------|---------|------------------|
 | `en_sud_ewt` | English | 0.2.0 | SUD_English-EWT | CC BY-SA 4.0 | — |
-| `en_sud_ewt_gum` | English | **0.3.3** | + GUM's ten non-NC genres | CC BY-SA 4.0 | — |
+| `en_sud_ewt_gum` | English | **0.3.4** | + GUM's ten non-NC genres | CC BY-SA 4.0 | — |
 | `zh_sud_gsd` | Chinese | 0.2.0 | SUD_Chinese-GSD | CC BY-SA 4.0 | `opencc` |
 | `ja_sud_gsd` | Japanese | **0.3.0** | SUD_Japanese-GSD | CC BY-SA 4.0 | `sudachipy` + `sudachidict-core` |
 | `ko_sud_gsd` | Korean | **0.3.0** | SUD_Korean-GSD | CC BY-SA 4.0 | `python-mecab-ko` § |
@@ -63,7 +63,7 @@ layers, beside the earlier hash-embed CNN. It runs as plain numpy — the wheel 
 end-to-end LAS from 81.7 to 83.3 (one training seed). The cost is size: the wheel grows from 23 to 76 MB and one
 sentence peaks at about 330 MB of memory, so budget a 512 MB function. In 0.3.2 the parser was distilled from a
 fine-tuned `bert-base-uncased` teacher, and in 0.3.3 the morphologiser reads the TinyBERT encoder too (test UPOS
-94.7 → 96.0; gold verbs tagged as nouns halved). `en_sud_ewt` is unchanged.
+94.7 → 96.0; gold verbs tagged as nouns halved); 0.3.4 splits *wanna* into *wan* + *na* as the treebanks do. `en_sud_ewt` is unchanged.
 
 ## Results (test split)
 
