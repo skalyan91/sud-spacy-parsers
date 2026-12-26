@@ -37,6 +37,18 @@ repo — sa shipped 0.3.0 within a day of it last being written.
 
 ## Change log
 
+### 2026-12-26 — `en_gum` 0.3.3 (morphologiser listens to the frozen TinyBERT encoder) — BUILT, NOT UPLOADED
+
+`en_sud_ewt_gum-0.3.3`, **80.34 MB** (0.3.2: 81.27), sha256 `3636ee27…f0e8d4e`. Same base, parser and lemmatiser as 0.3.2 (`tok2vec`, `parser`,
+`lemmatizer` byte-identical in the arm); the morphologiser reads the frozen TinyBERT + hash `tok2vec` through a listener instead of its own
+64-wide hash CNN, and the conditioned XPOS tagger and the trained MISC pipes were retrained on top (`training_en_gum_sud_xw_dist7tb`;
+`docs/languages.md` has the three-seed dev table, the recipe and the test comparison). Build: `bash scripts/package_sud.sh en_gum` (default now
+`training_en_gum_sud_xw_dist7tb`, 0.3.3; `EN_GUM_BASE=training_en_gum_sud_xw_dist7` rebuilds 0.3.2).
+
+Installed wheel (clean venv, no torch, loaded by name from outside the repo), test, gold tokens, 43 403 tokens: UPOS **96.03** (0.3.2 wheel 94.68),
+XPOS 95.28, LAS 86.91 (unchanged), gold verbs tagged NOUN **70** of 4 433 (0.3.2: 136). Parity against the torch arm: **0** differences in POS, tag,
+morph, lemma, head, deprel or sentence start. Peak RSS 341 MB after one two-sentence call.
+
 ### 2026-12-21 — `sa` 0.7.0 (separate BiLSTM tagger, clause-boundary classifier, competing heads + valency; the parser reads the dandas) — UPLOADED 2026-12-21 (`sa-v0.7.0`)
 
 Every component before and including `parser` except `tok2vec`, `tagger`, `morphologizer` and `lemmatizer` is new: `sa_tagger`

@@ -348,7 +348,12 @@ for lang in "$@"; do
     # Chain: CORPUS_TAG=vnrulings7 CORPUS_SUFFIX=udep_resolved.agreefix SUD_SRC=assets_en_vnrulings7r/en_ewtgum-sud-%s.reported.agreefix.conllu
     #        bash scripts/build_en_gum_chain.sh dist7   (base: training_en_gum_dist7 = a copy of training_en_distill/dist_s1/model-best)
     # EN_GUM_BASE=training_en_gum_sud_xw_tinybert_h256 gets back the 0.3.1 arm (and its 0.3.1 version).
-    en_gum)       base="${EN_GUM_BASE:-training_en_gum_sud_xw_dist7}" ;;
+    # 2026-12-26: en_gum 0.3.3 = the same base with a morphologiser that LISTENS to the frozen TinyBERT tok2vec instead of
+    # its own hash CNN (docs/languages.md: test UPOS 94.64 -> 95.89, verbs tagged NOUN 136 -> 70; parse/lemmas byte-identical).
+    # Chain: base training_en_gum_dist7tb (copy of training_en_gum_dist7) + training_en_gum_morph_dist7tb (scripts/train_en_gum_morph_tb.sh,
+    #        seed 1), then RESUME=1 <the vnrulings7 env above> bash scripts/build_en_gum_chain.sh dist7tb
+    # EN_GUM_BASE=training_en_gum_sud_xw_dist7 gets back the 0.3.2 arm (and its 0.3.2 version).
+    en_gum)       base="${EN_GUM_BASE:-training_en_gum_sud_xw_dist7tb}" ;;
     # la ships the ORTHOGRAPHICALLY AUGMENTED chain, not the plain-plus-macron union: one copy of
     # the macronised treebank resampled into a fresh edition style every epoch (macrons, breves,
     # u/v, i/j, æ/œ, sentence-initial capitals). It costs ~0.5 LAS and 2.7 TAG on ordinary input
@@ -541,7 +546,7 @@ case $lang in
            || { echo "  en_gum: SEAL FAILED (build_sud/en_gum_seal.log)"; continue; }
          base="$work.seal"; tb_code=",scripts/sud_tinybert_infer.py"
          if [ -z "$VERSION_USER" ]; then
-           case "$arm_dir" in *dist7*) VERSION=0.3.2 ;; *tinybert_h256*) VERSION=0.3.1 ;; *) VERSION=0.3.0 ;; esac
+           case "$arm_dir" in *dist7tb*) VERSION=0.3.3 ;; *dist7*) VERSION=0.3.2 ;; *tinybert_h256*) VERSION=0.3.1 ;; *) VERSION=0.3.0 ;; esac
          fi
          # Apache-2.0 attribution for the encoder weights + vocab travels INSIDE the model directory
          mkdir -p "$base/NOTICE" && cp third_party/tinybert/LICENSE "$base/NOTICE/TinyBERT-LICENSE-Apache-2.0.txt" \
